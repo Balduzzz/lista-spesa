@@ -230,7 +230,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
 
     <label class="offer-box">
       <input type="checkbox" id="mOfferChk">
-      <span>🏷️ Solo se in offerta</span>
+      <span>🏷️ Se in offerta</span>
     </label>
 
     <div class="modal-btns">
@@ -306,47 +306,47 @@ const DEPTS = [
   { id: 'bevande', name: 'Bevande', icon: '🥤', cls: 'c-9' },
   { id: 'pulizia', name: 'Pulizia della Casa', icon: '🧹', cls: 'c-10' },
   { id: 'igiene', name: 'Igiene Personale', icon: '🧴', cls: 'c-11' },
-  { id: 'bambini', name: 'Bambini e Animali', icon: '🐾', cls: 'c-12' }
+  { id: 'animali', name: 'Animali', icon: '🐾', cls: 'c-12' }
 ];
 const INITIAL_164 = [
   ['Mele','frutta','🍎'],['Pere','frutta','🍐'],['Banane','frutta','🍌'],['Arance','frutta','🍊'],
   ['Mandarini','frutta','🍊'],['Limoni','frutta','🍋'],['Kiwi','frutta','🥝'],['Uva','frutta','🍇'],
   ['Fragole','frutta','🍓'],['Pesche','frutta','🍑'],['Albicocche','frutta','🍑'],['Ciliegie','frutta','🍒'],
   ['Anguria','frutta','🍉'],['Melone','frutta','🍈'],['Ananas','frutta','🍍'],['Frutti di bosco','frutta','🫐'],
-  ['Frutta secca (noci, mandorle)','frutta','🥜'],['Frutta disidratata','frutta','🍇'],
+  ['Noci','frutta','🥜'],['Pistacchi','frutta','🍇'],
   ['Insalata','verdura','🥬'],['Pomodori','verdura','🍅'],['Carote','verdura','🥕'],['Zucchine','verdura','🥒'],
   ['Melanzane','verdura','🍆'],['Peperoni','verdura','🫑'],['Patate','verdura','🥔'],['Cipolle','verdura','🧅'],
   ['Aglio','verdura','🧄'],['Sedano','verdura','🥬'],['Finocchi','verdura','🥬'],['Broccoli','verdura','🥦'],
   ['Cavolfiore','verdura','🥦'],['Spinaci','verdura','🍃'],['Bietole','verdura','🍃'],['Zucca','verdura','🎃'],
   ['Funghi','verdura','🍄'],['Cetrioli','verdura','🥒'],['Rucola','verdura','🌿'],
-  ['Erbe aromatiche (prezzemolo, basilico)','verdura','🌿'],['Verdure già lavate in busta','verdura','🥗'],
-  ['Pane fresco','forno','🥖'],['Pane in cassetta','forno','🍞'],['Pane integrale','forno','🍞'],
+  ['Erbe aromatiche','verdura','🌿'],['Verdure in busta','verdura','🥗'],
+  ['Pane fresco','forno','🥖'],['Pane a fette','forno','🍞'],['Pane integrale','forno','🍞'],
   ['Fette biscottate','forno','🍞'],['Crackers','forno','🍘'],['Grissini','forno','🥖'],
-  ['Piadine','forno','🫓'],['Pane grattugiato','forno','🥖'],['Pizza o basi pronte','forno','🍕'],
+  ['Piadine','forno','🫓'],['Pane per hamburger','forno','🥖'],['Pizza','forno','🍕'],
   ['Petto di pollo','carne','🍗'],['Cosce di pollo','carne','🍗'],['Tacchino','carne','🦃'],
-  ['Macinato','carne','🥩'],['Fettine di manzo','carne','🥩'],['Maiale (lonza, braciole)','carne','🥩'],
-  ['Salsicce','carne','🌭'],['Hamburger','carne','🍔'],['Prosciutto cotto','carne','🥓'],
+  ['Macinato','carne','🥩'],['Fettine di manzo','carne','🥩'],['Lonza maiale','carne','🥩'],
+  ['Salamine','carne','🌭'],['Hamburger','carne','🍔'],['Prosciutto cotto','carne','🥓'],
   ['Prosciutto crudo','carne','🥓'],['Bresaola','carne','🥩'],['Mortadella','carne','🥓'],
   ['Salame','carne','🥓'],['Speck','carne','🥓'],['Wurstel','carne','🌭'],
   ['Salmone','pesce','🍣'],['Merluzzo','pesce','🐟'],['Orata o branzino','pesce','🐟'],
   ['Gamberi','pesce','🦐'],['Pesce surgelato','pesce','🐟'],['Tonno in scatola','pesce','🥫'],
-  ['Sgombro in scatola','pesce','🥫'],['Alici','pesce','🐟'],['Bastoncini di pesce','pesce','🍤'],
+  ['Sgombro','pesce','🥫'],['Acciughe','pesce','🐟'],['Bastoncini di pesce','pesce','🍤'],
   ['Latte','latticini','🥛'],['Latte vegetale','latticini','🥛'],['Yogurt bianco','latticini','🥣'],
   ['Yogurt alla frutta','latticini','🥣'],['Burro','latticini','🧈'],['Panna da cucina','latticini','🥛'],
   ['Mozzarella','latticini','🧀'],['Parmigiano o Grana','latticini','🧀'],['Ricotta','latticini','🧀'],
   ['Stracchino','latticini','🧀'],['Formaggio a fette','latticini','🧀'],['Mascarpone','latticini','🍨'],
   ['Formaggi stagionati','latticini','🧀'],['Uova','latticini','🥚'],
-  ['Pasta corta','dispensa','🍝'],['Pasta lunga','dispensa','🍝'],['Pasta integrale','dispensa','🍝'],
-  ['Pasta fresca o ripiena','dispensa','🥟'],['Riso','dispensa','🍚'],['Farina','dispensa','🌾'],
-  ['Legumi secchi','dispensa','🫘'],['Legumi in scatola (ceci, fagioli)','dispensa','🥫'],
-  ['Passata di pomodoro','dispensa','🍅'],['Pelati','dispensa','🥫'],['Olio extravergine di oliva','dispensa','🫒'],
-  ['Olio di semi','dispensa','🌻'],['Aceto','dispensa','🍾'],['Sale','dispensa','🧂'],
-  ['Pepe e spezie','dispensa','🌶️'],['Dado o brodo','dispensa','🍲'],['Zucchero','dispensa','🍬'],
-  ['Miele','dispensa','🍯'],['Sughi pronti','dispensa','🍝'],['Pesto','dispensa','🌿'],
+  ['Pasta corta','dispensa','🍝'],['Spaghetti','dispensa','🍝'],['Tagliatelle','dispensa','🍝'],
+  ['Ravioli','dispensa','🥟'],['Riso','dispensa','🍚'],['Farina','dispensa','🌾'],
+  ['Fagioli','dispensa','🫘'],['Ceci','dispensa','🥫'],
+  ['Passata di pomodoro','dispensa','🍅'],['Pelati','dispensa','🥫'],['Olio EVO','dispensa','🫒'],
+  ['Olio di semi','dispensa','🌻'],['Aceto bianco','dispensa','🍾'],['Sale grosso','dispensa','🧂'],
+  ['Sale fino','dispensa','🧂'],['Pepe','dispensa','🌶️'],['Brodo','dispensa','🍲'],['Zucchero','dispensa','🍬'],
+  ['Miele','dispensa','🍯'],['Senape','dispensa','🍝'],['Pesto','dispensa','🌿'],
   ['Maionese','dispensa','🥫'],['Olive','dispensa','🫒'],['Sottoli e sottaceti','dispensa','🥒'],
   ['Caffè','colazione','☕'],['Tè e tisane','colazione','🫖'],['Biscotti','colazione','🍪'],
   ['Cereali','colazione','🥣'],['Fiocchi d\'avena','colazione','🌾'],['Marmellata','colazione','🍓'],
-  ['Crema spalmabile','colazione','🍫'],['Merendine','colazione','🥐'],['Cioccolato','colazione','🍫'],
+  ['Nutella','colazione','🍫'],['Merendine','colazione','🥐'],['Cioccolato','colazione','🍫'],
   ['Cacao','colazione','🍫'],['Lievito per dolci','colazione','🧁'],
   ['Verdure surgelate','surgelati','🥦'],['Minestrone surgelato','surgelati','🍲'],['Piselli','surgelati','🟢'],
   ['Patatine da forno','surgelati','🍟'],['Pizza surgelata','surgelati','🍕'],['Gelato','surgelati','🍨'],
@@ -355,15 +355,15 @@ const INITIAL_164 = [
   ['Detersivo piatti','pulizia','🧽'],['Pastiglie lavastoviglie','pulizia','🍽️'],['Detersivo lavatrice','pulizia','🧺'],
   ['Ammorbidente','pulizia','🌸'],['Sgrassatore','pulizia','🧴'],['Detergente pavimenti','pulizia','🧹'],
   ['Candeggina','pulizia','🧪'],['Anticalcare','pulizia','✨'],['Spugne','pulizia','🧽'],
-  ['Sacchi della spazzatura','pulizia','🗑️'],['Carta da cucina','pulizia','🧻'],['Pellicola e alluminio','pulizia','🎞️'],
-  ['Sacchetti gelo','pulizia','❄️'],
+  ['Sacchi della spazzatura','pulizia','🗑️'],['Carta forno','pulizia','🧻'],['Pellicola trasparente','pulizia','🎞️'],
+  ['Sacchetti gelo','pulizia','❄️'],['Alluminio Domopak','pulizia','🎞️'],
   ['Carta igienica','igiene','🧻'],['Sapone mani','igiene','🧼'],['Bagnoschiuma','igiene','🛁'],
   ['Shampoo','igiene','🧴'],['Balsamo','igiene','🧴'],['Dentifricio','igiene','🪥'],
-  ['Spazzolini','igiene','🪥'],['Deodorante','igiene','💨'],['Fazzoletti','igiene','🤧'],
-  ['Assorbenti','igiene','🩹'],['Cotone e cotton fioc','igiene','☁️'],['Crema per il corpo','igiene','🧴'],
+  ['Spazzolino','igiene','🪥'],['Deodorante','igiene','💨'],['Fazzoletti','igiene','🤧'],
+  ['Crema mani','igiene','🧴'],['Cotone e cotton fioc','igiene','☁️'],['Crema per il corpo','igiene','🧴'],
   ['Rasoi','igiene','🪒'],
-  ['Pannolini','bambini','👶'],['Salviette umidificate','bambini','🧻'],['Omogeneizzati','bambini','🍼'],
-  ['Crocchette per animali','bambini','🐶'],['Scatolette per animali','bambini','🐱'],['Lettiera','bambini','🐈']
+  ['Pannolini','animali','👶'],['Salviette umidificate','igiene','🧻'],['Omogeneizzati','animali','🍼'],
+  ['Crocchette cani','animali','🐶'],['Scatolette per animali','animali','🐱'],['Lettiera','animali','🐈']
 ];
 
 const KEYWORD_EMOJIS = {
