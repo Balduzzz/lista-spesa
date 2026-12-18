@@ -219,22 +219,14 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
     <div style="font-size:.8rem;color:var(--mut);font-weight:700;margin-top:-6px" id="mAddDept">Frutta</div>
 
     <span class="field-lbl">Quantità</span>
-    <div style="display:flex;gap:10px;align-items:center">
-      <button type="button" class="btn-sec" style="width:52px;font-size:1.3rem" onclick="stepModalQty(-1)">−</button>
-      <input type="number" class="m-in" id="mAddQty" value="1" min="1" max="99" style="text-align:center;font-size:1.25rem">
-      <button type="button" class="btn-sec" style="width:52px;font-size:1.3rem" onclick="stepModalQty(1)">+</button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="btn-sec" style="width:46px;height:42px;padding:0;font-size:1.3rem" onclick="stepModalQty(-1)">−</button>
+      <input type="number" class="m-in" id="mAddQty" value="1" min="1" max="99" style="width:76px;height:42px;text-align:center;font-size:1.2rem;padding:0">
+      <button type="button" class="btn-sec" style="width:46px;height:42px;padding:0;font-size:1.3rem" onclick="stepModalQty(1)">+</button>
     </div>
 
-    <span class="field-lbl">Marca / Confezione (opzionale)</span>
-    <input type="text" class="m-in" id="mAddNote" placeholder="Es. Barilla, Pacco da 4, 500g...">
-    <div class="quick-pills">
-      <button type="button" class="q-pill" onclick="addQuickNote('x2')">x2</button>
-      <button type="button" class="q-pill" onclick="addQuickNote('x4')">x4</button>
-      <button type="button" class="q-pill" onclick="addQuickNote('x6')">x6</button>
-      <button type="button" class="q-pill" onclick="addQuickNote('500g')">500g</button>
-      <button type="button" class="q-pill" onclick="addQuickNote('1kg')">1kg</button>
-      <button type="button" class="q-pill" onclick="addQuickNote('1,5L')">1,5L</button>
-    </div>
+    <span class="field-lbl">Note</span>
+    <input type="text" class="m-in" id="mAddNote" placeholder="...">
 
     <span class="field-lbl">Supermercato</span>
     <div class="chips" id="mStoreChips" style="margin-bottom:0"></div>
