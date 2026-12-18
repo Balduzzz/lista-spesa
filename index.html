@@ -266,7 +266,10 @@ body.dark .tag-btn.act-off{background:#451a03;color:#fbbf24;border-color:#d97706
       <button type="button" class="btn-pri" onclick="saveCatalogProduct()">Conferma</button>
     </div>
   </div>
-</div>
+</div> 
+
+  <script type="module">
+
 const gBase = ['https://www', 'gstatic', 'com/firebasejs/10.12.2'].join('.');
 const { initializeApp } = await import(`${gBase}/firebase-app.js`);
 const { getDatabase, ref, set, update, remove, onValue, push } = await import(`${gBase}/firebase-database.js`);
