@@ -823,8 +823,7 @@ function renderItemsByDeptOrder(items, deptOrder) {
     const dItems = items.filter(i => i.dept === dId);
     if (dItems.length === 0) return;
     const dObj = DEPTS.find(d => d.id === dId) || DEPTS[0];
-    html += `<div class="dept-hdr">${dObj.icon} ${dObj.name}</div>`;
-    dItems.forEach(item => {
+   dItems.forEach(item => {
       const sName = stores[item.store]?.name || 'Qualsiasi';
       const offerTag = item.offer
         ? `<span class="off-badge" onclick="toggleItemOffer('${item.id}')" title="Tocca per togliere offerta">🏷️ Solo se in offerta</span>`
