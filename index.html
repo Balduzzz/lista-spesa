@@ -19,25 +19,23 @@ body.dark{
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;padding:10px 10px 30px;background:var(--bg);color:var(--txt);display:flex;justify-content:center;transition:background .2s,color .2s}
 .app{width:100%;max-width:460px}
-.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
 h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .hdr-right{display:flex;align-items:center;gap:8px}
 .theme-btn{background:var(--card);border:1px solid var(--brd);color:var(--txt);width:36px;height:36px;border-radius:12px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .live-badge{font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--acc);letter-spacing:.03em;white-space:nowrap}
 .live-badge.off{background:#2e2108;color:#f59e0b}
-.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--brd);margin-bottom:10px}
-.nav-btn{border:none;background:transparent;color:var(--mut);padding:8px 4px;border-radius:12px;font-size:1.35rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--brd);margin-bottom:10px;position:sticky;top:8px;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.nav-btn{border:none;background:transparent;color:var(--mut);padding:8px 4px;border-radius:12px;font-size:1.35rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,background .12s}
 .nav-btn.act{background:var(--acc);color:#fff}
+.nav-btn.over{background:var(--soft);border:2px dashed var(--acc);color:var(--acc);transform:scale(1.06)}
 .nav-num{font-size:1rem;font-weight:800}
-.cart-drop{background:var(--card);border:2.5px dashed var(--acc);border-radius:18px;padding:10px 12px;margin-bottom:10px;transition:transform .15s,background .15s,border-color .15s;position:sticky;top:8px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.15)}
-.cart-drop.over{background:var(--soft);transform:scale(1.02);border-style:solid}
-.cart-drop-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cart-drop-title{font-size:.92rem;font-weight:800;display:flex;align-items:center;gap:6px;text-align:left}
-.open-cart-btn{background:var(--acc);color:#fff;border:none;border-radius:12px;padding:10px 14px;font-size:.86rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.search-wrap{position:relative;margin-bottom:10px}
-.search-in{width:100%;height:46px;padding:10px 38px 10px 14px;font-size:16px;font-weight:600;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);outline:none}
+.search-row{display:flex;gap:8px;margin-bottom:10px}
+.search-wrap{position:relative;flex:1}
+.search-in{width:100%;height:46px;padding:10px 36px 10px 14px;font-size:16px;font-weight:600;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);outline:none}
 .search-in:focus{border-color:var(--acc)}
-.clear-search{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
+.clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
+.view-toggle-btn{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{border:1px solid var(--brd);background:var(--card);color:var(--txt);padding:7px 11px;border-radius:12px;font-size:.8rem;font-weight:700;white-space:nowrap;cursor:pointer;flex-shrink:0}
@@ -47,14 +45,23 @@ h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .sim-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border-radius:12px;margin-top:6px}
 .btn-sm{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
 .create-banner{width:100%;padding:14px;border-radius:16px;border:2px dashed var(--acc);background:var(--soft);color:var(--txt);font-size:.95rem;font-weight:800;cursor:pointer;margin-bottom:12px;text-align:center}
-.prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.p-card{border-radius:16px;padding:8px 6px 10px;border:1.5px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:106px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s}
-.p-card.grabbed{transform:scale(1.06);box-shadow:0 8px 20px rgba(16,185,129,.4);border-color:var(--acc)}
-.p-top{width:100%;display:flex;justify-content:space-between;align-items:center}
-.ico-btn{background:rgba(255,255,255,.55);border:none;border-radius:7px;width:24px;height:24px;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* Griglia 3 colonne compatta ad altezza fissa */
+.prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.p-card{border-radius:13px;padding:5px 5px 6px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;height:58px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
+.p-card.grabbed,.p-list-row.grabbed{transform:scale(1.04);box-shadow:0 8px 20px rgba(16,185,129,.45);border-color:var(--acc)}
+.p-top{width:100%;display:flex;justify-content:space-between;align-items:center;height:22px}
+.ico-btn{background:rgba(255,255,255,.55);border:none;border-radius:6px;width:22px;height:22px;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
-.p-emoji{font-size:1.95rem;line-height:1.1;margin:2px 0;pointer-events:none}
-.p-name{font-size:.82rem;font-weight:800;line-height:1.15;word-break:break-word;pointer-events:none}
+.p-emoji{font-size:1.15rem;line-height:1;pointer-events:none}
+.p-name{width:100%;font-size:.92rem;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+
+/* Vista Lista Compatta (solo scritte grandi + stella e matita) */
+.prod-list{display:flex;flex-direction:column;gap:6px}
+.p-list-row{border-radius:13px;padding:0 10px;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s}
+.p-list-name{font-size:1.08rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;pointer-events:none}
+.p-list-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.p-list-btns .ico-btn{width:28px;height:28px;font-size:.88rem;border-radius:8px}
 .c-0{background:#fef2f2;border-color:#fecaca} body.dark .c-0{background:#261212;border-color:#5c2222}
 .c-1{background:#f0fdf4;border-color:#bbf7d0} body.dark .c-1{background:#0f2417;border-color:#1e4d30}
 .c-2{background:#fffbeb;border-color:#fde68a} body.dark .c-2{background:#261e0d;border-color:#594419}
@@ -68,7 +75,7 @@ body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
 .c-10{background:#f0fdfa;border-color:#99f6e4} body.dark .c-10{background:#0d2420;border-color:#1b4d44}
 .c-11{background:#faf5ff;border-color:#e9d5ff} body.dark .c-11{background:#1c1226;border-color:#41255c}
 .c-12{background:#fff7ed;border-color:#fed7aa} body.dark .c-12{background:#26180c;border-color:#593618}
-.drag-ghost{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%) scale(1.08);opacity:.95;width:120px;border-radius:16px;padding:8px;background:var(--card);border:2.5px solid var(--acc);box-shadow:0 14px 30px rgba(0,0,0,.35);text-align:center}
+.drag-ghost{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%) scale(1.08);opacity:.95;min-width:110px;border-radius:14px;padding:8px 12px;background:var(--card);border:2.5px solid var(--acc);box-shadow:0 14px 30px rgba(0,0,0,.4);text-align:center;font-weight:800;font-size:.9rem}
 .shop-bar{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:10px;margin-bottom:10px}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--brd);font-size:.84rem;font-weight:700}
 .dept-hdr{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:12px 0 6px;display:flex;align-items:center;gap:6px}
@@ -76,7 +83,7 @@ body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
 body.dark .store-hdr{color:var(--acc)}
 .c-wrap{position:relative;overflow:hidden;border-radius:14px;margin-bottom:6px;background:var(--acc)}
 .c-swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-weight:800;font-size:.9rem;z-index:1}
-.c-item{position:relative;z-index:2;border-radius:14px;padding:8px 10px;border:2px solid var(--urg-brd);background:var(--urg-bg);transition:transform .2s ease;touch-action:pan-y;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}
+.c-item{position:relative;z-index:2;border-radius:14px;padding:8px 10px;border:2px solid var(--urg-brd);background:var(--urg-bg);transition:transform .2s ease;touch-action:pan-y;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px}
 .c-item.offer{border:1.5px solid var(--off-brd);background:var(--off-bg)}
 .c-item.offer .c-title{color:var(--mut);font-weight:700}
 .c-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1;flex-wrap:wrap}
@@ -145,16 +152,12 @@ body.dark .off-badge{background:#451a03;color:#fbbf24;border-color:#d97706}
   </div>
 
   <div id="viewCat">
-    <div class="cart-drop" id="dropCart">
-      <div class="cart-drop-top">
-        <div class="cart-drop-title">🛒 Trascina o doppio tap per aggiungere</div>
-        <button type="button" class="open-cart-btn" onclick="switchTab('cart')">Apri Lista</button>
+    <div class="search-row">
+      <div class="search-wrap" style="margin-bottom:0">
+        <input type="text" class="search-in" id="searchIn" placeholder="Cerca prodotto">
+        <button type="button" class="clear-search" id="clrSearch" style="display:none">✕</button>
       </div>
-    </div>
-
-    <div class="search-wrap">
-      <input type="text" class="search-in" id="searchIn" placeholder="Cerca prodotto">
-      <button type="button" class="clear-search" id="clrSearch" style="display:none">✕</button>
+      <button type="button" class="view-toggle-btn" id="btnViewMode" title="Cambia vista Griglia/Lista" onclick="toggleCatViewMode()">☰</button>
     </div>
 
     <div id="smartBanner"></div>
@@ -381,7 +384,20 @@ const baseRef = ref(db, `liste/${familyCode}`);
 let catalog = {}, cart = {}, stores = { qualsiasi: { name: 'Qualsiasi', order: DEPTS.map(d => d.id) } };
 let activeDeptFilter = 'all', activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
 let lastUsedStore = localStorage.getItem('spesa_last_store') || 'qualsiasi';
+let catViewMode = localStorage.getItem('spesa_cat_view') || 'grid';
 let pendingProd = null, editingCatalogId = null, selectedEmoji = '📦', takenOpen = false;
+
+function updateViewToggleBtn() {
+  document.getElementById('btnViewMode').textContent = (catViewMode === 'grid') ? '☰' : '▦';
+}
+updateViewToggleBtn();
+
+window.toggleCatViewMode = function() {
+  catViewMode = (catViewMode === 'grid') ? 'list' : 'grid';
+  localStorage.setItem('spesa_cat_view', catViewMode);
+  updateViewToggleBtn();
+  renderCatalog();
+};
 
 onValue(ref(db, '.info/connected'), snap => {
   const b = document.getElementById('liveBadge');
@@ -467,7 +483,7 @@ function renderCatalog() {
   const qRaw = searchIn.value.trim();
   const qNorm = normalizeStr(qRaw);
   const qSing = singularize(qNorm);
-  const grid = document.getElementById('prodGrid');
+  const container = document.getElementById('prodGrid');
   const banner = document.getElementById('smartBanner');
 
   let entries = Object.entries(catalog).map(([id, item]) => ({ id, ...item }));
@@ -508,17 +524,32 @@ function renderCatalog() {
     }
   }
 
-  grid.innerHTML = entries.map(p => {
-    const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
-    return `<div class="p-card ${dObj.cls}" data-pid="${p.id}">
-      <div class="p-top">
-        <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
-        <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
-      </div>
-      <div class="p-emoji">${p.emoji}</div>
-      <div class="p-name">${p.name}</div>
-    </div>`;
-  }).join('');
+  container.className = (catViewMode === 'grid') ? 'prod-grid' : 'prod-list';
+
+  if (catViewMode === 'grid') {
+    container.innerHTML = entries.map(p => {
+      const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
+      return `<div class="p-card ${dObj.cls}" data-pid="${p.id}">
+        <div class="p-top">
+          <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
+          <span class="p-emoji">${p.emoji}</span>
+          <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
+        </div>
+        <div class="p-name">${p.name}</div>
+      </div>`;
+    }).join('');
+  } else {
+    container.innerHTML = entries.map(p => {
+      const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
+      return `<div class="p-list-row ${dObj.cls}" data-pid="${p.id}">
+        <span class="p-list-name">${p.name}</span>
+        <div class="p-list-btns">
+          <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
+          <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
 
   bindCardDragAndTap();
 }
@@ -527,8 +558,8 @@ window.toggleFav = function(id) {
   if (catalog[id]) update(ref(db, `liste/${familyCode}/catalog/${id}`), { fav: !catalog[id].fav });
 };
 function bindCardDragAndTap() {
-  const dropZone = document.getElementById('dropCart');
-  document.querySelectorAll('.p-card').forEach(card => {
+  const dropZone = document.getElementById('tabCart');
+  document.querySelectorAll('[data-pid]').forEach(card => {
     const pid = card.dataset.pid;
     let lastTap = 0, ghost = null, isDragging = false, holdTimer = null, startX = 0, startY = 0;
 
@@ -552,7 +583,7 @@ function bindCardDragAndTap() {
         const p = catalog[pid];
         ghost = document.createElement('div');
         ghost.className = 'drag-ghost';
-        ghost.innerHTML = `<div style="font-size:1.8rem">${p.emoji}</div><div style="font-weight:800;font-size:.82rem">${p.name}</div>`;
+        ghost.innerHTML = `<div style="font-size:1.5rem">${p.emoji}</div><div>${p.name}</div>`;
         ghost.style.left = startX + 'px';
         ghost.style.top = startY + 'px';
         document.body.appendChild(ghost);
@@ -570,7 +601,8 @@ function bindCardDragAndTap() {
         ghost.style.left = t.clientX + 'px';
         ghost.style.top = t.clientY + 'px';
         const rect = dropZone.getBoundingClientRect();
-        dropZone.classList.toggle('over', t.clientY <= rect.bottom + 25);
+        const over = t.clientY <= rect.bottom + 25;
+        dropZone.classList.toggle('over', over);
       }
     }, { passive: false });
 
