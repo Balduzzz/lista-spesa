@@ -200,6 +200,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
       <div class="chips" id="mapStoreChips" style="margin-bottom:0"></div>
     </div>
     <div class="map-card" id="mapEditorBox"></div>
+<button type="button" class="btn-sec" style="width:100%;margin-top:8px" onclick="resetBaseCatalog()">🔄 Aggiorna elenco prodotti base</button>
   </div>
 </div>
 <div class="modal-bg" id="modalAdd">
@@ -984,6 +985,13 @@ window.deleteStore = function(sid) {
     selectedMapStore = 'qualsiasi';
   }
 };
+  window.resetBaseCatalog = function() {
+  if (!confirm('Aggiornare l\'elenco prodotti con la nuova lista base?')) return;
+  const initCat = {};
+  INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], emoji: p[2], fav: false }; });
+  set(ref(db, `liste/${familyCode}/catalog`), initCat);
+};
+
 </script>
 </body>
 </html>
