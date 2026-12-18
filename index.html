@@ -189,7 +189,6 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
       </div>
     </div>
   </div>
-
   <div id="viewMap" style="display:none">
     <div class="map-card">
       <span class="field-lbl" style="margin-top:0">Supermercati della famiglia</span>
@@ -199,10 +198,21 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
       </div>
       <div class="chips" id="mapStoreChips" style="margin-bottom:0"></div>
     </div>
+
     <div class="map-card" id="mapEditorBox"></div>
-<button type="button" class="btn-sec" style="width:100%;margin-top:8px" onclick="resetBaseCatalog()">🔄 Aggiorna elenco prodotti base</button>
+
+    <div class="map-card">
+      <span class="field-lbl" style="margin-top:0">Reparti della famiglia</span>
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <input type="text" class="m-in" id="newDeptIconIn" value="📦" style="width:52px;text-align:center;padding:0">
+        <input type="text" class="m-in" id="newDeptNameIn" placeholder="Nuovo reparto (es. Cantina, Fai da te...)">
+        <button type="button" class="btn-pri" style="padding:0 14px" onclick="addDept()">➕</button>
+      </div>
+      <div id="deptManagerList"></div>
+    </div>
   </div>
 </div>
+  
 <div class="modal-bg" id="modalAdd">
   <div class="modal">
     <h2><span id="mAddEmoji">🍎</span> <span id="mAddName">Mele</span></h2>
@@ -294,7 +304,7 @@ const savedDark = localStorage.getItem('spesa_dark');
 applyTheme(savedDark !== null ? savedDark === '1' : window.matchMedia('(prefers-color-scheme:dark)').matches);
 btnTheme.onclick = () => applyTheme(!document.body.classList.contains('dark'));
 
-const DEPTS = [
+const DEFAULT_DEPTS = [
   { id: 'frutta', name: 'Frutta', icon: '🍎', cls: 'c-0' },
   { id: 'verdura', name: 'Verdura', icon: '🥬', cls: 'c-1' },
   { id: 'forno', name: 'Pane e Prodotti da Forno', icon: '🥖', cls: 'c-2' },
@@ -309,6 +319,8 @@ const DEPTS = [
   { id: 'igiene', name: 'Igiene Personale', icon: '🧴', cls: 'c-11' },
   { id: 'animali', name: 'Animali', icon: '🐾', cls: 'c-12' }
 ];
+let DEPTS = [...DEFAULT_DEPTS];
+
 const INITIAL_164 = [
   ['Mele','frutta','🍎'],['Pere','frutta','🍐'],['Banane','frutta','🍌'],['Arance','frutta','🍊'],
   ['Mandarini','frutta','🍊'],['Limoni','frutta','🍋'],['Kiwi','frutta','🥝'],['Uva','frutta','🍇'],
@@ -411,13 +423,26 @@ onValue(baseRef, snap => {
   if (!data || !data.initialized) {
     const initCat = {};
     INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], emoji: p[2], fav: false }; });
+    const initDepts = {};
+    DEFAULT_DEPTS.forEach((d, idx) => { initDepts[d.id] = { name: d.name, icon: d.icon, cls: d.cls, idx }; });
     set(baseRef, {
       initialized: true,
+      depts: initDepts,
       catalog: initCat,
-      stores: { qualsiasi: { name: 'Qualsiasi', order: DEPTS.map(d => d.id) } },
+      stores: { qualsiasi: { name: 'Qualsiasi', order: DEFAULT_DEPTS.map(d => d.id) } },
       cart: {}
     });
     return;
+  }
+  if (data.depts) {
+    DEPTS = Object.entries(data.depts)
+      .map(([id, d]) => ({ id, name: d.name, icon: d.icon || '📦', cls: d.cls || 'c-6', idx: d.idx ?? 99 }))
+      .sort((a, b) => a.idx - b.idx);
+  } else {
+    DEPTS = [...DEFAULT_DEPTS];
+    const initDepts = {};
+    DEFAULT_DEPTS.forEach((d, idx) => { initDepts[d.id] = { name: d.name, icon: d.icon, cls: d.cls, idx }; });
+    set(ref(db, `liste/${familyCode}/depts`), initDepts);
   }
   catalog = data.catalog || {};
   cart = data.cart || {};
@@ -990,6 +1015,48 @@ window.deleteStore = function(sid) {
   const initCat = {};
   INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], emoji: p[2], fav: false }; });
   set(ref(db, `liste/${familyCode}/catalog`), initCat);
+};
+window.addDept = function() {
+  const nameIn = document.getElementById('newDeptNameIn');
+  const iconIn = document.getElementById('newDeptIconIn');
+  const name = nameIn.value.trim();
+  const icon = iconIn.value.trim() || '📦';
+  if (!name) return;
+  const id = 'dp_' + Date.now();
+  const cls = 'c-' + (DEPTS.length % 13);
+  set(ref(db, `liste/${familyCode}/depts/${id}`), { name, icon, cls, idx: DEPTS.length });
+  nameIn.value = '';
+  iconIn.value = '📦';
+};
+
+window.deleteDept = function(id) {
+  if (DEPTS.length <= 1) return alert('Deve rimanere almeno un reparto.');
+  const dObj = DEPTS.find(d => d.id === id);
+  if (!dObj || !confirm(`Eliminare il reparto "${dObj.name}"?`)) return;
+  const fallbackId = DEPTS.find(d => d.id !== id).id;
+  const updates = {};
+  updates[`depts/${id}`] = null;
+  Object.entries(catalog).forEach(([pid, p]) => {
+    if (p.dept === id) updates[`catalog/${pid}/dept`] = fallbackId;
+  });
+  Object.entries(cart).forEach(([cid, c]) => {
+    if (c.dept === id) updates[`cart/${cid}/dept`] = fallbackId;
+  });
+  update(baseRef, updates);
+  if (activeDeptFilter === id) activeDeptFilter = 'all';
+};
+
+const origRenderMapEditor = renderMapEditor;
+renderMapEditor = function() {
+  origRenderMapEditor();
+  const listEl = document.getElementById('deptManagerList');
+  if (!listEl) return;
+  listEl.innerHTML = DEPTS.map(d => `
+    <div class="map-row">
+      <span>${d.icon} ${d.name}</span>
+      <button type="button" class="c-del" onclick="deleteDept('${d.id}')" title="Elimina reparto">✕</button>
+    </div>
+  `).join('');
 };
 
 </script>
