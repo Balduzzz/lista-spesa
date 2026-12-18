@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lista Spesa">
+<title>Lista della Spesa</title>
+<style>
+:root{
+  --bg:#f4f6f9;--card:#ffffff;--txt:#111827;--mut:#6b7280;--acc:#10b981;--acc-dk:#059669;--soft:#d1fae5;
+  --brd:#e5e7eb;--urg-bg:#fff7ed;--urg-brd:#f97316;--off-bg:#f8fafc;--off-brd:#cbd5e1;--danger:#ef4444
+}
+body.dark{
+  --bg:#000000;--card:#121212;--txt:#f8fafc;--mut:#9ca3af;--acc:#34d399;--acc-dk:#10b981;--soft:rgba(52,211,153,.16);
+  --brd:#262626;--urg-bg:#1f130a;--urg-brd:#fb923c;--off-bg:#0d0d0d;--off-brd:#2e2e2e;--danger:#f87171
+}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:10px 10px 30px;background:var(--bg);color:var(--txt);display:flex;justify-content:center;transition:background .2s,color .2s}
+.app{width:100%;max-width:460px}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.theme-btn{background:var(--card);border:1px solid var(--brd);color:var(--txt);width:36px;height:36px;border-radius:12px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.live-badge{font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--acc);letter-spacing:.03em;white-space:nowrap}
+.live-badge.off{background:rgba(245,158,11,.18);color:#f59e0b}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--brd);margin-bottom:10px}
+.nav-btn{border:none;background:transparent;color:var(--mut);padding:10px 4px;border-radius:12px;font-size:.86rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.nav-btn.act{background:var(--acc);color:#fff}
+.cart-drop{background:var(--card);border:2.5px dashed var(--acc);border-radius:20px;padding:14px;margin-bottom:12px;text-align:center;transition:transform .15s,background .15s,border-color .15s;position:sticky;top:8px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.cart-drop.over{background:var(--soft);transform:scale(1.02);border-style:solid}
+.cart-drop-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cart-drop-info{text-align:left}
+.cart-drop-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:6px}
+.cart-drop-sub{font-size:.8rem;color:var(--mut);margin-top:2px;font-weight:600}
+.open-cart-btn{background:var(--acc);color:#fff;border:none;border-radius:14px;padding:12px 16px;font-size:.9rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.search-wrap{position:relative;margin-bottom:10px}
+.search-in{width:100%;height:48px;padding:10px 40px 10px 14px;font-size:16px;font-weight:600;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);outline:none}
+.search-in:focus{border-color:var(--acc)}
+.clear-search{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--brd);background:var(--card);color:var(--txt);padding:8px 12px;border-radius:12px;font-size:.82rem;font-weight:700;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.chip.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.alert-box{background:var(--card);border:1.5px solid #f59e0b;border-radius:16px;padding:12px;margin-bottom:12px}
+.alert-title{font-size:.82rem;font-weight:800;color:#f59e0b;margin-bottom:8px}
+.sim-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border-radius:12px;margin-top:6px}
+.btn-sm{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
+.create-banner{width:100%;padding:14px;border-radius:16px;border:2px dashed var(--acc);background:var(--soft);color:var(--txt);font-size:.95rem;font-weight:800;cursor:pointer;margin-bottom:12px;text-align:center}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-card{border-radius:18px;padding:12px 10px;border:1.5px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:132px;position:relative;user-select:none;touch-action:pan-y;transition:transform .12s}
+.p-card:active{transform:scale(.97)}
+.p-top{width:100%;display:flex;justify-content:space-between;align-items:center}
+.ico-btn{background:rgba(255,255,255,.55);border:none;border-radius:8px;width:30px;height:30px;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
+.p-emoji{font-size:2.35rem;line-height:1.1;margin:4px 0}
+.p-name{font-size:.96rem;font-weight:800;line-height:1.2;word-break:break-word}
+.p-dept{font-size:.7rem;font-weight:700;opacity:.75;margin-top:3px}
+.c-0{background:#fef2f2;border-color:#fecaca} body.dark .c-0{background:#261212;border-color:#5c2222}
+.c-1{background:#f0fdf4;border-color:#bbf7d0} body.dark .c-1{background:#0f2417;border-color:#1e4d30}
+.c-2{background:#fffbeb;border-color:#fde68a} body.dark .c-2{background:#261e0d;border-color:#594419}
+.c-3{background:#fff1f2;border-color:#fecdd3} body.dark .c-3{background:#261016;border-color:#5c2030}
+.c-4{background:#eff6ff;border-color:#bfdbfe} body.dark .c-4{background:#101c2e;border-color:#1e3a63}
+.c-5{background:#f0f9ff;border-color:#bae6fd} body.dark .c-5{background:#0d202b;border-color:#1b455e}
+.c-6{background:#fefce8;border-color:#fef08a} body.dark .c-6{background:#24210c;border-color:#524b17}
+.c-7{background:#fdf4ff;border-color:#f5d0fe} body.dark .c-7{background:#241126;border-color:#542159}
+.c-8{background:#ecfeff;border-color:#a5f3fc} body.dark .c-8{background:#0c2326;border-color:#194b52}
+.c-9{background:#eef2ff;border-color:#c7d2fe} body.dark .c-9{background:#13162b;border-color:#282f61}
+.c-10{background:#f0fdfa;border-color:#99f6e4} body.dark .c-10{background:#0d2420;border-color:#1b4d44}
+.c-11{background:#faf5ff;border-color:#e9d5ff} body.dark .c-11{background:#1c1226;border-color:#41255c}
+.c-12{background:#fff7ed;border-color:#fed7aa} body.dark .c-12{background:#26180c;border-color:#593618}
+.drag-ghost{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%) scale(1.08);opacity:.92;width:140px;border-radius:18px;padding:10px;background:var(--card);border:2.5px solid var(--acc);box-shadow:0 14px 30px rgba(0,0,0,.25);text-align:center}
+.shop-bar{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:10px;margin-bottom:10px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--brd);font-size:.84rem;font-weight:700}
+.dept-hdr{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+.store-hdr{font-size:.98rem;font-weight:800;background:var(--soft);color:var(--acc-dk);padding:8px 12px;border-radius:12px;margin:16px 0 8px}
+body.dark .store-hdr{color:var(--acc)}
+.c-wrap{position:relative;overflow:hidden;border-radius:18px;margin-bottom:10px;background:var(--acc)}
+.c-swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#fff;font-weight:800;font-size:.95rem}
+.c-item{position:relative;border-radius:18px;padding:14px;border:2px solid var(--urg-brd);background:var(--urg-bg);transition:transform .2s ease;touch-action:pan-y}
+.c-item.offer{border:1.5px solid var(--off-brd);background:var(--off-bg);opacity:.78}
+.c-row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.chk-circle{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--acc);background:var(--card);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.c-emoji{font-size:1.85rem;flex-shrink:0}
+.c-info{min-width:0}
+.c-title{font-size:1.08rem;font-weight:800;word-break:break-word}
+.c-note{font-size:.82rem;color:var(--mut);font-weight:700;margin-top:2px}
+.c-del{background:rgba(239,68,68,.12);color:var(--danger);border:none;width:34px;height:34px;border-radius:10px;font-weight:800;font-size:1rem;cursor:pointer;flex-shrink:0}
+.c-row2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,.18);flex-wrap:wrap}
+.qty-box{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:3px}
+.q-btn{width:34px;height:34px;border:none;background:var(--bg);color:var(--txt);border-radius:9px;font-size:1.1rem;font-weight:800;cursor:pointer}
+.q-val{min-width:28px;text-align:center;font-weight:800;font-size:1rem}
+.tag-btn{border:1px solid var(--brd);background:var(--card);color:var(--txt);border-radius:10px;padding:7px 10px;font-size:.78rem;font-weight:700;cursor:pointer}
+.tag-btn.act-off{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+body.dark .tag-btn.act-off{background:#451a03;color:#fbbf24;border-color:#d97706}
+.drawer{background:var(--card);border:1px solid var(--brd);border-radius:18px;margin-top:18px;overflow:hidden}
+.drawer-hdr{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.95rem;cursor:pointer}
+.drawer-body{padding:0 14px 14px;border-top:1px solid var(--brd)}
+.done-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--brd);color:var(--mut)}
+.done-row span{text-decoration:line-through;font-weight:600}
+.clear-done-btn{width:100%;margin-top:12px;padding:12px;border:none;border-radius:12px;background:var(--danger);color:#fff;font-weight:800;font-size:.9rem;cursor:pointer}
+.map-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:14px;margin-bottom:12px}
+.map-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);border-radius:12px;margin-bottom:6px;font-weight:700;font-size:.88rem}
+.map-arrows{display:flex;gap:6px}
+.m-btn{width:36px;height:34px;border:1px solid var(--brd);background:var(--card);color:var(--txt);border-radius:9px;font-weight:800;cursor:pointer}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:10px}
+@media(min-width:500px){.modal-bg{align-items:center}}
+.modal{background:var(--card);color:var(--txt);width:100%;max-width:440px;border-radius:24px;padding:18px;border:1px solid var(--brd);max-height:90vh;overflow-y:auto}
+.modal h2{margin:0 0 12px;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.field-lbl{display:block;font-size:.78rem;font-weight:800;color:var(--mut);text-transform:uppercase;margin:12px 0 6px}
+.m-in{width:100%;height:46px;padding:10px 12px;font-size:16px;font-weight:700;border-radius:12px;border:1.5px solid var(--brd);background:var(--bg);color:var(--txt);outline:none}
+.quick-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.q-pill{border:1px solid var(--brd);background:var(--bg);color:var(--txt);padding:6px 10px;border-radius:9px;font-size:.8rem;font-weight:700;cursor:pointer}
+.offer-box{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--bg);margin-top:12px;cursor:pointer;font-weight:800}
+.offer-box input{width:22px;height:22px;accent-color:#f59e0b}
+.modal-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:18px}
+.btn-sec{padding:14px;border-radius:14px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-weight:800;font-size:.95rem;cursor:pointer}
+.btn-pri{padding:14px;border-radius:14px;border:none;background:var(--acc);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer}
+.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.e-opt{height:42px;font-size:1.4rem;border-radius:10px;border:1.5px solid var(--brd);background:var(--bg);cursor:pointer}
+.e-opt.sel{border-color:var(--acc);background:var(--soft)}
+.lock-screen{text-align:center;padding:50px 20px;background:var(--card);border-radius:24px;border:1px solid var(--brd);margin-top:40px}
+</style>
+</head>
+<body>
+<div class="app" id="lockView" style="display:none">
+  <div class="lock-screen">
+    <div style="font-size:2.6rem;margin-bottom:10px">🔒</div>
+    <h2 style="margin:0 0 8px">Accesso Riservato</h2>
+    <p style="margin:0;color:var(--mut);font-size:.92rem;line-height:1.4">Questa applicazione richiede un link personale valido per accedere alla lista della tua famiglia.</p>
+  </div>
+</div>
+
+<div class="app" id="appView" style="display:none">
+  <div class="hdr">
+    <h1>🛒 Lista della Spesa</h1>
+    <div class="hdr-right">
+      <button type="button" class="theme-btn" id="btnTheme" title="Tema chiaro/nero">🌙</button>
+      <span class="live-badge off" id="liveBadge">OFFLINE</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button type="button" class="nav-btn act" id="tabCat" onclick="switchTab('cat')">📦 Catalogo</button>
+    <button type="button" class="nav-btn" id="tabCart" onclick="switchTab('cart')">🛒 Carrello (<span id="navCount">0</span>)</button>
+    <button type="button" class="nav-btn" id="tabMap" onclick="switchTab('map')">🏪 Negozi</button>
+  </div>
+
+  <div id="viewCat">
+    <div class="cart-drop" id="dropCart">
+      <div class="cart-drop-top">
+        <div class="cart-drop-info">
+          <div class="cart-drop-title">🛒 Trascina qui i prodotti</div>
+          <div class="cart-drop-sub" id="dcSub">Nel carrello: 0 articoli (o doppio tocco)</div>
+        </div>
+        <button type="button" class="open-cart-btn" onclick="switchTab('cart')">Apri Lista</button>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" class="search-in" id="searchIn" placeholder="Cerca prodotto (es. mela, latte...)">
+      <button type="button" class="clear-search" id="clrSearch" style="display:none">✕</button>
+    </div>
+
+    <div id="smartBanner"></div>
+    <div class="chips" id="deptChips"></div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+
+  <div id="viewCart" style="display:none">
+    <div class="shop-bar">
+      <div class="chips" id="storeChips" style="margin-bottom:0"></div>
+      <div class="toggle-row" id="groupToggleRow">
+        <span>🏪 Raggruppa per supermercato</span>
+        <input type="checkbox" id="chkGroupStore" onchange="renderCart()" style="width:20px;height:20px;accent-color:var(--acc)">
+      </div>
+    </div>
+
+    <div id="cartListMount"></div>
+
+    <div class="drawer" id="takenDrawer" style="display:none">
+      <div class="drawer-hdr" onclick="toggleTakenDrawer()">
+        <span>✅ Già presi (<span id="takenCount">0</span>)</span>
+        <span id="takenArrow">▼</span>
+      </div>
+      <div class="drawer-body" id="takenBody" style="display:none">
+        <div id="takenListMount"></div>
+        <button type="button" class="clear-done-btn" onclick="clearAllTaken()">🗑️ Elimina già presi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewMap" style="display:none">
+    <div class="map-card">
+      <span class="field-lbl" style="margin-top:0">Supermercati della famiglia</span>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" class="m-in" id="newStoreIn" placeholder="Es. Esselunga, Lidl, Conad...">
+        <button type="button" class="btn-pri" style="padding:0 16px" onclick="addStore()">➕</button>
+      </div>
+      <div class="chips" id="mapStoreChips" style="margin-bottom:0"></div>
+    </div>
+    <div class="map-card" id="mapEditorBox"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalAdd">
+  <div class="modal">
+    <h2><span id="mAddEmoji">🍎</span> <span id="mAddName">Mele</span></h2>
+    <div style="font-size:.8rem;color:var(--mut);font-weight:700;margin-top:-8px" id="mAddDept">Frutta</div>
+
+    <span class="field-lbl">Quantità</span>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button type="button" class="btn-sec" style="width:54px;font-size:1.3rem" onclick="stepModalQty(-1)">−</button>
+      <input type="number" class="m-in" id="mAddQty" value="1" min="1" style="text-align:center;font-size:1.25rem">
+      <button type="button" class="btn-sec" style="width:54px;font-size:1.3rem" onclick="stepModalQty(1)">+</button>
+    </div>
+
+    <span class="field-lbl">Marca / Confezione (opzionale)</span>
+    <input type="text" class="m-in" id="mAddNote" placeholder="Es. Barilla, Pacco da 4, 500g...">
+    <div class="quick-pills">
+      <button type="button" class="q-pill" onclick="addQuickNote('x2')">x2</button>
+      <button type="button" class="q-pill" onclick="addQuickNote('x4')">x4</button>
+      <button type="button" class="q-pill" onclick="addQuickNote('x6')">x6</button>
+      <button type="button" class="q-pill" onclick="addQuickNote('500g')">500g</button>
+      <button type="button" class="q-pill" onclick="addQuickNote('1kg')">1kg</button>
+      <button type="button" class="q-pill" onclick="addQuickNote('1,5L')">1,5L</button>
+    </div>
+
+    <span class="field-lbl">Supermercato</span>
+    <div class="chips" id="mStoreChips" style="margin-bottom:0"></div>
+
+    <label class="offer-box">
+      <input type="checkbox" id="mOfferChk">
+      <span>🏷️ Solo se in offerta</span>
+    </label>
+
+    <div class="modal-btns">
+      <button type="button" class="btn-sec" onclick="closeModal('modalAdd')">Annulla</button>
+      <button type="button" class="btn-pri" onclick="confirmAddToCart()">✅ Metti nel Carrello</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalProd">
+  <div class="modal">
+    <h2><span id="mProdPreview">📦</span> <span id="mProdTitle">Nuovo Prodotto</span></h2>
+
+    <span class="field-lbl">Nome prodotto</span>
+    <input type="text" class="m-in" id="mProdName" oninput="onProdNameInput()">
+
+    <span class="field-lbl">Reparto</span>
+    <select class="m-in" id="mProdDept" onchange="onProdNameInput()"></select>
+
+    <span class="field-lbl">Scegli icona</span>
+    <div class="emoji-grid" id="mEmojiGrid"></div>
+
+    <label class="offer-box" id="mSaveCatalogWrap" style="margin-top:14px">
+      <input type="checkbox" id="mSaveCatalog" checked>
+      <span>Salva nell'anagrafica della famiglia</span>
+    </label>
+
+    <div class="modal-btns">
+      <button type="button" class="btn-sec" onclick="closeModal('modalProd')">Annulla</button>
+      <button type="button" class="btn-pri" onclick="saveCatalogProduct()">Conferma</button>
+    </div>
+  </div>
+</div>
+const gBase = ['https://www', 'gstatic', 'com/firebasejs/10.12.2'].join('.');
+const { initializeApp } = await import(`${gBase}/firebase-app.js`);
+const { getDatabase, ref, set, update, remove, onValue, push } = await import(`${gBase}/firebase-database.js`);
+
+const urlParams = new URLSearchParams(window.location.search);
+let familyCode = urlParams.get('f');
+if (familyCode) {
+  familyCode = familyCode.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+  localStorage.setItem('spesa_family_code', familyCode);
+} else {
+  familyCode = localStorage.getItem('spesa_family_code');
+}
+if (!familyCode) {
+  document.getElementById('lockView').style.display = 'block';
+  throw new Error('Accesso non autorizzato');
+}
+document.getElementById('appView').style.display = 'block';
+
+const btnTheme = document.getElementById('btnTheme');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  btnTheme.textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('spesa_dark', dark ? '1' : '0');
+}
+const savedDark = localStorage.getItem('spesa_dark');
+applyTheme(savedDark !== null ? savedDark === '1' : window.matchMedia('(prefers-color-scheme:dark)').matches);
+btnTheme.onclick = () => applyTheme(!document.body.classList.contains('dark'));
+
+const DEPTS = [
+  { id: 'frutta', name: 'Frutta', icon: '🍎', cls: 'c-0' },
+  { id: 'verdura', name: 'Verdura', icon: '🥬', cls: 'c-1' },
+  { id: 'forno', name: 'Pane e Prodotti da Forno', icon: '🥖', cls: 'c-2' },
+  { id: 'carne', name: 'Carne e Salumi', icon: '🥩', cls: 'c-3' },
+  { id: 'pesce', name: 'Pesce', icon: '🐟', cls: 'c-4' },
+  { id: 'latticini', name: 'Latte, Latticini e Uova', icon: '🧀', cls: 'c-5' },
+  { id: 'dispensa', name: 'Pasta, Riso e Dispensa', icon: '🍝', cls: 'c-6' },
+  { id: 'colazione', name: 'Colazione e Dolci', icon: '🍪', cls: 'c-7' },
+  { id: 'surgelati', name: 'Surgelati', icon: '❄️', cls: 'c-8' },
+  { id: 'bevande', name: 'Bevande', icon: '🥤', cls: 'c-9' },
+  { id: 'pulizia', name: 'Pulizia della Casa', icon: '🧹', cls: 'c-10' },
+  { id: 'igiene', name: 'Igiene Personale', icon: '🧴', cls: 'c-11' },
+  { id: 'bambini', name: 'Bambini e Animali', icon: '🐾', cls: 'c-12' }
+];
+
+const INITIAL_164 = [
+  ['Mele','frutta','🍎'],['Pere','frutta','🍐'],['Banane','frutta','🍌'],['Arance','frutta','🍊'],
+  ['Mandarini','frutta','🍊'],['Limoni','frutta','🍋'],['Kiwi','frutta','🥝'],['Uva','frutta','🍇'],
+  ['Fragole','frutta','🍓'],['Pesche','frutta','🍑'],['Albicocche','frutta','🍑'],['Ciliegie','frutta','🍒'],
+  ['Anguria','frutta','🍉'],['Melone','frutta','🍈'],['Ananas','frutta','🍍'],['Frutti di bosco','frutta','🫐'],
+  ['Frutta secca (noci, mandorle)','frutta','🥜'],['Frutta disidratata','frutta','🍇'],
+  ['Insalata','verdura','🥬'],['Pomodori','verdura','🍅'],['Carote','verdura','🥕'],['Zucchine','verdura','🥒'],
+  ['Melanzane','verdura','🍆'],['Peperoni','verdura','🫑'],['Patate','verdura','🥔'],['Cipolle','verdura','🧅'],
+  ['Aglio','verdura','🧄'],['Sedano','verdura','🥬'],['Finocchi','verdura','🥬'],['Broccoli','verdura','🥦'],
+  ['Cavolfiore','verdura','🥦'],['Spinaci','verdura','🍃'],['Bietole','verdura','🍃'],['Zucca','verdura','🎃'],
+  ['Funghi','verdura','🍄'],['Cetrioli','verdura','🥒'],['Rucola','verdura','🌿'],
+  ['Erbe aromatiche (prezzemolo, basilico)','verdura','🌿'],['Verdure già lavate in busta','verdura','🥗'],
+  ['Pane fresco','forno','🥖'],['Pane in cassetta','forno','🍞'],['Pane integrale','forno','🍞'],
+  ['Fette biscottate','forno','🍞'],['Crackers','forno','🍘'],['Grissini','forno','🥖'],
+  ['Piadine','forno','🫓'],['Pane grattugiato','forno','🥖'],['Pizza o basi pronte','forno','🍕'],
+  ['Petto di pollo','carne','🍗'],['Cosce di pollo','carne','🍗'],['Tacchino','carne','🦃'],
+  ['Macinato','carne','🥩'],['Fettine di manzo','carne','🥩'],['Maiale (lonza, braciole)','carne','🥩'],
+  ['Salsicce','carne','🌭'],['Hamburger','carne','🍔'],['Prosciutto cotto','carne','🥓'],
+  ['Prosciutto crudo','carne','🥓'],['Bresaola','carne','🥩'],['Mortadella','carne','🥓'],
+  ['Salame','carne','🥓'],['Speck','carne','🥓'],['Wurstel','carne','🌭'],
+  ['Salmone','pesce','🍣'],['Merluzzo','pesce','🐟'],['Orata o branzino','pesce','🐟'],
+  ['Gamberi','pesce','🦐'],['Pesce surgelato','pesce','🐟'],['Tonno in scatola','pesce','🥫'],
+  ['Sgombro in scatola','pesce','🥫'],['Alici','pesce','🐟'],['Bastoncini di pesce','pesce','🍤'],
+  ['Latte','latticini','🥛'],['Latte vegetale','latticini','🥛'],['Yogurt bianco','latticini','🥣'],
+  ['Yogurt alla frutta','latticini','🥣'],['Burro','latticini','🧈'],['Panna da cucina','latticini','🥛'],
+  ['Mozzarella','latticini','🧀'],['Parmigiano o Grana','latticini','🧀'],['Ricotta','latticini','🧀'],
+  ['Stracchino','latticini','🧀'],['Formaggio a fette','latticini','🧀'],['Mascarpone','latticini','🍨'],
+  ['Formaggi stagionati','latticini','🧀'],['Uova','latticini','🥚'],
+  ['Pasta corta','dispensa','🍝'],['Pasta lunga','dispensa','🍝'],['Pasta integrale','dispensa','🍝'],
+  ['Pasta fresca o ripiena','dispensa','🥟'],['Riso','dispensa','🍚'],['Farina','dispensa','🌾'],
+  ['Legumi secchi','dispensa','🫘'],['Legumi in scatola (ceci, fagioli)','dispensa','🥫'],
+  ['Passata di pomodoro','dispensa','🍅'],['Pelati','dispensa','🥫'],['Olio extravergine di oliva','dispensa','🫒'],
+  ['Olio di semi','dispensa','🌻'],['Aceto','dispensa','🍾'],['Sale','dispensa','🧂'],
+  ['Pepe e spezie','dispensa','🌶️'],['Dado o brodo','dispensa','🍲'],['Zucchero','dispensa','🍬'],
+  ['Miele','dispensa','🍯'],['Sughi pronti','dispensa','🍝'],['Pesto','dispensa','🌿'],
+  ['Maionese','dispensa','🥫'],['Olive','dispensa','🫒'],['Sottoli e sottaceti','dispensa','🥒'],
+  ['Caffè','colazione','☕'],['Tè e tisane','colazione','🫖'],['Biscotti','colazione','🍪'],
+  ['Cereali','colazione','🥣'],['Fiocchi d\'avena','colazione','🌾'],['Marmellata','colazione','🍓'],
+  ['Crema spalmabile','colazione','🍫'],['Merendine','colazione','🥐'],['Cioccolato','colazione','🍫'],
+  ['Cacao','colazione','🍫'],['Lievito per dolci','colazione','🧁'],
+  ['Verdure surgelate','surgelati','🥦'],['Minestrone surgelato','surgelati','🍲'],['Piselli','surgelati','🟢'],
+  ['Patatine da forno','surgelati','🍟'],['Pizza surgelata','surgelati','🍕'],['Gelato','surgelati','🍨'],
+  ['Acqua naturale','bevande','💧'],['Acqua frizzante','bevande','🫧'],['Succhi di frutta','bevande','🧃'],
+  ['Bibite','bevande','🥤'],['Birra','bevande','🍺'],['Vino','bevande','🍷'],
+  ['Detersivo piatti','pulizia','🧽'],['Pastiglie lavastoviglie','pulizia','🍽️'],['Detersivo lavatrice','pulizia','🧺'],
+  ['Ammorbidente','pulizia','🌸'],['Sgrassatore','pulizia','🧴'],['Detergente pavimenti','pulizia','🧹'],
+  ['Candeggina','pulizia','🧪'],['Anticalcare','pulizia','✨'],['Spugne','pulizia','🧽'],
+  ['Sacchi della spazzatura','pulizia','🗑️'],['Carta da cucina','pulizia','🧻'],['Pellicola e alluminio','pulizia','🎞️'],
+  ['Sacchetti gelo','pulizia','❄️'],
+  ['Carta igienica','igiene','🧻'],['Sapone mani','igiene','🧼'],['Bagnoschiuma','igiene','🛁'],
+  ['Shampoo','igiene','🧴'],['Balsamo','igiene','🧴'],['Dentifricio','igiene','🪥'],
+  ['Spazzolini','igiene','🪥'],['Deodorante','igiene','💨'],['Fazzoletti','igiene','🤧'],
+  ['Assorbenti','igiene','🩹'],['Cotone e cotton fioc','igiene','☁️'],['Crema per il corpo','igiene','🧴'],
+  ['Rasoi','igiene','🪒'],
+  ['Pannolini','bambini','👶'],['Salviette umidificate','bambini','🧻'],['Omogeneizzati','bambini','🍼'],
+  ['Crocchette per animali','bambini','🐶'],['Scatolette per animali','bambini','🐱'],['Lettiera','bambini','🐈']
+];
+const KEYWORD_EMOJIS = {
+  mela:'🍎',mele:'🍎',pera:'🍐',pere:'🍐',banana:'🍌',banane:'🍌',arancia:'🍊',limone:'🍋',fragola:'🍓',
+  pollo:'🍗',carne:'🥩',bistecca:'🥩',prosciutto:'🥓',salame:'🥓',pesce:'🐟',tonno:'🥫',gamberi:'🦐',
+  latte:'🥛',formaggio:'🧀',mozzarella:'🧀',uova:'🥚',uovo:'🥚',burro:'🧈',yogurt:'🥣',
+  pane:'🥖',pizza:'🍕',pasta:'🍝',riso:'🍚',pomodoro:'🍅',insalata:'🥬',patate:'🥔',carote:'🥕',
+  caffe:'☕',biscotti:'🍪',cioccolato:'🍫',torta:'🍰',gelato:'🍨',acqua:'💧',vino:'🍷',birra:'🍺',
+  carta:'🧻',sapone:'🧼',detersivo:'🧴',cane:'🐶',gatto:'🐱',pannolini:'👶',batterie:'🔋'
+};
+
+const dbHost = ['lista-spesa-condivisa-19911-default-rtdb', 'europe-west1', 'firebasedatabase', 'app'].join('.');
+const app = initializeApp({
+  databaseURL: `https://${dbHost}`
+});
+const db = getDatabase(app);
+const baseRef = ref(db, `liste/${familyCode}`);
+
+let catalog = {}, cart = {}, stores = { qualsiasi: { name: 'Qualsiasi', order: DEPTS.map(d => d.id) } };
+let activeDeptFilter = 'all', activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
+let lastUsedStore = localStorage.getItem('spesa_last_store') || 'qualsiasi';
+let pendingProd = null, editingCatalogId = null, selectedEmoji = '📦', takenOpen = false;
+
+onValue(ref(db, '.info/connected'), snap => {
+  const b = document.getElementById('liveBadge');
+  if (snap.val() === true) { b.textContent = 'LIVE'; b.classList.remove('off'); }
+  else { b.textContent = 'OFFLINE'; b.classList.add('off'); }
+});
+
+onValue(baseRef, snap => {
+  const data = snap.val();
+  if (!data || !data.initialized) {
+    const initCat = {};
+    INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], emoji: p[2], fav: false }; });
+    set(baseRef, {
+      initialized: true,
+      catalog: initCat,
+      stores: { qualsiasi: { name: 'Qualsiasi', order: DEPTS.map(d => d.id) } },
+      cart: {}
+    });
+    return;
+  }
+  catalog = data.catalog || {};
+  cart = data.cart || {};
+  stores = data.stores || { qualsiasi: { name: 'Qualsiasi', order: DEPTS.map(d => d.id) } };
+  if (!stores[selectedMapStore]) selectedMapStore = Object.keys(stores)[0] || 'qualsiasi';
+  if (!stores[lastUsedStore]) lastUsedStore = 'qualsiasi';
+  updateUI();
+});
+
+function updateUI() {
+  const activeItems = Object.values(cart).filter(i => !i.taken);
+  document.getElementById('navCount').textContent = activeItems.length;
+  document.getElementById('dcSub').textContent = `Nel carrello: ${activeItems.length} articol${activeItems.length === 1 ? 'o' : 'i'} (o doppio tocco)`;
+  renderDeptChips();
+  renderCatalog();
+  renderCart();
+  renderMapEditor();
+}
+
+window.switchTab = function(t) {
+  ['cat','cart','map'].forEach(k => {
+    document.getElementById('view' + k[0].toUpperCase() + k.slice(1)).style.display = (k === t) ? 'block' : 'none';
+    document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).classList.toggle('act', k === t);
+  });
+};
+
+function normalizeStr(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").trim();
+}
+function singularize(word) {
+  return (word.length > 3 && /[aeiou]$/.test(word)) ? word.slice(0, -1) : word;
+}
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+    }
+  }
+  return dp[m][n];
+}
+
+const searchIn = document.getElementById('searchIn');
+const clrSearch = document.getElementById('clrSearch');
+searchIn.addEventListener('input', () => {
+  clrSearch.style.display = searchIn.value ? 'block' : 'none';
+  renderCatalog();
+});
+clrSearch.onclick = () => { searchIn.value = ''; clrSearch.style.display = 'none'; renderCatalog(); };
+
+function renderDeptChips() {
+  const wrap = document.getElementById('deptChips');
+  let html = `<button type="button" class="chip ${activeDeptFilter==='all'?'act':''}" onclick="setDeptFilter('all')">🔤 Tutti (A-Z)</button>`;
+  html += `<button type="button" class="chip ${activeDeptFilter==='fav'?'act':''}" onclick="setDeptFilter('fav')">⭐ Preferiti</button>`;
+  DEPTS.forEach(d => {
+    html += `<button type="button" class="chip ${activeDeptFilter===d.id?'act':''}" onclick="setDeptFilter('${d.id}')">${d.icon} ${d.name}</button>`;
+  });
+  wrap.innerHTML = html;
+}
+window.setDeptFilter = function(f) { activeDeptFilter = f; renderDeptChips(); renderCatalog(); };
+
+function renderCatalog() {
+  const qRaw = searchIn.value.trim();
+  const qNorm = normalizeStr(qRaw);
+  const qSing = singularize(qNorm);
+  const grid = document.getElementById('prodGrid');
+  const banner = document.getElementById('smartBanner');
+
+  let entries = Object.entries(catalog).map(([id, item]) => ({ id, ...item }));
+  entries.sort((a, b) => a.name.localeCompare(b.name, 'it'));
+
+  if (!qNorm) {
+    banner.innerHTML = '';
+    if (activeDeptFilter === 'fav') entries = entries.filter(p => p.fav);
+    else if (activeDeptFilter !== 'all') entries = entries.filter(p => p.dept === activeDeptFilter);
+  } else {
+    entries = entries.filter(p => {
+      const pNorm = normalizeStr(p.name);
+      return pNorm.includes(qNorm) || (qSing.length >= 3 && pNorm.includes(qSing));
+    });
+
+    let similar = null;
+    if (entries.length === 0 && qNorm.length >= 3) {
+      let bestDist = 3;
+      Object.entries(catalog).forEach(([id, item]) => {
+        const firstWord = normalizeStr(item.name).split(' ')[0];
+        const dist = levenshtein(qNorm, firstWord);
+        if (dist < bestDist) { bestDist = dist; similar = { id, ...item }; }
+      });
+    }
+
+    if (entries.length === 0) {
+      let bHtml = '';
+      if (similar) {
+        const dObj = DEPTS.find(d => d.id === similar.dept) || DEPTS[0];
+        bHtml += `<div class="alert-box"><div class="alert-title">⚠️ Forse cercavi un prodotto già esistente?</div>
+          <div class="sim-item"><span><strong>${similar.emoji} ${similar.name}</strong> (${dObj.name})</span>
+          <button type="button" class="btn-sm" onclick="openAddModal('${similar.id}')">Usa questo</button></div></div>`;
+      }
+      bHtml += `<button type="button" class="create-banner" onclick="openNewProdModal('${qRaw.replace(/'/g,"\\'")}')">➕ Crea e aggiungi "${qRaw}"</button>`;
+      banner.innerHTML = bHtml;
+    } else {
+      banner.innerHTML = '';
+    }
+  }
+
+  grid.innerHTML = entries.map(p => {
+    const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
+    return `<div class="p-card ${dObj.cls}" data-pid="${p.id}">
+      <div class="p-top">
+        <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
+        <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
+      </div>
+      <div class="p-emoji">${p.emoji}</div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-dept">${dObj.name}</div>
+    </div>`;
+  }).join('');
+
+  bindCardDragAndTap();
+}
+
+window.toggleFav = function(id) {
+  if (catalog[id]) update(ref(db, `liste/${familyCode}/catalog/${id}`), { fav: !catalog[id].fav });
+};
+
+function bindCardDragAndTap() {
+  const dropZone = document.getElementById('dropCart');
+  document.querySelectorAll('.p-card').forEach(card => {
+    const pid = card.dataset.pid;
+    let lastTap = 0, ghost = null, isDragging = false, startX = 0, startY = 0;
+
+    card.addEventListener('click', () => {
+      const now = Date.now();
+      if (now - lastTap < 350) openAddModal(pid);
+      lastTap = now;
+    });
+
+    card.addEventListener('touchstart', e => {
+      if (e.target.closest('button')) return;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; isDragging = false;
+    }, { passive: true });
+
+    card.addEventListener('touchmove', e => {
+      if (e.target.closest('button')) return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX, dy = t.clientY - startY;
+      if (!isDragging && dy < -18 && Math.abs(dy) > Math.abs(dx)) {
+        isDragging = true;
+        const p = catalog[pid];
+        ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.innerHTML = `<div style="font-size:2rem">${p.emoji}</div><div style="font-weight:800;font-size:.85rem">${p.name}</div>`;
+        document.body.appendChild(ghost);
+      }
+      if (isDragging && ghost) {
+        e.preventDefault();
+        ghost.style.left = t.clientX + 'px';
+        ghost.style.top = t.clientY + 'px';
+        const rect = dropZone.getBoundingClientRect();
+        dropZone.classList.toggle('over', t.clientY <= rect.bottom + 20);
+      }
+    }, { passive: false });
+
+    card.addEventListener('touchend', e => {
+      if (isDragging && ghost) {
+        const t = e.changedTouches[0];
+        const rect = dropZone.getBoundingClientRect();
+        const dropped = t.clientY <= rect.bottom + 25;
+        ghost.remove(); ghost = null; isDragging = false;
+        dropZone.classList.remove('over');
+        if (dropped) openAddModal(pid);
+      }
+    });
+
+    card.setAttribute('draggable', 'true');
+    card.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', pid));
+  });
+
+  dropZone.ondragover = e => { e.preventDefault(); dropZone.classList.add('over'); };
+  dropZone.ondragleave = () => dropZone.classList.remove('over');
+  dropZone.ondrop = e => {
+    e.preventDefault(); dropZone.classList.remove('over');
+    const pid = e.dataTransfer.getData('text/plain');
+    if (pid && catalog[pid]) openAddModal(pid);
+  };
+}
+window.openAddModal = function(pid, tempProd = null) {
+  const p = tempProd || catalog[pid];
+  if (!p) return;
+  pendingProd = { pid: tempProd ? null : pid, ...p };
+  const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
+
+  document.getElementById('mAddEmoji').textContent = p.emoji;
+  document.getElementById('mAddName').textContent = p.name;
+  document.getElementById('mAddDept').textContent = dObj.name;
+  document.getElementById('mAddQty').value = 1;
+  document.getElementById('mAddNote').value = '';
+  document.getElementById('mOfferChk').checked = false;
+
+  renderModalStoreChips(lastUsedStore);
+  document.getElementById('modalAdd').style.display = 'flex';
+};
+
+window.renderModalStoreChips = function(selected) {
+  lastUsedStore = selected;
+  document.getElementById('mStoreChips').innerHTML = Object.entries(stores).map(([sid, s]) =>
+    `<button type="button" class="chip ${sid===selected?'act':''}" onclick="renderModalStoreChips('${sid}')">${s.name}</button>`
+  ).join('');
+};
+
+window.stepModalQty = function(d) {
+  const el = document.getElementById('mAddQty');
+  el.value = Math.max(1, (+el.value || 1) + d);
+};
+window.addQuickNote = function(txt) {
+  const el = document.getElementById('mAddNote');
+  el.value = el.value ? el.value + ' ' + txt : txt;
+};
+
+window.confirmAddToCart = function() {
+  if (!pendingProd) return;
+  const qty = Math.max(1, +document.getElementById('mAddQty').value || 1);
+  const note = document.getElementById('mAddNote').value.trim();
+  const offer = document.getElementById('mOfferChk').checked;
+  localStorage.setItem('spesa_last_store', lastUsedStore);
+
+  push(ref(db, `liste/${familyCode}/cart`), {
+    name: pendingProd.name, dept: pendingProd.dept, emoji: pendingProd.emoji,
+    qty, note, store: lastUsedStore, offer, taken: false, ts: Date.now()
+  });
+  closeModal('modalAdd');
+};
+
+window.openNewProdModal = function(prefillName) {
+  editingCatalogId = null;
+  document.getElementById('mProdTitle').textContent = 'Nuovo Prodotto';
+  document.getElementById('mProdName').value = prefillName;
+  document.getElementById('mSaveCatalogWrap').style.display = 'flex';
+  document.getElementById('mSaveCatalog').checked = true;
+  fillDeptSelect('dispensa');
+  onProdNameInput();
+  document.getElementById('modalProd').style.display = 'flex';
+};
+
+window.openEditProdModal = function(pid) {
+  const p = catalog[pid];
+  if (!p) return;
+  editingCatalogId = pid;
+  document.getElementById('mProdTitle').textContent = 'Modifica Prodotto';
+  document.getElementById('mProdName').value = p.name;
+  document.getElementById('mSaveCatalogWrap').style.display = 'none';
+  fillDeptSelect(p.dept);
+  selectedEmoji = p.emoji;
+  document.getElementById('mProdPreview').textContent = selectedEmoji;
+  renderEmojiChoices();
+  document.getElementById('modalProd').style.display = 'flex';
+};
+
+function fillDeptSelect(sel) {
+  document.getElementById('mProdDept').innerHTML = DEPTS.map(d =>
+    `<option value="${d.id}" ${d.id===sel?'selected':''}>${d.icon} ${d.name}</option>`
+  ).join('');
+}
+
+window.onProdNameInput = function() {
+  const words = normalizeStr(document.getElementById('mProdName').value).split(' ');
+  let found = null;
+  for (const w of words) { if (KEYWORD_EMOJIS[w]) { found = KEYWORD_EMOJIS[w]; break; } }
+  const deptId = document.getElementById('mProdDept').value;
+  const dObj = DEPTS.find(d => d.id === deptId) || DEPTS[0];
+  selectedEmoji = found || dObj.icon;
+  document.getElementById('mProdPreview').textContent = selectedEmoji;
+  renderEmojiChoices();
+};
+
+function renderEmojiChoices() {
+  const deptId = document.getElementById('mProdDept').value;
+  const dObj = DEPTS.find(d => d.id === deptId) || DEPTS[0];
+  const extras = ['📦','🛒','⭐','🔥','🆕','✨','🥗','🍖','🧀','🥫','🧴','🧻'];
+  const list = Array.from(new Set([selectedEmoji, dObj.icon, ...extras])).slice(0, 12);
+  document.getElementById('mEmojiGrid').innerHTML = list.map(em =>
+    `<button type="button" class="e-opt ${em===selectedEmoji?'sel':''}" onclick="pickEmoji('${em}')">${em}</button>`
+  ).join('');
+}
+window.pickEmoji = function(em) {
+  selectedEmoji = em;
+  document.getElementById('mProdPreview').textContent = em;
+  renderEmojiChoices();
+};
+
+window.saveCatalogProduct = function() {
+  const name = document.getElementById('mProdName').value.trim();
+  const dept = document.getElementById('mProdDept').value;
+  if (!name) return alert('Inserisci il nome del prodotto.');
+
+  const normNew = singularize(normalizeStr(name));
+  const dup = Object.entries(catalog).find(([id, p]) =>
+    id !== editingCatalogId && singularize(normalizeStr(p.name)) === normNew
+  );
+  if (dup) return alert(`Esiste già in anagrafica: "${dup[1].name}". Usa quello oppure specifica una variante nella nota del carrello.`);
+
+  if (editingCatalogId) {
+    update(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}`), { name, dept, emoji: selectedEmoji });
+    closeModal('modalProd');
+  } else {
+    const saveToCat = document.getElementById('mSaveCatalog').checked;
+    const prodData = { name, dept, emoji: selectedEmoji, fav: false };
+    let newId = null;
+    if (saveToCat) newId = push(ref(db, `liste/${familyCode}/catalog`), prodData).key;
+    closeModal('modalProd');
+    searchIn.value = ''; clrSearch.style.display = 'none';
+    openAddModal(newId, saveToCat ? null : prodData);
+  }
+};
+
+window.closeModal = function(id) { document.getElementById(id).style.display = 'none'; };
+window.renderCart = function() {
+  const storeChips = document.getElementById('storeChips');
+  let sHtml = `<button type="button" class="chip ${activeStoreFilter==='all'?'act':''}" onclick="setStoreFilter('all')">📋 Lista Completa</button>`;
+  Object.entries(stores).forEach(([sid, s]) => {
+    if (sid === 'qualsiasi' && Object.keys(stores).length > 1) return;
+    sHtml += `<button type="button" class="chip ${activeStoreFilter===sid?'act':''}" onclick="setStoreFilter('${sid}')">🏪 ${s.name}</button>`;
+  });
+  storeChips.innerHTML = sHtml;
+
+  const groupToggleRow = document.getElementById('groupToggleRow');
+  groupToggleRow.style.display = (activeStoreFilter === 'all') ? 'flex' : 'none';
+  const groupByStore = (activeStoreFilter === 'all') && document.getElementById('chkGroupStore').checked;
+
+  const allEntries = Object.entries(cart).map(([id, item]) => ({ id, ...item }));
+  let active = allEntries.filter(i => !i.taken);
+  const taken = allEntries.filter(i => i.taken);
+
+  if (activeStoreFilter !== 'all') active = active.filter(i => i.store === activeStoreFilter);
+
+  const mount = document.getElementById('cartListMount');
+  if (active.length === 0) {
+    mount.innerHTML = `<div style="text-align:center;padding:36px 16px;color:var(--mut);font-weight:700"><div style="font-size:2.4rem;margin-bottom:8px">🛒</div>Nessun articolo da comprare in questa vista.</div>`;
+  } else if (groupByStore) {
+    let html = '';
+    Object.entries(stores).forEach(([sid, sObj]) => {
+      const storeItems = active.filter(i => i.store === sid);
+      if (storeItems.length === 0) return;
+      html += `<div class="store-hdr">🏪 ${sObj.name} (${storeItems.length})</div>`;
+      html += renderItemsByDeptOrder(storeItems, sObj.order || DEPTS.map(d => d.id));
+    });
+    mount.innerHTML = html;
+  } else {
+    const order = (activeStoreFilter !== 'all' && stores[activeStoreFilter]?.order) ? stores[activeStoreFilter].order : DEPTS.map(d => d.id);
+    mount.innerHTML = renderItemsByDeptOrder(active, order);
+  }
+
+  const drawer = document.getElementById('takenDrawer');
+  if (taken.length > 0) {
+    drawer.style.display = 'block';
+    document.getElementById('takenCount').textContent = taken.length;
+    document.getElementById('takenListMount').innerHTML = taken.map(item => `
+      <div class="done-row">
+        <span>${item.emoji} ${item.name} (${item.qty}${item.note ? ' · ' + item.note : ''})</span>
+        <button type="button" class="tag-btn" onclick="setItemTaken('${item.id}', false)">↩️ Ripristina</button>
+      </div>
+    `).join('');
+  } else {
+    drawer.style.display = 'none';
+  }
+  bindCartSwipe();
+};
+
+function renderItemsByDeptOrder(items, deptOrder) {
+  let html = '';
+  const fullOrder = Array.from(new Set([...deptOrder, ...DEPTS.map(d => d.id)]));
+  fullOrder.forEach(dId => {
+    const dItems = items.filter(i => i.dept === dId);
+    if (dItems.length === 0) return;
+    const dObj = DEPTS.find(d => d.id === dId) || DEPTS[0];
+    html += `<div class="dept-hdr">${dObj.icon} ${dObj.name}</div>`;
+    dItems.forEach(item => {
+      const sName = stores[item.store]?.name || 'Qualsiasi';
+      html += `<div class="c-wrap" data-cid="${item.id}">
+        <div class="c-swipe-bg"><span>✅ Preso</span><span>✅ Preso</span></div>
+        <div class="c-item ${item.offer ? 'offer' : ''}">
+          <div class="c-row1">
+            <div class="c-left">
+              <button type="button" class="chk-circle" onclick="setItemTaken('${item.id}', true)">✓</button>
+              <div class="c-emoji">${item.emoji}</div>
+              <div class="c-info">
+                <div class="c-title">${item.name}</div>
+                ${item.note ? `<div class="c-note">${item.note}</div>` : ''}
+              </div>
+            </div>
+            <button type="button" class="c-del" onclick="deleteCartItem('${item.id}')">✕</button>
+          </div>
+          <div class="c-row2">
+            <div class="qty-box">
+              <button type="button" class="q-btn" onclick="changeCartQty('${item.id}', -1)">−</button>
+              <span class="q-val">${item.qty}</span>
+              <button type="button" class="q-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
+            </div>
+            <button type="button" class="tag-btn" onclick="cycleItemStore('${item.id}')">🏪 ${sName}</button>
+            <button type="button" class="tag-btn ${item.offer?'act-off':''}" onclick="toggleItemOffer('${item.id}')">🏷️ Solo se in offerta</button>
+          </div>
+        </div>
+      </div>`;
+    });
+  });
+  return html;
+}
+window.setStoreFilter = function(sid) { activeStoreFilter = sid; renderCart(); };
+window.setItemTaken = function(id, taken) { update(ref(db, `liste/${familyCode}/cart/${id}`), { taken }); };
+window.changeCartQty = function(id, delta) {
+  const item = cart[id]; if (!item) return;
+  const next = item.qty + delta;
+  if (next < 1) return deleteCartItem(id);
+  update(ref(db, `liste/${familyCode}/cart/${id}`), { qty: next });
+};
+window.toggleItemOffer = function(id) {
+  const item = cart[id]; if (item) update(ref(db, `liste/${familyCode}/cart/${id}`), { offer: !item.offer });
+};
+window.cycleItemStore = function(id) {
+  const item = cart[id]; if (!item) return;
+  const keys = Object.keys(stores);
+  update(ref(db, `liste/${familyCode}/cart/${id}`), { store: keys[(keys.indexOf(item.store) + 1) % keys.length] });
+};
+window.deleteCartItem = function(id) {
+  const item = cart[id];
+  if (item && confirm(`Eliminare "${item.name}" dalla lista?`)) remove(ref(db, `liste/${familyCode}/cart/${id}`));
+};
+window.toggleTakenDrawer = function() {
+  takenOpen = !takenOpen;
+  document.getElementById('takenBody').style.display = takenOpen ? 'block' : 'none';
+  document.getElementById('takenArrow').textContent = takenOpen ? '▲' : '▼';
+};
+window.clearAllTaken = function() {
+  if (!confirm('Eliminare definitivamente tutti gli articoli già presi?')) return;
+  const updates = {};
+  Object.entries(cart).forEach(([id, item]) => { if (item.taken) updates[id] = null; });
+  update(ref(db, `liste/${familyCode}/cart`), updates);
+};
+
+function bindCartSwipe() {
+  document.querySelectorAll('.c-wrap').forEach(wrap => {
+    const cid = wrap.dataset.cid, card = wrap.querySelector('.c-item');
+    let startX = 0, startY = 0, dx = 0, swiping = false;
+    card.addEventListener('touchstart', e => {
+      if (e.target.closest('button')) return;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; dx = 0; swiping = false; card.style.transition = 'none';
+    }, { passive: true });
+    card.addEventListener('touchmove', e => {
+      if (e.target.closest('button')) return;
+      const curX = e.touches[0].clientX - startX, curY = e.touches[0].clientY - startY;
+      if (!swiping && Math.abs(curX) > 12 && Math.abs(curX) > Math.abs(curY)) swiping = true;
+      if (swiping) { dx = curX; card.style.transform = `translateX(${dx}px)`; }
+    }, { passive: true });
+    card.addEventListener('touchend', () => {
+      card.style.transition = 'transform .18s ease-out';
+      if (swiping && Math.abs(dx) > 95) {
+        card.style.transform = `translateX(${dx > 0 ? '100%' : '-100%'})`;
+        setTimeout(() => setItemTaken(cid, true), 150);
+      } else card.style.transform = 'translateX(0)';
+      swiping = false;
+    });
+  });
+}
+
+window.addStore = function() {
+  const input = document.getElementById('newStoreIn'), name = input.value.trim();
+  if (!name) return;
+  const sid = 'st_' + Date.now();
+  set(ref(db, `liste/${familyCode}/stores/${sid}`), { name, order: DEPTS.map(d => d.id) });
+  input.value = ''; selectedMapStore = sid;
+};
+
+function renderMapEditor() {
+  document.getElementById('mapStoreChips').innerHTML = Object.entries(stores).map(([sid, s]) =>
+    `<button type="button" class="chip ${sid===selectedMapStore?'act':''}" onclick="selectMapStore('${sid}')">${s.name}</button>`
+  ).join('');
+  const sObj = stores[selectedMapStore]; if (!sObj) return;
+  const order = Array.from(new Set([...(sObj.order || []), ...DEPTS.map(d => d.id)]));
+
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <strong style="font-size:.95rem">🗺️ Sequenza reparti: ${sObj.name}</strong>
+    ${selectedMapStore !== 'qualsiasi' ? `<button type="button" class="c-del" onclick="deleteStore('${selectedMapStore}')">🗑️</button>` : ''}
+  </div>`;
+  order.forEach((dId, idx) => {
+    const dObj = DEPTS.find(d => d.id === dId) || DEPTS[0];
+    html += `<div class="map-row">
+      <span>${idx + 1}. ${dObj.icon} ${dObj.name}</span>
+      <div class="map-arrows">
+        <button type="button" class="m-btn" ${idx===0?'disabled':''} onclick="moveMapDept(${idx}, -1)">▲</button>
+        <button type="button" class="m-btn" ${idx===order.length-1?'disabled':''} onclick="moveMapDept(${idx}, 1)">▼</button>
+      </div>
+    </div>`;
+  });
+  document.getElementById('mapEditorBox').innerHTML = html;
+}
+
+window.selectMapStore = function(sid) { selectedMapStore = sid; renderMapEditor(); };
+window.moveMapDept = function(idx, dir) {
+  const sObj = stores[selectedMapStore]; if (!sObj) return;
+  const order = Array.from(new Set([...(sObj.order || []), ...DEPTS.map(d => d.id)]));
+  const target = idx + dir;
+  if (target < 0 || target >= order.length) return;
+  [order[idx], order[target]] = [order[target], order[idx]];
+  update(ref(db, `liste/${familyCode}/stores/${selectedMapStore}`), { order });
+};
+window.deleteStore = function(sid) {
+  if (sid !== 'qualsiasi' && confirm(`Eliminare "${stores[sid].name}"?`)) {
+    remove(ref(db, `liste/${familyCode}/stores/${sid}`));
+    selectedMapStore = 'qualsiasi';
+  }
+};
+</script>
+</body>
+</html>
