@@ -30,13 +30,18 @@ h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .nav-btn.act{background:var(--acc);color:#fff}
 .nav-btn.over{background:var(--soft);border:2px dashed var(--acc);color:var(--acc);transform:scale(1.06)}
 .nav-num{font-size:1rem;font-weight:800}
-.search-row{display:flex;gap:8px;margin-bottom:10px}
+.search-row{display:flex;gap:8px;margin-bottom:8px}
 .search-wrap{position:relative;flex:1}
 .search-in{width:100%;height:46px;padding:10px 36px 10px 14px;font-size:16px;font-weight:600;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);outline:none}
 .search-in:focus{border-color:var(--acc)}
 .clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
 .view-toggle-btn{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
+.filter-bar{display:grid;grid-template-columns:auto auto 1fr;gap:6px;margin-bottom:10px;align-items:center}
+.f-btn{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.f-btn.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.dept-sel{width:100%;height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;outline:none;cursor:pointer;min-width:0}
+.dept-sel.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{border:1px solid var(--brd);background:var(--card);color:var(--txt);padding:7px 11px;border-radius:12px;font-size:.8rem;font-weight:700;white-space:nowrap;cursor:pointer;flex-shrink:0}
 .chip.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
@@ -45,8 +50,6 @@ h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .sim-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border-radius:12px;margin-top:6px}
 .btn-sm{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
 .create-banner{width:100%;padding:14px;border-radius:16px;border:2px dashed var(--acc);background:var(--soft);color:var(--txt);font-size:.95rem;font-weight:800;cursor:pointer;margin-bottom:12px;text-align:center}
-
-/* Griglia 3 colonne compatta ad altezza fissa */
 .prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .p-card{border-radius:13px;padding:5px 5px 6px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;height:58px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
 .p-card.grabbed,.p-list-row.grabbed{transform:scale(1.04);box-shadow:0 8px 20px rgba(16,185,129,.45);border-color:var(--acc)}
@@ -55,8 +58,6 @@ h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
 body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
 .p-emoji{font-size:1.15rem;line-height:1;pointer-events:none}
 .p-name{width:100%;font-size:.92rem;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-
-/* Vista Lista Compatta (solo scritte grandi + stella e matita) */
 .prod-list{display:flex;flex-direction:column;gap:6px}
 .p-list-row{border-radius:13px;padding:0 10px;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s}
 .p-list-name{font-size:1.08rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;pointer-events:none}
@@ -75,29 +76,24 @@ body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
 .c-10{background:#f0fdfa;border-color:#99f6e4} body.dark .c-10{background:#0d2420;border-color:#1b4d44}
 .c-11{background:#faf5ff;border-color:#e9d5ff} body.dark .c-11{background:#1c1226;border-color:#41255c}
 .c-12{background:#fff7ed;border-color:#fed7aa} body.dark .c-12{background:#26180c;border-color:#593618}
-.drag-ghost{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%) scale(1.08);opacity:.95;min-width:110px;border-radius:14px;padding:8px 12px;background:var(--card);border:2.5px solid var(--acc);box-shadow:0 14px 30px rgba(0,0,0,.4);text-align:center;font-weight:800;font-size:.9rem}
 .shop-bar{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:10px;margin-bottom:10px}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--brd);font-size:.84rem;font-weight:700}
-.dept-hdr{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:12px 0 6px;display:flex;align-items:center;gap:6px}
 .store-hdr{font-size:.94rem;font-weight:800;background:var(--soft);color:var(--acc-dk);padding:7px 12px;border-radius:12px;margin:14px 0 6px}
 body.dark .store-hdr{color:var(--acc)}
 .c-wrap{position:relative;overflow:hidden;border-radius:14px;margin-bottom:6px;background:var(--acc)}
-.c-swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-weight:800;font-size:.9rem;z-index:1}
-.c-item{position:relative;z-index:2;border-radius:14px;padding:8px 10px;border:2px solid var(--urg-brd);background:var(--urg-bg);transition:transform .2s ease;touch-action:pan-y;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px}
+.c-wrap.swiping-del{background:var(--danger)}
+.c-swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-weight:800;font-size:.88rem;z-index:1}
+.c-item{position:relative;z-index:2;border-radius:14px;padding:8px 10px;border:2px solid var(--urg-brd);background:var(--urg-bg);transition:transform .2s ease;touch-action:pan-y;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px}
 .c-item.offer{border:1.5px solid var(--off-brd);background:var(--off-bg)}
 .c-item.offer .c-title{color:var(--mut);font-weight:700}
-.c-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1;flex-wrap:wrap}
-.store-pill{background:var(--card);border:1px solid var(--brd);color:var(--txt);border-radius:8px;padding:4px 7px;font-size:.74rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.c-title{font-size:1.05rem;font-weight:800;line-height:1.15;word-break:break-word}
-.c-note{font-size:.84rem;color:var(--mut);font-weight:700}
-.off-badge{background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:7px;padding:2px 6px;font-size:.7rem;font-weight:800;cursor:pointer;white-space:nowrap}
-body.dark .off-badge{background:#451a03;color:#fbbf24;border-color:#d97706}
-.off-mini-btn{background:transparent;border:1px solid var(--brd);color:var(--mut);border-radius:7px;padding:2px 5px;font-size:.72rem;cursor:pointer;opacity:.65}
-.c-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.qty-box{display:flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:2px}
-.q-btn{width:28px;height:28px;border:none;background:var(--bg);color:var(--txt);border-radius:7px;font-size:1rem;font-weight:800;cursor:pointer}
-.q-val{min-width:22px;text-align:center;font-weight:800;font-size:.92rem}
-.c-del{background:rgba(239,68,68,.15);color:var(--danger);border:none;width:28px;height:28px;border-radius:8px;font-weight:800;font-size:.88rem;cursor:pointer;flex-shrink:0}
+.qty-pill{width:42px;height:38px;border-radius:10px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.15rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.c-center{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.c-title-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.c-title{font-size:1.22rem;font-weight:800;line-height:1.15;word-break:break-word}
+.c-note{font-size:.88rem;color:var(--mut);font-weight:700}
+.c-store-sub{font-size:.7rem;font-weight:800;color:var(--mut);margin-top:2px;text-transform:uppercase;letter-spacing:.03em}
+.se-offerta{background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;border-radius:8px;padding:4px 8px;font-size:.72rem;font-weight:800;letter-spacing:.03em;white-space:nowrap;flex-shrink:0;cursor:pointer}
+body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
 .drawer{background:var(--card);border:1px solid var(--brd);border-radius:16px;margin-top:16px;overflow:hidden}
 .drawer-hdr{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.9rem;cursor:pointer}
 .drawer-body{padding:0 12px 12px;border-top:1px solid var(--brd)}
@@ -108,6 +104,7 @@ body.dark .off-badge{background:#451a03;color:#fbbf24;border-color:#d97706}
 .map-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:var(--bg);border-radius:10px;margin-bottom:5px;font-weight:700;font-size:.86rem}
 .map-arrows{display:flex;gap:5px}
 .m-btn{width:34px;height:32px;border:1px solid var(--brd);background:var(--card);color:var(--txt);border-radius:8px;font-weight:800;cursor:pointer}
+.c-del{background:rgba(239,68,68,.15);color:var(--danger);border:none;width:30px;height:30px;border-radius:8px;font-weight:800;font-size:.9rem;cursor:pointer}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:10px}
 @media(min-width:500px){.modal-bg{align-items:center}}
 .modal{background:var(--card);color:var(--txt);width:100%;max-width:440px;border-radius:22px;padding:16px;border:1px solid var(--brd);max-height:90vh;overflow-y:auto}
@@ -160,8 +157,13 @@ body.dark .off-badge{background:#451a03;color:#fbbf24;border-color:#d97706}
       <button type="button" class="view-toggle-btn" id="btnViewMode" title="Cambia vista Griglia/Lista" onclick="toggleCatViewMode()">☰</button>
     </div>
 
+    <div class="filter-bar">
+      <button type="button" class="f-btn act" id="btnFiltAll" onclick="setDeptFilter('all')">🔤 Tutti</button>
+      <button type="button" class="f-btn" id="btnFiltFav" onclick="setDeptFilter('fav')">⭐ Preferiti</button>
+      <select class="dept-sel" id="deptSelect" onchange="setDeptFilter(this.value || 'all')"></select>
+    </div>
+
     <div id="smartBanner"></div>
-    <div class="chips" id="deptChips"></div>
     <div class="prod-grid" id="prodGrid"></div>
   </div>
 
@@ -200,7 +202,6 @@ body.dark .off-badge{background:#451a03;color:#fbbf24;border-color:#d97706}
     <div class="map-card" id="mapEditorBox"></div>
   </div>
 </div>
-
 <div class="modal-bg" id="modalAdd">
   <div class="modal">
     <h2><span id="mAddEmoji">🍎</span> <span id="mAddName">Mele</span></h2>
@@ -209,7 +210,7 @@ body.dark .off-badge{background:#451a03;color:#fbbf24;border-color:#d97706}
     <span class="field-lbl">Quantità</span>
     <div style="display:flex;gap:10px;align-items:center">
       <button type="button" class="btn-sec" style="width:52px;font-size:1.3rem" onclick="stepModalQty(-1)">−</button>
-      <input type="number" class="m-in" id="mAddQty" value="1" min="1" style="text-align:center;font-size:1.25rem">
+      <input type="number" class="m-in" id="mAddQty" value="1" min="1" max="99" style="text-align:center;font-size:1.25rem">
       <button type="button" class="btn-sec" style="width:52px;font-size:1.3rem" onclick="stepModalQty(1)">+</button>
     </div>
 
@@ -234,7 +235,7 @@ body.dark .off-badge{background:#451a03;color:#fbbf24;border-color:#d97706}
 
     <div class="modal-btns">
       <button type="button" class="btn-sec" onclick="closeModal('modalAdd')">Annulla</button>
-      <button type="button" class="btn-pri" onclick="confirmAddToCart()">✅ Metti nel Carrello</button>
+      <button type="button" class="btn-pri" id="mAddSubmitBtn" onclick="confirmAddToCart()">✅ Metti nel Carrello</button>
     </div>
   </div>
 </div>
@@ -307,7 +308,6 @@ const DEPTS = [
   { id: 'igiene', name: 'Igiene Personale', icon: '🧴', cls: 'c-11' },
   { id: 'bambini', name: 'Bambini e Animali', icon: '🐾', cls: 'c-12' }
 ];
-
 const INITIAL_164 = [
   ['Mele','frutta','🍎'],['Pere','frutta','🍐'],['Banane','frutta','🍌'],['Arance','frutta','🍊'],
   ['Mandarini','frutta','🍊'],['Limoni','frutta','🍋'],['Kiwi','frutta','🥝'],['Uva','frutta','🍇'],
@@ -365,6 +365,7 @@ const INITIAL_164 = [
   ['Pannolini','bambini','👶'],['Salviette umidificate','bambini','🧻'],['Omogeneizzati','bambini','🍼'],
   ['Crocchette per animali','bambini','🐶'],['Scatolette per animali','bambini','🐱'],['Lettiera','bambini','🐈']
 ];
+
 const KEYWORD_EMOJIS = {
   mela:'🍎',mele:'🍎',pera:'🍐',pere:'🍐',banana:'🍌',banane:'🍌',arancia:'🍊',limone:'🍋',fragola:'🍓',
   pollo:'🍗',carne:'🥩',bistecca:'🥩',prosciutto:'🥓',salame:'🥓',pesce:'🐟',tonno:'🥫',gamberi:'🦐',
@@ -373,7 +374,6 @@ const KEYWORD_EMOJIS = {
   caffe:'☕',biscotti:'🍪',cioccolato:'🍫',torta:'🍰',gelato:'🍨',acqua:'💧',vino:'🍷',birra:'🍺',
   carta:'🧻',sapone:'🧼',detersivo:'🧴',cane:'🐶',gatto:'🐱',pannolini:'👶',batterie:'🔋'
 };
-
 const dbHost = ['lista-spesa-condivisa-19911-default-rtdb', 'europe-west1', 'firebasedatabase', 'app'].join('.');
 const app = initializeApp({
   databaseURL: `https://${dbHost}`
@@ -385,7 +385,7 @@ let catalog = {}, cart = {}, stores = { qualsiasi: { name: 'Qualsiasi', order: D
 let activeDeptFilter = 'all', activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
 let lastUsedStore = localStorage.getItem('spesa_last_store') || 'qualsiasi';
 let catViewMode = localStorage.getItem('spesa_cat_view') || 'grid';
-let pendingProd = null, editingCatalogId = null, selectedEmoji = '📦', takenOpen = false;
+let pendingProd = null, editingCartId = null, editingCatalogId = null, selectedEmoji = '📦', takenOpen = false;
 
 function updateViewToggleBtn() {
   document.getElementById('btnViewMode').textContent = (catViewMode === 'grid') ? '☰' : '▦';
@@ -429,7 +429,7 @@ onValue(baseRef, snap => {
 function updateUI() {
   const activeItems = Object.values(cart).filter(i => !i.taken);
   document.getElementById('navCount').textContent = activeItems.length;
-  renderDeptChips();
+  renderFilterControls();
   renderCatalog();
   renderCart();
   renderMapEditor();
@@ -468,16 +468,23 @@ searchIn.addEventListener('input', () => {
 });
 clrSearch.onclick = () => { searchIn.value = ''; clrSearch.style.display = 'none'; renderCatalog(); };
 
-function renderDeptChips() {
-  const wrap = document.getElementById('deptChips');
-  let html = `<button type="button" class="chip ${activeDeptFilter==='all'?'act':''}" onclick="setDeptFilter('all')">🔤 Tutti</button>`;
-  html += `<button type="button" class="chip ${activeDeptFilter==='fav'?'act':''}" onclick="setDeptFilter('fav')">⭐ Preferiti</button>`;
+function renderFilterControls() {
+  document.getElementById('btnFiltAll').classList.toggle('act', activeDeptFilter === 'all');
+  document.getElementById('btnFiltFav').classList.toggle('act', activeDeptFilter === 'fav');
+  const sel = document.getElementById('deptSelect');
+  const isDept = activeDeptFilter !== 'all' && activeDeptFilter !== 'fav';
+  sel.classList.toggle('act', isDept);
+  let opts = `<option value="">📂 Reparto...</option>`;
   DEPTS.forEach(d => {
-    html += `<button type="button" class="chip ${activeDeptFilter===d.id?'act':''}" onclick="setDeptFilter('${d.id}')">${d.icon} ${d.name}</button>`;
+    opts += `<option value="${d.id}" ${activeDeptFilter===d.id?'selected':''}>${d.icon} ${d.name}</option>`;
   });
-  wrap.innerHTML = html;
+  sel.innerHTML = opts;
 }
-window.setDeptFilter = function(f) { activeDeptFilter = f; renderDeptChips(); renderCatalog(); };
+window.setDeptFilter = function(f) {
+  activeDeptFilter = f || 'all';
+  renderFilterControls();
+  renderCatalog();
+};
 
 function renderCatalog() {
   const qRaw = searchIn.value.trim();
@@ -637,6 +644,7 @@ function bindCardDragAndTap() {
 window.openAddModal = function(pid, tempProd = null) {
   const p = tempProd || catalog[pid];
   if (!p) return;
+  editingCartId = null;
   pendingProd = { pid: tempProd ? null : pid, ...p };
   const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
 
@@ -646,8 +654,28 @@ window.openAddModal = function(pid, tempProd = null) {
   document.getElementById('mAddQty').value = 1;
   document.getElementById('mAddNote').value = '';
   document.getElementById('mOfferChk').checked = false;
+  document.getElementById('mAddSubmitBtn').textContent = '✅ Metti nel Carrello';
 
   renderModalStoreChips(lastUsedStore);
+  document.getElementById('modalAdd').style.display = 'flex';
+};
+
+window.openEditCartItem = function(cid) {
+  const item = cart[cid];
+  if (!item) return;
+  editingCartId = cid;
+  pendingProd = null;
+  const dObj = DEPTS.find(d => d.id === item.dept) || DEPTS[0];
+
+  document.getElementById('mAddEmoji').textContent = item.emoji || '🛒';
+  document.getElementById('mAddName').textContent = item.name;
+  document.getElementById('mAddDept').textContent = dObj.name;
+  document.getElementById('mAddQty').value = item.qty || 1;
+  document.getElementById('mAddNote').value = item.note || '';
+  document.getElementById('mOfferChk').checked = !!item.offer;
+  document.getElementById('mAddSubmitBtn').textContent = '💾 Salva Modifiche';
+
+  renderModalStoreChips(item.store || 'qualsiasi');
   document.getElementById('modalAdd').style.display = 'flex';
 };
 
@@ -660,7 +688,7 @@ window.renderModalStoreChips = function(selected) {
 
 window.stepModalQty = function(d) {
   const el = document.getElementById('mAddQty');
-  el.value = Math.max(1, (+el.value || 1) + d);
+  el.value = Math.min(99, Math.max(1, (+el.value || 1) + d));
 };
 window.addQuickNote = function(txt) {
   const el = document.getElementById('mAddNote');
@@ -668,16 +696,22 @@ window.addQuickNote = function(txt) {
 };
 
 window.confirmAddToCart = function() {
-  if (!pendingProd) return;
-  const qty = Math.max(1, +document.getElementById('mAddQty').value || 1);
+  const qty = Math.min(99, Math.max(1, +document.getElementById('mAddQty').value || 1));
   const note = document.getElementById('mAddNote').value.trim();
   const offer = document.getElementById('mOfferChk').checked;
   localStorage.setItem('spesa_last_store', lastUsedStore);
 
-  push(ref(db, `liste/${familyCode}/cart`), {
-    name: pendingProd.name, dept: pendingProd.dept, emoji: pendingProd.emoji,
-    qty, note, store: lastUsedStore, offer, taken: false, ts: Date.now()
-  });
+  if (editingCartId) {
+    update(ref(db, `liste/${familyCode}/cart/${editingCartId}`), {
+      qty, note, store: lastUsedStore, offer
+    });
+    editingCartId = null;
+  } else if (pendingProd) {
+    push(ref(db, `liste/${familyCode}/cart`), {
+      name: pendingProd.name, dept: pendingProd.dept, emoji: pendingProd.emoji,
+      qty, note, store: lastUsedStore, offer, taken: false, ts: Date.now()
+    });
+  }
   closeModal('modalAdd');
 };
 
@@ -792,12 +826,12 @@ window.renderCart = function() {
       const storeItems = active.filter(i => i.store === sid);
       if (storeItems.length === 0) return;
       html += `<div class="store-hdr">🏪 ${sObj.name} (${storeItems.length})</div>`;
-      html += renderItemsByDeptOrder(storeItems, sObj.order || DEPTS.map(d => d.id));
+      html += renderItemsByDeptOrder(storeItems, sObj.order || DEPTS.map(d => d.id), false);
     });
     mount.innerHTML = html;
   } else {
     const order = (activeStoreFilter !== 'all' && stores[activeStoreFilter]?.order) ? stores[activeStoreFilter].order : DEPTS.map(d => d.id);
-    mount.innerHTML = renderItemsByDeptOrder(active, order);
+    mount.innerHTML = renderItemsByDeptOrder(active, order, activeStoreFilter === 'all');
   }
 
   const drawer = document.getElementById('takenDrawer');
@@ -807,7 +841,7 @@ window.renderCart = function() {
     document.getElementById('takenListMount').innerHTML = taken.map(item => `
       <div class="done-row">
         <span>${item.name} (${item.qty}${item.note ? ' · ' + item.note : ''})</span>
-        <button type="button" class="store-pill" onclick="setItemTaken('${item.id}', false)">↩️ Ripristina</button>
+        <button type="button" class="f-btn" style="height:30px;padding:0 10px" onclick="setItemTaken('${item.id}', false)">↩️ Ripristina</button>
       </div>
     `).join('');
   } else {
@@ -816,36 +850,25 @@ window.renderCart = function() {
   bindCartSwipe();
 };
 
-function renderItemsByDeptOrder(items, deptOrder) {
+function renderItemsByDeptOrder(items, deptOrder, showStoreSub) {
   let html = '';
   const fullOrder = Array.from(new Set([...deptOrder, ...DEPTS.map(d => d.id)]));
   fullOrder.forEach(dId => {
     const dItems = items.filter(i => i.dept === dId);
-    if (dItems.length === 0) return;
-    const dObj = DEPTS.find(d => d.id === dId) || DEPTS[0];
-   dItems.forEach(item => {
+    dItems.forEach(item => {
       const sName = stores[item.store]?.name || 'Qualsiasi';
-      const offerTag = item.offer
-        ? `<span class="off-badge" onclick="toggleItemOffer('${item.id}')" title="Tocca per togliere offerta">🏷️ Solo se in offerta</span>`
-        : `<button type="button" class="off-mini-btn" onclick="toggleItemOffer('${item.id}')" title="Segna solo se in offerta">🏷️</button>`;
-
       html += `<div class="c-wrap" data-cid="${item.id}">
-        <div class="c-swipe-bg"><span>✅ Preso</span><span>✅ Preso</span></div>
+        <div class="c-swipe-bg"><span>🗑️ Elimina</span><span>✅ Preso</span></div>
         <div class="c-item ${item.offer ? 'offer' : ''}">
-          <div class="c-left">
-            <button type="button" class="store-pill" onclick="cycleItemStore('${item.id}')">${sName}</button>
-            <span class="c-title">${item.name}</span>
-            ${item.note ? `<span class="c-note">${item.note}</span>` : ''}
-            ${offerTag}
-          </div>
-          <div class="c-right">
-            <div class="qty-box">
-              <button type="button" class="q-btn" onclick="changeCartQty('${item.id}', -1)">−</button>
-              <span class="q-val">${item.qty}</span>
-              <button type="button" class="q-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
+          <button type="button" class="qty-pill" onclick="openEditCartItem('${item.id}')" title="Modifica quantità">${item.qty}</button>
+          <div class="c-center" onclick="openEditCartItem('${item.id}')">
+            <div class="c-title-row">
+              <span class="c-title">${item.name}</span>
+              ${item.note ? `<span class="c-note">${item.note}</span>` : ''}
             </div>
-            <button type="button" class="c-del" onclick="deleteCartItem('${item.id}')">✕</button>
+            ${showStoreSub ? `<div class="c-store-sub">${sName}</div>` : ''}
           </div>
+          ${item.offer ? `<span class="se-offerta" onclick="toggleItemOffer('${item.id}')">SE OFFERTA</span>` : ''}
         </div>
       </div>`;
     });
@@ -855,23 +878,16 @@ function renderItemsByDeptOrder(items, deptOrder) {
 
 window.setStoreFilter = function(sid) { activeStoreFilter = sid; renderCart(); };
 window.setItemTaken = function(id, taken) { update(ref(db, `liste/${familyCode}/cart/${id}`), { taken }); };
-window.changeCartQty = function(id, delta) {
-  const item = cart[id]; if (!item) return;
-  const next = item.qty + delta;
-  if (next < 1) return deleteCartItem(id);
-  update(ref(db, `liste/${familyCode}/cart/${id}`), { qty: next });
-};
 window.toggleItemOffer = function(id) {
   const item = cart[id]; if (item) update(ref(db, `liste/${familyCode}/cart/${id}`), { offer: !item.offer });
 };
-window.cycleItemStore = function(id) {
-  const item = cart[id]; if (!item) return;
-  const keys = Object.keys(stores);
-  update(ref(db, `liste/${familyCode}/cart/${id}`), { store: keys[(keys.indexOf(item.store) + 1) % keys.length] });
-};
 window.deleteCartItem = function(id) {
   const item = cart[id];
-  if (item && confirm(`Eliminare "${item.name}" dalla lista?`)) remove(ref(db, `liste/${familyCode}/cart/${id}`));
+  if (item && confirm(`Eliminare "${item.name}" dalla lista?`)) {
+    remove(ref(db, `liste/${familyCode}/cart/${id}`));
+    return true;
+  }
+  return false;
 };
 window.toggleTakenDrawer = function() {
   takenOpen = !takenOpen;
@@ -890,26 +906,35 @@ function bindCartSwipe() {
     const cid = wrap.dataset.cid, card = wrap.querySelector('.c-item');
     let startX = 0, startY = 0, dx = 0, swiping = false;
     card.addEventListener('touchstart', e => {
-      if (e.target.closest('button')) return;
-      startX = e.touches[0].clientX; startY = e.touches[0].clientY; dx = 0; swiping = false; card.style.transition = 'none';
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; dx = 0; swiping = false;
+      card.style.transition = 'none';
     }, { passive: true });
     card.addEventListener('touchmove', e => {
-      if (e.target.closest('button')) return;
       const curX = e.touches[0].clientX - startX, curY = e.touches[0].clientY - startY;
       if (!swiping && Math.abs(curX) > 12 && Math.abs(curX) > Math.abs(curY)) swiping = true;
-      if (swiping) { dx = curX; card.style.transform = `translateX(${dx}px)`; }
+      if (swiping) {
+        dx = curX;
+        wrap.classList.toggle('swiping-del', dx > 0);
+        card.style.transform = `translateX(${dx}px)`;
+      }
     }, { passive: true });
     card.addEventListener('touchend', () => {
       card.style.transition = 'transform .18s ease-out';
-      if (swiping && Math.abs(dx) > 95) {
-        card.style.transform = `translateX(${dx > 0 ? '100%' : '-100%'})`;
+      if (swiping && dx < -95) {
+        card.style.transform = 'translateX(-100%)';
         setTimeout(() => setItemTaken(cid, true), 150);
-      } else card.style.transform = 'translateX(0)';
+      } else if (swiping && dx > 95) {
+        card.style.transform = 'translateX(0)';
+        wrap.classList.remove('swiping-del');
+        setTimeout(() => deleteCartItem(cid), 60);
+      } else {
+        card.style.transform = 'translateX(0)';
+        wrap.classList.remove('swiping-del');
+      }
       swiping = false;
     });
   });
 }
-
 window.addStore = function() {
   const input = document.getElementById('newStoreIn'), name = input.value.trim();
   if (!name) return;
@@ -923,7 +948,8 @@ function renderMapEditor() {
     `<button type="button" class="chip ${sid===selectedMapStore?'act':''}" onclick="selectMapStore('${sid}')">${s.name}</button>`
   ).join('');
   const sObj = stores[selectedMapStore]; if (!sObj) return;
-  const order = Array.from(new Set([...(sObj.order || []), ...DEPTS.map(d => d.id)]));
+  const baseOrd = sObj.order ? sObj.order : new Array();
+  const order = Array.from(new Set([...baseOrd, ...DEPTS.map(d => d.id)]));
 
   let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
     <strong style="font-size:.95rem">🗺️ Sequenza reparti: ${sObj.name}</strong>
@@ -945,7 +971,8 @@ function renderMapEditor() {
 window.selectMapStore = function(sid) { selectedMapStore = sid; renderMapEditor(); };
 window.moveMapDept = function(idx, dir) {
   const sObj = stores[selectedMapStore]; if (!sObj) return;
-  const order = Array.from(new Set([...(sObj.order || []), ...DEPTS.map(d => d.id)]));
+  const baseOrd = sObj.order ? sObj.order : new Array();
+  const order = Array.from(new Set([...baseOrd, ...DEPTS.map(d => d.id)]));
   const target = idx + dir;
   if (target < 0 || target >= order.length) return;
   [order[idx], order[target]] = [order[target], order[idx]];
