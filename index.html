@@ -433,6 +433,7 @@ let activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
 let lastUsedStore = localStorage.getItem('spesa_last_store') || 'qualsiasi';
 let catViewMode = localStorage.getItem('spesa_cat_view') || 'grid';
 let pendingProd = null, editingCartId = null, editingCatalogId = null, pickingSubPid = null, takenOpen = false;
+let draftSubs = [];
 
 function getDeptObj(id) {
   return DEPTS.find(d => d.id === id) || DEPTS[0] || { id: 'dispensa', name: 'Dispensa', icon: '📦', cls: 'c-6' };
@@ -635,6 +636,7 @@ function renderCatalog() {
     container.innerHTML = entries.map(p => {
       const dObj = getDeptObj(p.dept);
       const subCount = p.subs ? Object.keys(p.subs).length : 0;
+      const displayName = p.name.toLocaleUpperCase('it');
       return `<div class="p-card ${dObj.cls}" data-pid="${p.id}">
         <div class="p-top">
           <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
@@ -642,7 +644,7 @@ function renderCatalog() {
           <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
         </div>
         <div class="p-name-wrap">
-          <div class="p-name">${p.name}${subCount ? `<span class="sub-badge">(${subCount})</span>` : ''}</div>
+          <div class="p-name">${displayName}<span class="sub-badge">(${subCount})</span></div>
         </div>
       </div>`;
     }).join('');
@@ -650,8 +652,9 @@ function renderCatalog() {
     container.innerHTML = entries.map(p => {
       const dObj = getDeptObj(p.dept);
       const subCount = p.subs ? Object.keys(p.subs).length : 0;
+      const displayName = p.name.toLocaleUpperCase('it');
       return `<div class="p-list-row ${dObj.cls}" data-pid="${p.id}">
-        <span class="p-list-name">${dObj.icon} ${p.name}${subCount ? ` (${subCount})` : ''}</span>
+        <span class="p-list-name">${dObj.icon} ${displayName} (${subCount})</span>
         <div class="p-list-btns">
           <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
           <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
@@ -859,13 +862,16 @@ window.confirmAddToCart = function() {
 
 window.openNewProdModal = function(prefillName) {
   editingCatalogId = null;
+  draftSubs = [];
   document.getElementById('mProdTitle').textContent = 'Nuovo Prodotto';
   document.getElementById('mProdName').value = prefillName;
   document.getElementById('mSaveCatalogWrap').style.display = 'flex';
   document.getElementById('mSaveCatalog').checked = true;
-  document.getElementById('mSubsSection').style.display = 'none';
+  document.getElementById('mSubsSection').style.display = 'block';
+  document.getElementById('newSubIn').value = '';
   fillDeptSelect(filterDeptId !== 'all' ? filterDeptId : DEPTS[0].id);
   onProdDeptChange();
+  renderEditSubList();
   document.getElementById('modalProd').style.display = 'flex';
 };
 
@@ -873,6 +879,7 @@ window.openEditProdModal = function(pid) {
   const p = catalog[pid];
   if (!p) return;
   editingCatalogId = pid;
+  draftSubs = [];
   document.getElementById('mProdTitle').textContent = 'Modifica Prodotto';
   document.getElementById('mProdName').value = p.name;
   document.getElementById('mSaveCatalogWrap').style.display = 'none';
@@ -896,24 +903,34 @@ window.onProdDeptChange = function() {
 };
 
 window.renderEditSubList = function() {
-  const p = catalog[editingCatalogId];
   const list = document.getElementById('mSubList');
-  if (!p || !p.subs) { list.innerHTML = ''; return; }
-  list.innerHTML = Object.entries(p.subs).map(([sid, sName]) => `
+  const subs = editingCatalogId
+    ? Object.entries(catalog[editingCatalogId]?.subs || {})
+    : draftSubs.map((sName, index) => [String(index), sName]);
+  list.innerHTML = subs.map(([sid, sName]) => `
     <div class="sub-row">
       <span>${sName}</span>
-      <button type="button" class="c-del" onclick="deleteSubItem('${sid}')">✕</button>
+      <button type="button" class="c-del" onclick="${editingCatalogId ? `deleteSubItem('${sid}')` : `deleteDraftSub(${sid})`}">✕</button>
     </div>
   `).join('');
 };
 
 window.addSubItem = function() {
-  if (!editingCatalogId) return;
   const input = document.getElementById('newSubIn');
   const val = input.value.trim();
   if (!val) return;
-  push(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}/subs`), val);
+  if (editingCatalogId) {
+    push(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}/subs`), val);
+  } else {
+    draftSubs.push(val);
+    renderEditSubList();
+  }
   input.value = '';
+};
+
+window.deleteDraftSub = function(index) {
+  draftSubs.splice(index, 1);
+  renderEditSubList();
 };
 
 window.deleteSubItem = function(sid) {
@@ -938,9 +955,14 @@ window.saveCatalogProduct = function() {
     closeModal('modalProd');
   } else {
     const saveToCat = document.getElementById('mSaveCatalog').checked;
+    if (!saveToCat && draftSubs.length) return alert("Salva il prodotto nell'anagrafica per conservare i sottoprodotti.");
     const prodData = { name, dept, fav: false };
+    if (draftSubs.length) {
+      prodData.subs = Object.fromEntries(draftSubs.map((subName, index) => [`s_${index}`, subName]));
+    }
     let newId = null;
     if (saveToCat) newId = push(ref(db, `liste/${familyCode}/catalog`), prodData).key;
+    draftSubs = [];
     closeModal('modalProd');
     searchIn.value = ''; clrSearch.style.display = 'none';
     openAddModal(newId, saveToCat ? null : prodData);
@@ -948,7 +970,10 @@ window.saveCatalogProduct = function() {
 };
 
 window.closeModal = function(id) {
-  if (id === 'modalProd') editingCatalogId = null;
+  if (id === 'modalProd') {
+    editingCatalogId = null;
+    draftSubs = [];
+  }
   document.getElementById(id).style.display = 'none';
 };
 window.renderCart = function() {
