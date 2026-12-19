@@ -17,6 +17,7 @@ body.dark{
   --brd:#262626;--urg-bg:#211408;--urg-brd:#fb923c;--off-bg:#141619;--off-brd:#2c3036;--danger:#f87171
 }
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;width:100%;max-width:100%}
 body{margin:0;padding:10px 10px 30px;background:var(--bg);color:var(--txt);display:flex;justify-content:center;transition:background .2s,color .2s}
 .app{width:100%;max-width:460px}
 .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
@@ -610,8 +611,9 @@ function bindCardDragAndTap() {
         ghost = document.createElement('div');
         ghost.className = 'drag-ghost';
         ghost.innerHTML = `<div style="font-size:1.5rem">${p.emoji}</div><div>${p.name}</div>`;
-        ghost.style.left = startX + 'px';
-        ghost.style.top = startY + 'px';
+        ghost.style.left = Math.min(window.innerWidth - 65, Math.max(65, t.clientX)) + 'px';
+        ghost.style.top = Math.max(30, t.clientY) + 'px';
+
         document.body.appendChild(ghost);
       }, 300);
     }, { passive: true });
@@ -648,8 +650,7 @@ function bindCardDragAndTap() {
     card.addEventListener('touchend', endTouch);
     card.addEventListener('touchcancel', endTouch);
 
-    card.setAttribute('draggable', 'true');
-    card.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', pid));
+  
   });
 
   dropZone.ondragover = e => { e.preventDefault(); dropZone.classList.add('over'); };
