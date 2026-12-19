@@ -21,6 +21,17 @@ html,body{overflow-x:hidden;width:100%;max-width:100%}
 body{margin:0;padding:0 10px 30px;background:var(--bg);color:var(--txt);display:flex;justify-content:center;transition:background .2s,color .2s}
 .app{width:100%;max-width:460px}
 .sticky-top{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0 6px;border-bottom:1px solid rgba(128,128,128,.12);margin-bottom:8px}
+@media(max-width:460px){
+  .sticky-top{
+    position:fixed;
+    top:env(safe-area-inset-top);
+    left:50%;
+    transform:translateX(-50%);
+    width:calc(100% - 20px);
+    max-width:460px;
+  }
+  #appView{padding-bottom:30px}
+}
 .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
 h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .hdr-right{display:flex;align-items:center;gap:8px}
@@ -308,6 +319,22 @@ if (!familyCode) {
   throw new Error('Accesso non autorizzato');
 }
 document.getElementById('appView').style.display = 'block';
+
+const appView = document.getElementById('appView');
+const stickyTop = document.querySelector('.sticky-top');
+function syncMobileStickySpace() {
+  if (window.matchMedia('(max-width:460px)').matches) {
+    const safeTop = parseFloat(getComputedStyle(stickyTop).top) || 0;
+    appView.style.paddingTop = `${stickyTop.offsetHeight + safeTop}px`;
+  } else {
+    appView.style.paddingTop = '0';
+  }
+}
+if ('ResizeObserver' in window) {
+  new ResizeObserver(syncMobileStickySpace).observe(stickyTop);
+}
+window.addEventListener('resize', syncMobileStickySpace);
+syncMobileStickySpace();
 
 const btnTheme = document.getElementById('btnTheme');
 function applyTheme(dark) {
