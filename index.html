@@ -51,7 +51,7 @@ h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .btn-sm{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
 .create-banner{width:100%;padding:14px;border-radius:16px;border:2px dashed var(--acc);background:var(--soft);color:var(--txt);font-size:.95rem;font-weight:800;cursor:pointer;margin-bottom:12px;text-align:center}
 .prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.p-card{border-radius:13px;padding:5px 5px 6px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;height:58px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
+.p-card{border-radius:13px;padding:5px 5px 6px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;height:58px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
 .p-card.grabbed,.p-list-row.grabbed{transform:scale(1.04);box-shadow:0 8px 20px rgba(16,185,129,.45);border-color:var(--acc)}
 .p-top{width:100%;display:flex;justify-content:space-between;align-items:center;height:22px}
 .ico-btn{background:rgba(255,255,255,.55);border:none;border-radius:6px;width:22px;height:22px;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -586,6 +586,7 @@ function bindCardDragAndTap() {
   const dropZone = document.getElementById('tabCart');
   document.querySelectorAll('[data-pid]').forEach(card => {
     const pid = card.dataset.pid;
+        card.addEventListener('contextmenu', e => e.preventDefault());
     let lastTap = 0, ghost = null, isDragging = false, holdTimer = null, startX = 0, startY = 0;
 
     card.addEventListener('click', () => {
