@@ -18,30 +18,36 @@ body.dark{
 }
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden;width:100%;max-width:100%}
-body{margin:0;padding:10px 10px 30px;background:var(--bg);color:var(--txt);display:flex;justify-content:center;transition:background .2s,color .2s}
+body{margin:0;padding:0 10px 30px;background:var(--bg);color:var(--txt);display:flex;justify-content:center;transition:background .2s,color .2s}
 .app{width:100%;max-width:460px}
+.sticky-top{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0 6px;border-bottom:1px solid rgba(128,128,128,.12);margin-bottom:8px}
 .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
-h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .hdr-right{display:flex;align-items:center;gap:8px}
 .theme-btn{background:var(--card);border:1px solid var(--brd);color:var(--txt);width:36px;height:36px;border-radius:12px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .live-badge{font-size:.72rem;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--acc);letter-spacing:.03em;white-space:nowrap}
 .live-badge.off{background:#2e2108;color:#f59e0b}
-.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--brd);margin-bottom:10px;position:sticky;top:8px;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--brd);box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .nav-btn{border:none;background:transparent;color:var(--mut);padding:6px 4px;border-radius:12px;font-size:2.1rem;line-height:1.1;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .12s}
 .nav-btn.act{background:var(--acc);color:#fff}
 .nav-btn.over{background:var(--soft);border:2px dashed var(--acc);color:var(--acc);transform:scale(1.06)}
 .nav-num{font-size:1.45rem;font-weight:800}
+.top-controls{margin-top:8px}
 .search-row{display:flex;gap:8px;margin-bottom:8px}
 .search-wrap{position:relative;flex:1}
-.search-in{width:100%;height:46px;padding:10px 36px 10px 14px;font-size:16px;font-weight:600;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);outline:none}
+.search-in{width:100%;height:44px;padding:8px 36px 8px 14px;font-size:16px;font-weight:600;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);outline:none}
 .search-in:focus{border-color:var(--acc)}
 .clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
-.view-toggle-btn{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.filter-bar{display:grid;grid-template-columns:auto auto 1fr;gap:6px;margin-bottom:10px;align-items:center}
-.f-btn{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.view-toggle-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.filter-bar{display:grid;grid-template-columns:auto auto 1fr;gap:6px;align-items:center}
+.f-btn{height:38px;padding:0 11px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;cursor:pointer;white-space:nowrap}
 .f-btn.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
-.dept-sel{width:100%;height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;outline:none;cursor:pointer;min-width:0}
+.dept-sel{width:100%;height:38px;padding:0 10px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;outline:none;cursor:pointer;min-width:0}
 .dept-sel.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.alpha-bar{display:flex;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.alpha-bar::-webkit-scrollbar{display:none}
+.a-pill{min-width:32px;height:32px;padding:0 8px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;cursor:pointer;flex-shrink:0}
+.a-pill.act{background:var(--acc);color:#fff;border-color:var(--acc)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{border:1px solid var(--brd);background:var(--card);color:var(--txt);padding:7px 11px;border-radius:12px;font-size:.8rem;font-weight:700;white-space:nowrap;cursor:pointer;flex-shrink:0}
@@ -51,19 +57,24 @@ h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .sim-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border-radius:12px;margin-top:6px}
 .btn-sm{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:800;cursor:pointer}
 .create-banner{width:100%;padding:14px;border-radius:16px;border:2px dashed var(--acc);background:var(--soft);color:var(--txt);font-size:.95rem;font-weight:800;cursor:pointer;margin-bottom:12px;text-align:center}
-.prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.p-card{border-radius:13px;padding:5px 5px 6px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;height:58px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
-.p-card.grabbed,.p-list-row.grabbed{transform:scale(1.04);box-shadow:0 8px 20px rgba(16,185,129,.45);border-color:var(--acc)}
-.p-top{width:100%;display:flex;justify-content:space-between;align-items:center;height:22px}
-.ico-btn{background:rgba(255,255,255,.55);border:none;border-radius:6px;width:22px;height:22px;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+
+/* Griglia 2 colonne con quadrati grandi ad altezza fissa */
+.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.p-card{border-radius:18px;padding:8px 10px 12px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;height:116px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
+.p-card.grabbed,.p-list-row.grabbed{transform:scale(1.03);box-shadow:0 8px 20px rgba(16,185,129,.45);border-color:var(--acc)}
+.p-top{width:100%;display:flex;justify-content:space-between;align-items:center;height:28px;flex-shrink:0}
+.ico-btn{background:rgba(255,255,255,.6);border:none;border-radius:8px;width:28px;height:28px;font-size:.88rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
-.p-emoji{font-size:1.15rem;line-height:1;pointer-events:none}
-.p-name{width:100%;font-size:.92rem;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.p-dept-ico{font-size:1.3rem;line-height:1;pointer-events:none}
+.p-name-wrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:2px 2px 0;overflow:hidden}
+.p-name{font-size:1.32rem;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;pointer-events:none}
+.sub-badge{font-size:.78rem;font-weight:800;opacity:.75;margin-left:4px}
+
+/* Vista Lista Compatta */
 .prod-list{display:flex;flex-direction:column;gap:6px}
-.p-list-row{border-radius:13px;padding:0 10px;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s}
-.p-list-name{font-size:1.08rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;pointer-events:none}
+.p-list-row{border-radius:14px;padding:0 10px;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s}
+.p-list-name{font-size:1.15rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;pointer-events:none}
 .p-list-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.p-list-btns .ico-btn{width:28px;height:28px;font-size:.88rem;border-radius:8px}
 .c-0{background:#fef2f2;border-color:#fecaca} body.dark .c-0{background:#261212;border-color:#5c2222}
 .c-1{background:#f0fdf4;border-color:#bbf7d0} body.dark .c-1{background:#0f2417;border-color:#1e4d30}
 .c-2{background:#fffbeb;border-color:#fde68a} body.dark .c-2{background:#261e0d;border-color:#594419}
@@ -77,6 +88,7 @@ body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
 .c-10{background:#f0fdfa;border-color:#99f6e4} body.dark .c-10{background:#0d2420;border-color:#1b4d44}
 .c-11{background:#faf5ff;border-color:#e9d5ff} body.dark .c-11{background:#1c1226;border-color:#41255c}
 .c-12{background:#fff7ed;border-color:#fed7aa} body.dark .c-12{background:#26180c;border-color:#593618}
+.drag-ghost{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:.95;min-width:120px;max-width:160px;border-radius:14px;padding:10px 12px;background:var(--card);border:2.5px solid var(--acc);box-shadow:0 12px 26px rgba(0,0,0,.35);text-align:center;font-weight:800;font-size:.95rem}
 .shop-bar{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:10px;margin-bottom:10px}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--brd);font-size:.84rem;font-weight:700}
 .store-hdr{font-size:.94rem;font-weight:800;background:var(--soft);color:var(--acc-dk);padding:7px 12px;border-radius:12px;margin:14px 0 6px}
@@ -102,26 +114,21 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
 .done-row span{text-decoration:line-through;font-weight:600}
 .clear-done-btn{width:100%;margin-top:10px;padding:11px;border:none;border-radius:12px;background:var(--danger);color:#fff;font-weight:800;font-size:.88rem;cursor:pointer}
 .map-card{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:12px;margin-bottom:10px}
-.map-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:var(--bg);border-radius:10px;margin-bottom:5px;font-weight:700;font-size:.86rem}
-.map-arrows{display:flex;gap:5px}
-.m-btn{width:34px;height:32px;border:1px solid var(--brd);background:var(--card);color:var(--txt);border-radius:8px;font-weight:800;cursor:pointer}
-.c-del{background:rgba(239,68,68,.15);color:var(--danger);border:none;width:30px;height:30px;border-radius:8px;font-weight:800;font-size:.9rem;cursor:pointer}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:10px}
-@media(min-width:500px){.modal-bg{align-items:center}}
+.dept-box{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:6px;font-weight:800;font-size:.92rem;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s}
+.dept-box.dragging{opacity:.85;transform:scale(1.02);border-color:var(--acc);box-shadow:0 6px 16px rgba(0,0,0,.18);background:var(--card)}
+.drag-handle{font-size:1.2rem;color:var(--mut);padding-right:10px;cursor:grab;touch-action:none}
+.c-del{background:rgba(239,68,68,.15);color:var(--danger);border:none;width:30px;height:30px;border-radius:8px;font-weight:800;font-size:.9rem;cursor:pointer;flex-shrink:0}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;display:none;align-items:center;justify-content:center;padding:10px}
 .modal{background:var(--card);color:var(--txt);width:100%;max-width:440px;border-radius:22px;padding:16px;border:1px solid var(--brd);max-height:90vh;overflow-y:auto}
 .modal h2{margin:0 0 10px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
 .field-lbl{display:block;font-size:.76rem;font-weight:800;color:var(--mut);text-transform:uppercase;margin:10px 0 5px}
 .m-in{width:100%;height:44px;padding:8px 12px;font-size:16px;font-weight:700;border-radius:12px;border:1.5px solid var(--brd);background:var(--bg);color:var(--txt);outline:none}
-.quick-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.q-pill{border:1px solid var(--brd);background:var(--bg);color:var(--txt);padding:5px 9px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer}
 .offer-box{display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;border:1.5px solid var(--brd);background:var(--bg);margin-top:10px;cursor:pointer;font-weight:800;font-size:.9rem}
 .offer-box input{width:20px;height:20px;accent-color:#f59e0b}
 .modal-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:14px}
 .btn-sec{padding:12px;border-radius:12px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-weight:800;font-size:.92rem;cursor:pointer}
 .btn-pri{padding:12px;border-radius:12px;border:none;background:var(--acc);color:#fff;font-weight:800;font-size:.92rem;cursor:pointer}
-.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
-.e-opt{height:40px;font-size:1.35rem;border-radius:10px;border:1.5px solid var(--brd);background:var(--bg);cursor:pointer}
-.e-opt.sel{border-color:var(--acc);background:var(--soft)}
+.sub-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);border:1px solid var(--brd);border-radius:12px;margin-bottom:6px;font-weight:800;font-size:1rem}
 .lock-screen{text-align:center;padding:50px 20px;background:var(--card);border-radius:24px;border:1px solid var(--brd);margin-top:40px}
 </style>
 </head>
@@ -135,35 +142,41 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
 </div>
 
 <div class="app" id="appView" style="display:none">
-  <div class="hdr">
-    <h1>🛒 Lista della Spesa</h1>
-    <div class="hdr-right">
-      <button type="button" class="theme-btn" id="btnTheme" title="Tema chiaro/nero">🌙</button>
-      <span class="live-badge off" id="liveBadge">OFFLINE</span>
+  <div class="sticky-top">
+    <div class="hdr">
+      <h1>🛒 Lista della Spesa</h1>
+      <div class="hdr-right">
+        <button type="button" class="theme-btn" id="btnTheme" title="Tema chiaro/nero">🌙</button>
+        <span class="live-badge off" id="liveBadge">OFFLINE</span>
+      </div>
     </div>
-  </div>
 
-  <div class="nav">
-    <button type="button" class="nav-btn act" id="tabCat" title="Volantino" onclick="switchTab('cat')">📖</button>
-    <button type="button" class="nav-btn" id="tabCart" title="Carrello" onclick="switchTab('cart')">🛒 <span class="nav-num" id="navCount">0</span></button>
-    <button type="button" class="nav-btn" id="tabMap" title="Negozi" onclick="switchTab('map')">🏪</button>
+    <div class="nav">
+      <button type="button" class="nav-btn act" id="tabCat" title="Volantino" onclick="switchTab('cat')">📖</button>
+      <button type="button" class="nav-btn" id="tabCart" title="Carrello" onclick="switchTab('cart')">🛒 <span class="nav-num" id="navCount">0</span></button>
+      <button type="button" class="nav-btn" id="tabMap" title="Negozi" onclick="switchTab('map')">🏪</button>
+    </div>
+
+    <div id="catStickyControls" class="top-controls">
+      <div class="search-row">
+        <div class="search-wrap" style="margin-bottom:0">
+          <input type="text" class="search-in" id="searchIn" placeholder="Cerca prodotto">
+          <button type="button" class="clear-search" id="clrSearch" style="display:none">✕</button>
+        </div>
+        <button type="button" class="view-toggle-btn" id="btnViewMode" title="Cambia vista Griglia/Lista" onclick="toggleCatViewMode()">☰</button>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="f-btn act" id="btnFiltAll" onclick="resetFilters()">🔤 Tutti</button>
+        <button type="button" class="f-btn" id="btnFiltFav" onclick="toggleFavFilter()">⭐ Preferiti</button>
+        <select class="dept-sel" id="deptSelect" onchange="setDeptFilter(this.value)"></select>
+      </div>
+
+      <div class="alpha-bar" id="alphaBar"></div>
+    </div>
   </div>
 
   <div id="viewCat">
-    <div class="search-row">
-      <div class="search-wrap" style="margin-bottom:0">
-        <input type="text" class="search-in" id="searchIn" placeholder="Cerca prodotto">
-        <button type="button" class="clear-search" id="clrSearch" style="display:none">✕</button>
-      </div>
-      <button type="button" class="view-toggle-btn" id="btnViewMode" title="Cambia vista Griglia/Lista" onclick="toggleCatViewMode()">☰</button>
-    </div>
-
-    <div class="filter-bar">
-      <button type="button" class="f-btn act" id="btnFiltAll" onclick="setDeptFilter('all')">🔤 Tutti</button>
-      <button type="button" class="f-btn" id="btnFiltFav" onclick="setDeptFilter('fav')">⭐ Preferiti</button>
-      <select class="dept-sel" id="deptSelect" onchange="setDeptFilter(this.value || 'all')"></select>
-    </div>
-
     <div id="smartBanner"></div>
     <div class="prod-grid" id="prodGrid"></div>
   </div>
@@ -190,6 +203,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
       </div>
     </div>
   </div>
+
   <div id="viewMap" style="display:none">
     <div class="map-card">
       <span class="field-lbl" style="margin-top:0">Supermercati della famiglia</span>
@@ -199,21 +213,9 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
       </div>
       <div class="chips" id="mapStoreChips" style="margin-bottom:0"></div>
     </div>
-
     <div class="map-card" id="mapEditorBox"></div>
-
-    <div class="map-card">
-      <span class="field-lbl" style="margin-top:0">Reparti della famiglia</span>
-      <div style="display:flex;gap:6px;margin-bottom:10px">
-        <input type="text" class="m-in" id="newDeptIconIn" value="📦" style="width:52px;text-align:center;padding:0">
-        <input type="text" class="m-in" id="newDeptNameIn" placeholder="Nuovo reparto (es. Cantina, Fai da te...)">
-        <button type="button" class="btn-pri" style="padding:0 14px" onclick="addDept()">➕</button>
-      </div>
-      <div id="deptManagerList"></div>
-    </div>
   </div>
 </div>
-  
 <div class="modal-bg" id="modalAdd">
   <div class="modal">
     <h2><span id="mAddEmoji">🍎</span> <span id="mAddName">Mele</span></h2>
@@ -227,7 +229,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
     </div>
 
     <span class="field-lbl">Note</span>
-    <input type="text" class="m-in" id="mAddNote" placeholder="...">
+    <input type="text" class="m-in" id="mAddNote" placeholder="Marca, confezione...">
 
     <span class="field-lbl">Supermercato</span>
     <div class="chips" id="mStoreChips" style="margin-bottom:0"></div>
@@ -249,13 +251,19 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
     <h2><span id="mProdPreview">📦</span> <span id="mProdTitle">Nuovo Prodotto</span></h2>
 
     <span class="field-lbl">Nome prodotto</span>
-    <input type="text" class="m-in" id="mProdName" oninput="onProdNameInput()">
+    <input type="text" class="m-in" id="mProdName">
 
     <span class="field-lbl">Reparto</span>
-    <select class="m-in" id="mProdDept" onchange="onProdNameInput()"></select>
+    <select class="m-in" id="mProdDept" onchange="onProdDeptChange()"></select>
 
-    <span class="field-lbl">Scegli icona</span>
-    <div class="emoji-grid" id="mEmojiGrid"></div>
+    <div id="mSubsSection" style="display:none">
+      <span class="field-lbl">Sottoprodotti / Varianti (es. Gocciole, Galletti)</span>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <input type="text" class="m-in" id="newSubIn" placeholder="Aggiungi variante...">
+        <button type="button" class="btn-pri" style="padding:0 14px" onclick="addSubItem()">➕</button>
+      </div>
+      <div id="mSubList"></div>
+    </div>
 
     <label class="offer-box" id="mSaveCatalogWrap" style="margin-top:12px">
       <input type="checkbox" id="mSaveCatalog" checked>
@@ -265,6 +273,20 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
     <div class="modal-btns">
       <button type="button" class="btn-sec" onclick="closeModal('modalProd')">Annulla</button>
       <button type="button" class="btn-pri" onclick="saveCatalogProduct()">Conferma</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalSubPick">
+  <div class="modal">
+    <h2><span id="mSubPickEmoji">🍪</span> <span id="mSubPickTitle">Biscotti</span></h2>
+    <div id="mSubPickList"></div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <input type="text" class="m-in" id="quickSubIn" placeholder="Nuova variante...">
+      <button type="button" class="btn-pri" style="padding:0 14px" onclick="quickAddAndPickSub()">➕</button>
+    </div>
+    <div class="modal-btns" style="grid-template-columns:1fr">
+      <button type="button" class="btn-sec" onclick="closeModal('modalSubPick')">Chiudi</button>
     </div>
   </div>
 </div>
@@ -313,73 +335,62 @@ const DEFAULT_DEPTS = [
   { id: 'animali', name: 'Animali', icon: '🐾', cls: 'c-12' }
 ];
 let DEPTS = [...DEFAULT_DEPTS];
-
 const INITIAL_164 = [
-  ['Mele','frutta','🍎'],['Pere','frutta','🍐'],['Banane','frutta','🍌'],['Arance','frutta','🍊'],
-  ['Mandarini','frutta','🍊'],['Limoni','frutta','🍋'],['Kiwi','frutta','🥝'],['Uva','frutta','🍇'],
-  ['Fragole','frutta','🍓'],['Pesche','frutta','🍑'],['Albicocche','frutta','🍑'],['Ciliegie','frutta','🍒'],
-  ['Anguria','frutta','🍉'],['Melone','frutta','🍈'],['Ananas','frutta','🍍'],['Frutti di bosco','frutta','🫐'],
-  ['Noci','frutta','🥜'],['Pistacchi','frutta','🍇'],
-  ['Insalata','verdura','🥬'],['Pomodori','verdura','🍅'],['Carote','verdura','🥕'],['Zucchine','verdura','🥒'],
-  ['Melanzane','verdura','🍆'],['Peperoni','verdura','🫑'],['Patate','verdura','🥔'],['Cipolle','verdura','🧅'],
-  ['Aglio','verdura','🧄'],['Sedano','verdura','🥬'],['Finocchi','verdura','🥬'],['Broccoli','verdura','🥦'],
-  ['Cavolfiore','verdura','🥦'],['Spinaci','verdura','🍃'],['Bietole','verdura','🍃'],['Zucca','verdura','🎃'],
-  ['Funghi','verdura','🍄'],['Cetrioli','verdura','🥒'],['Rucola','verdura','🌿'],
-  ['Erbe aromatiche','verdura','🌿'],['Verdure in busta','verdura','🥗'],
-  ['Pane fresco','forno','🥖'],['Pane a fette','forno','🍞'],['Pane integrale','forno','🍞'],
-  ['Fette biscottate','forno','🍞'],['Crackers','forno','🍘'],['Grissini','forno','🥖'],
-  ['Piadine','forno','🫓'],['Pane per hamburger','forno','🥖'],['Pizza','forno','🍕'],
-  ['Petto di pollo','carne','🍗'],['Cosce di pollo','carne','🍗'],['Tacchino','carne','🦃'],
-  ['Macinato','carne','🥩'],['Fettine di manzo','carne','🥩'],['Lonza maiale','carne','🥩'],
-  ['Salamine','carne','🌭'],['Hamburger','carne','🍔'],['Prosciutto cotto','carne','🥓'],
-  ['Prosciutto crudo','carne','🥓'],['Bresaola','carne','🥩'],['Mortadella','carne','🥓'],
-  ['Salame','carne','🥓'],['Speck','carne','🥓'],['Wurstel','carne','🌭'],
-  ['Salmone','pesce','🍣'],['Merluzzo','pesce','🐟'],['Orata o branzino','pesce','🐟'],
-  ['Gamberi','pesce','🦐'],['Pesce surgelato','pesce','🐟'],['Tonno in scatola','pesce','🥫'],
-  ['Sgombro','pesce','🥫'],['Acciughe','pesce','🐟'],['Bastoncini di pesce','pesce','🍤'],
-  ['Latte','latticini','🥛'],['Latte vegetale','latticini','🥛'],['Yogurt bianco','latticini','🥣'],
-  ['Yogurt alla frutta','latticini','🥣'],['Burro','latticini','🧈'],['Panna da cucina','latticini','🥛'],
-  ['Mozzarella','latticini','🧀'],['Parmigiano o Grana','latticini','🧀'],['Ricotta','latticini','🧀'],
-  ['Stracchino','latticini','🧀'],['Formaggio a fette','latticini','🧀'],['Mascarpone','latticini','🍨'],
-  ['Formaggi stagionati','latticini','🧀'],['Uova','latticini','🥚'],
-  ['Pasta corta','dispensa','🍝'],['Spaghetti','dispensa','🍝'],['Tagliatelle','dispensa','🍝'],
-  ['Ravioli','dispensa','🥟'],['Riso','dispensa','🍚'],['Farina','dispensa','🌾'],
-  ['Fagioli','dispensa','🫘'],['Ceci','dispensa','🥫'],
-  ['Passata di pomodoro','dispensa','🍅'],['Pelati','dispensa','🥫'],['Olio EVO','dispensa','🫒'],
-  ['Olio di semi','dispensa','🌻'],['Aceto bianco','dispensa','🍾'],['Sale grosso','dispensa','🧂'],
-  ['Sale fino','dispensa','🧂'],['Pepe','dispensa','🌶️'],['Brodo','dispensa','🍲'],['Zucchero','dispensa','🍬'],
-  ['Miele','dispensa','🍯'],['Senape','dispensa','🍝'],['Pesto','dispensa','🌿'],
-  ['Maionese','dispensa','🥫'],['Olive','dispensa','🫒'],['Sottoli e sottaceti','dispensa','🥒'],
-  ['Caffè','colazione','☕'],['Tè e tisane','colazione','🫖'],['Biscotti','colazione','🍪'],
-  ['Cereali','colazione','🥣'],['Fiocchi d\'avena','colazione','🌾'],['Marmellata','colazione','🍓'],
-  ['Nutella','colazione','🍫'],['Merendine','colazione','🥐'],['Cioccolato','colazione','🍫'],
-  ['Cacao','colazione','🍫'],['Lievito per dolci','colazione','🧁'],
-  ['Verdure surgelate','surgelati','🥦'],['Minestrone surgelato','surgelati','🍲'],['Piselli','surgelati','🟢'],
-  ['Patatine da forno','surgelati','🍟'],['Pizza surgelata','surgelati','🍕'],['Gelato','surgelati','🍨'],
-  ['Acqua naturale','bevande','💧'],['Acqua frizzante','bevande','🫧'],['Succhi di frutta','bevande','🧃'],
-  ['Bibite','bevande','🥤'],['Birra','bevande','🍺'],['Vino','bevande','🍷'],
-  ['Detersivo piatti','pulizia','🧽'],['Pastiglie lavastoviglie','pulizia','🍽️'],['Detersivo lavatrice','pulizia','🧺'],
-  ['Ammorbidente','pulizia','🌸'],['Sgrassatore','pulizia','🧴'],['Detergente pavimenti','pulizia','🧹'],
-  ['Candeggina','pulizia','🧪'],['Anticalcare','pulizia','✨'],['Spugne','pulizia','🧽'],
-  ['Sacchi della spazzatura','pulizia','🗑️'],['Carta forno','pulizia','🧻'],['Pellicola trasparente','pulizia','🎞️'],
-  ['Sacchetti gelo','pulizia','❄️'],['Alluminio Domopak','pulizia','🎞️'],
-  ['Carta igienica','igiene','🧻'],['Sapone mani','igiene','🧼'],['Bagnoschiuma','igiene','🛁'],
-  ['Shampoo','igiene','🧴'],['Balsamo','igiene','🧴'],['Dentifricio','igiene','🪥'],
-  ['Spazzolino','igiene','🪥'],['Deodorante','igiene','💨'],['Fazzoletti','igiene','🤧'],
-  ['Crema mani','igiene','🧴'],['Cotone e cotton fioc','igiene','☁️'],['Crema per il corpo','igiene','🧴'],
-  ['Rasoi','igiene','🪒'],
-  ['Pannolini','animali','👶'],['Salviette umidificate','igiene','🧻'],['Omogeneizzati','animali','🍼'],
-  ['Crocchette cani','animali','🐶'],['Scatolette per animali','animali','🐱'],['Lettiera','animali','🐈']
+  ['Mele','frutta'],['Pere','frutta'],['Banane','frutta'],['Arance','frutta'],
+  ['Mandarini','frutta'],['Limoni','frutta'],['Kiwi','frutta'],['Uva','frutta'],
+  ['Fragole','frutta'],['Pesche','frutta'],['Albicocche','frutta'],['Ciliegie','frutta'],
+  ['Anguria','frutta'],['Melone','frutta'],['Ananas','frutta'],['Frutti di bosco','frutta'],
+  ['Noci','frutta'],['Pistacchi','frutta'],
+  ['Insalata','verdura'],['Pomodori','verdura'],['Carote','verdura'],['Zucchine','verdura'],
+  ['Melanzane','verdura'],['Peperoni','verdura'],['Patate','verdura'],['Cipolle','verdura'],
+  ['Aglio','verdura'],['Sedano','verdura'],['Finocchi','verdura'],['Broccoli','verdura'],
+  ['Cavolfiore','verdura'],['Spinaci','verdura'],['Bietole','verdura'],['Zucca','verdura'],
+  ['Funghi','verdura'],['Cetrioli','verdura'],['Rucola','verdura'],
+  ['Erbe aromatiche','verdura'],['Verdure in busta','verdura'],
+  ['Pane fresco','forno'],['Pane a fette','forno'],['Pane integrale','forno'],
+  ['Fette biscottate','forno'],['Crackers','forno'],['Grissini','forno'],
+  ['Piadine','forno'],['Pane per hamburger','forno'],['Pizza','forno'],
+  ['Petto di pollo','carne'],['Cosce di pollo','carne'],['Tacchino','carne'],
+  ['Macinato','carne'],['Fettine di manzo','carne'],['Lonza maiale','carne'],
+  ['Salamine','carne'],['Hamburger','carne'],['Prosciutto cotto','carne'],
+  ['Prosciutto crudo','carne'],['Bresaola','carne'],['Mortadella','carne'],
+  ['Salame','carne'],['Speck','carne'],['Wurstel','carne'],
+  ['Salmone','pesce'],['Merluzzo','pesce'],['Orata o branzino','pesce'],
+  ['Gamberi','pesce'],['Pesce surgelato','pesce'],['Tonno in scatola','pesce'],
+  ['Sgombro in scatola','pesce'],['Acciughe','pesce'],['Bastoncini di pesce','pesce'],
+  ['Latte','latticini'],['Latte vegetale','latticini'],['Yogurt bianco','latticini'],
+  ['Yogurt alla frutta','latticini'],['Burro','latticini'],['Panna da cucina','latticini'],
+  ['Mozzarella','latticini'],['Parmigiano o Grana','latticini'],['Ricotta','latticini'],
+  ['Stracchino','latticini'],['Formaggio a fette','latticini'],['Mascarpone','latticini'],
+  ['Formaggi stagionati','latticini'],['Uova','latticini'],
+  ['Pasta corta','dispensa'],['Spaghetti','dispensa'],['Tagliatelle','dispensa'],
+  ['Ravioli','dispensa'],['Riso','dispensa'],['Farina','dispensa'],
+  ['Fagioli','dispensa'],['Ceci','dispensa'],
+  ['Passata di pomodoro','dispensa'],['Pelati','dispensa'],['Olio EVO','dispensa'],
+  ['Olio di semi','dispensa'],['Aceto bianco','dispensa'],['Sale grosso','dispensa'],
+  ['Sale fino','dispensa'],['Pepe','dispensa'],['Brodo','dispensa'],['Zucchero','dispensa'],
+  ['Miele','dispensa'],['Senape','dispensa'],['Pesto','dispensa'],
+  ['Maionese','dispensa'],['Olive','dispensa'],['Sottoli e sottaceti','dispensa'],
+  ['Caffè','colazione'],['Tè e tisane','colazione'],['Biscotti','colazione'],
+  ['Cereali','colazione'],['Fiocchi d\'avena','colazione'],['Marmellata','colazione'],
+  ['Nutella','colazione'],['Merendine','colazione'],['Cioccolato','colazione'],
+  ['Cacao','colazione'],['Lievito per dolci','colazione'],
+  ['Verdure surgelate','surgelati'],['Minestrone surgelato','surgelati'],['Piselli','surgelati'],
+  ['Patatine da forno','surgelati'],['Pizza surgelata','surgelati'],['Gelato','surgelati'],
+  ['Acqua naturale','bevande'],['Acqua frizzante','bevande'],['Succhi di frutta','bevande'],
+  ['Bibite','bevande'],['Birra','bevande'],['Vino','bevande'],
+  ['Detersivo piatti','pulizia'],['Pastiglie lavastoviglie','pulizia'],['Detersivo lavatrice','pulizia'],
+  ['Ammorbidente','pulizia'],['Sgrassatore','pulizia'],['Detergente pavimenti','pulizia'],
+  ['Candeggina','pulizia'],['Anticalcare','pulizia'],['Spugne','pulizia'],
+  ['Sacchi della spazzatura','pulizia'],['Carta forno','pulizia'],['Pellicola trasparente','pulizia'],
+  ['Sacchetti gelo','pulizia'],['Alluminio Domopak','pulizia'],
+  ['Carta igienica','igiene'],['Sapone mani','igiene'],['Bagnoschiuma','igiene'],
+  ['Shampoo','igiene'],['Balsamo','igiene'],['Dentifricio','igiene'],
+  ['Spazzolino','igiene'],['Deodorante','igiene'],['Fazzoletti','igiene'],
+  ['Crema mani','igiene'],['Cotone e cotton fioc','igiene'],['Crema per il corpo','igiene'],
+  ['Rasoi','igiene'],['Salviette umidificate','igiene'],
+  ['Crocchette cani','animali'],['Scatolette per animali','animali'],['Lettiera','animali']
 ];
-
-const KEYWORD_EMOJIS = {
-  mela:'🍎',mele:'🍎',pera:'🍐',pere:'🍐',banana:'🍌',banane:'🍌',arancia:'🍊',limone:'🍋',fragola:'🍓',
-  pollo:'🍗',carne:'🥩',bistecca:'🥩',prosciutto:'🥓',salame:'🥓',pesce:'🐟',tonno:'🥫',gamberi:'🦐',
-  latte:'🥛',formaggio:'🧀',mozzarella:'🧀',uova:'🥚',uovo:'🥚',burro:'🧈',yogurt:'🥣',
-  pane:'🥖',pizza:'🍕',pasta:'🍝',riso:'🍚',pomodoro:'🍅',insalata:'🥬',patate:'🥔',carote:'🥕',
-  caffe:'☕',biscotti:'🍪',cioccolato:'🍫',torta:'🍰',gelato:'🍨',acqua:'💧',vino:'🍷',birra:'🍺',
-  carta:'🧻',sapone:'🧼',detersivo:'🧴',cane:'🐶',gatto:'🐱',pannolini:'👶',batterie:'🔋'
-};
 const dbHost = ['lista-spesa-condivisa-19911-default-rtdb', 'europe-west1', 'firebasedatabase', 'app'].join('.');
 const app = initializeApp({
   databaseURL: `https://${dbHost}`
@@ -387,11 +398,18 @@ const app = initializeApp({
 const db = getDatabase(app);
 const baseRef = ref(db, `liste/${familyCode}`);
 
-let catalog = {}, cart = {}, stores = { qualsiasi: { name: 'Qualsiasi', order: DEPTS.map(d => d.id) } };
-let activeDeptFilter = 'all', activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
+let catalog = {}, cart = {}, stores = { qualsiasi: { name: 'Qualsiasi', order: DEFAULT_DEPTS.map(d => d.id) } };
+let filterFavOnly = false;
+let filterDeptId = 'all';
+let filterLetter = 'all';
+let activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
 let lastUsedStore = localStorage.getItem('spesa_last_store') || 'qualsiasi';
 let catViewMode = localStorage.getItem('spesa_cat_view') || 'grid';
-let pendingProd = null, editingCartId = null, editingCatalogId = null, selectedEmoji = '📦', takenOpen = false;
+let pendingProd = null, editingCartId = null, editingCatalogId = null, pickingSubPid = null, takenOpen = false;
+
+function getDeptObj(id) {
+  return DEPTS.find(d => d.id === id) || DEPTS[0] || { id: 'dispensa', name: 'Dispensa', icon: '📦', cls: 'c-6' };
+}
 
 function updateViewToggleBtn() {
   document.getElementById('btnViewMode').textContent = (catViewMode === 'grid') ? '☰' : '▦';
@@ -415,7 +433,7 @@ onValue(baseRef, snap => {
   const data = snap.val();
   if (!data || !data.initialized) {
     const initCat = {};
-    INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], emoji: p[2], fav: false }; });
+    INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], fav: false }; });
     const initDepts = {};
     DEFAULT_DEPTS.forEach((d, idx) => { initDepts[d.id] = { name: d.name, icon: d.icon, cls: d.cls, idx }; });
     set(baseRef, {
@@ -431,11 +449,6 @@ onValue(baseRef, snap => {
     DEPTS = Object.entries(data.depts)
       .map(([id, d]) => ({ id, name: d.name, icon: d.icon || '📦', cls: d.cls || 'c-6', idx: d.idx ?? 99 }))
       .sort((a, b) => a.idx - b.idx);
-  } else {
-    DEPTS = [...DEFAULT_DEPTS];
-    const initDepts = {};
-    DEFAULT_DEPTS.forEach((d, idx) => { initDepts[d.id] = { name: d.name, icon: d.icon, cls: d.cls, idx }; });
-    set(ref(db, `liste/${familyCode}/depts`), initDepts);
   }
   catalog = data.catalog || {};
   cart = data.cart || {};
@@ -452,6 +465,7 @@ function updateUI() {
   renderCatalog();
   renderCart();
   renderMapEditor();
+  if (editingCatalogId && catalog[editingCatalogId]) renderEditSubList();
 }
 
 window.switchTab = function(t) {
@@ -459,6 +473,7 @@ window.switchTab = function(t) {
     document.getElementById('view' + k[0].toUpperCase() + k.slice(1)).style.display = (k === t) ? 'block' : 'none';
     document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).classList.toggle('act', k === t);
   });
+  document.getElementById('catStickyControls').style.display = (t === 'cat') ? 'block' : 'none';
 };
 function normalizeStr(s) {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").trim();
@@ -488,41 +503,78 @@ searchIn.addEventListener('input', () => {
 clrSearch.onclick = () => { searchIn.value = ''; clrSearch.style.display = 'none'; renderCatalog(); };
 
 function renderFilterControls() {
-  document.getElementById('btnFiltAll').classList.toggle('act', activeDeptFilter === 'all');
-  document.getElementById('btnFiltFav').classList.toggle('act', activeDeptFilter === 'fav');
+  const isAll = !filterFavOnly && filterDeptId === 'all';
+  document.getElementById('btnFiltAll').classList.toggle('act', isAll);
+  document.getElementById('btnFiltFav').classList.toggle('act', filterFavOnly);
+
   const sel = document.getElementById('deptSelect');
-  const isDept = activeDeptFilter !== 'all' && activeDeptFilter !== 'fav';
-  sel.classList.toggle('act', isDept);
-  let opts = `<option value="">📂 Reparto...</option>`;
+  sel.classList.toggle('act', filterDeptId !== 'all');
+  let opts = `<option value="all">📂 Tutti i reparti</option>`;
   DEPTS.forEach(d => {
-    opts += `<option value="${d.id}" ${activeDeptFilter===d.id?'selected':''}>${d.icon} ${d.name}</option>`;
+    opts += `<option value="${d.id}" ${filterDeptId===d.id?'selected':''}>${d.icon} ${d.name}</option>`;
   });
   sel.innerHTML = opts;
 }
-window.setDeptFilter = function(f) {
-  activeDeptFilter = f || 'all';
+
+window.resetFilters = function() {
+  filterFavOnly = false;
+  filterDeptId = 'all';
+  filterLetter = 'all';
   renderFilterControls();
   renderCatalog();
 };
 
+window.toggleFavFilter = function() {
+  filterFavOnly = !filterFavOnly;
+  filterLetter = 'all';
+  renderFilterControls();
+  renderCatalog();
+};
+
+window.setDeptFilter = function(val) {
+  filterDeptId = val || 'all';
+  filterLetter = 'all';
+  renderFilterControls();
+  renderCatalog();
+};
+
+window.setLetterFilter = function(letChar) {
+  filterLetter = (filterLetter === letChar) ? 'all' : letChar;
+  renderCatalog();
+};
 function renderCatalog() {
   const qRaw = searchIn.value.trim();
   const qNorm = normalizeStr(qRaw);
   const qSing = singularize(qNorm);
   const container = document.getElementById('prodGrid');
   const banner = document.getElementById('smartBanner');
+  const alphaBar = document.getElementById('alphaBar');
 
   let entries = Object.entries(catalog).map(([id, item]) => ({ id, ...item }));
   entries.sort((a, b) => a.name.localeCompare(b.name, 'it'));
 
   if (!qNorm) {
     banner.innerHTML = '';
-    if (activeDeptFilter === 'fav') entries = entries.filter(p => p.fav);
-    else if (activeDeptFilter !== 'all') entries = entries.filter(p => p.dept === activeDeptFilter);
+    if (filterFavOnly) entries = entries.filter(p => p.fav);
+    if (filterDeptId !== 'all') entries = entries.filter(p => p.dept === filterDeptId);
+
+    // Calcola lettere disponibili per i filtri attivi
+    const letters = Array.from(new Set(entries.map(p => normalizeStr(p.name)[0]?.toUpperCase()).filter(Boolean)));
+    if (filterLetter !== 'all' && !letters.includes(filterLetter)) filterLetter = 'all';
+
+    alphaBar.style.display = letters.length > 1 ? 'flex' : 'none';
+    alphaBar.innerHTML = `<button type="button" class="a-pill ${filterLetter==='all'?'act':''}" onclick="setLetterFilter('all')">Tutte</button>` +
+      letters.map(l => `<button type="button" class="a-pill ${filterLetter===l?'act':''}" onclick="setLetterFilter('${l}')">${l}</button>`).join('');
+
+    if (filterLetter !== 'all') {
+      entries = entries.filter(p => normalizeStr(p.name)[0]?.toUpperCase() === filterLetter);
+    }
   } else {
+    alphaBar.style.display = 'none';
     entries = entries.filter(p => {
       const pNorm = normalizeStr(p.name);
-      return pNorm.includes(qNorm) || (qSing.length >= 3 && pNorm.includes(qSing));
+      const subMatch = p.subs ? Object.values(p.subs).some(sName => normalizeStr(sName).includes(qNorm)) : false;
+      return pNorm.includes(qNorm) || subMatch || (qSing.length >= 3 && pNorm.includes(qSing));
     });
 
     let similar = null;
@@ -538,10 +590,10 @@ function renderCatalog() {
     if (entries.length === 0) {
       let bHtml = '';
       if (similar) {
-        const dObj = DEPTS.find(d => d.id === similar.dept) || DEPTS[0];
+        const dObj = getDeptObj(similar.dept);
         bHtml += `<div class="alert-box"><div class="alert-title">⚠️ Forse cercavi un prodotto già esistente?</div>
-          <div class="sim-item"><span><strong>${similar.emoji} ${similar.name}</strong> (${dObj.name})</span>
-          <button type="button" class="btn-sm" onclick="openAddModal('${similar.id}')">Usa questo</button></div></div>`;
+          <div class="sim-item"><span><strong>${dObj.icon} ${similar.name}</strong></span>
+          <button type="button" class="btn-sm" onclick="onCardSingleTap('${similar.id}')">Usa questo</button></div></div>`;
       }
       bHtml += `<button type="button" class="create-banner" onclick="openNewProdModal('${qRaw.replace(/'/g,"\\'")}')">➕ Crea e aggiungi "${qRaw}"</button>`;
       banner.innerHTML = bHtml;
@@ -554,21 +606,25 @@ function renderCatalog() {
 
   if (catViewMode === 'grid') {
     container.innerHTML = entries.map(p => {
-      const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
+      const dObj = getDeptObj(p.dept);
+      const subCount = p.subs ? Object.keys(p.subs).length : 0;
       return `<div class="p-card ${dObj.cls}" data-pid="${p.id}">
         <div class="p-top">
           <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
-          <span class="p-emoji">${p.emoji}</span>
+          <span class="p-dept-ico">${dObj.icon}</span>
           <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
         </div>
-        <div class="p-name">${p.name}</div>
+        <div class="p-name-wrap">
+          <div class="p-name">${p.name}${subCount ? `<span class="sub-badge">(${subCount})</span>` : ''}</div>
+        </div>
       </div>`;
     }).join('');
   } else {
     container.innerHTML = entries.map(p => {
-      const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
+      const dObj = getDeptObj(p.dept);
+      const subCount = p.subs ? Object.keys(p.subs).length : 0;
       return `<div class="p-list-row ${dObj.cls}" data-pid="${p.id}">
-        <span class="p-list-name">${p.name}</span>
+        <span class="p-list-name">${dObj.icon} ${p.name}${subCount ? ` (${subCount})` : ''}</span>
         <div class="p-list-btns">
           <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
           <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
@@ -583,15 +639,31 @@ function renderCatalog() {
 window.toggleFav = function(id) {
   if (catalog[id]) update(ref(db, `liste/${familyCode}/catalog/${id}`), { fav: !catalog[id].fav });
 };
+window.onCardSingleTap = function(pid) {
+  const p = catalog[pid];
+  if (!p) return;
+  if (p.subs && Object.keys(p.subs).length > 0) {
+    openSubPickerModal(pid);
+  } else {
+    openAddModal(pid);
+  }
+};
+
 function bindCardDragAndTap() {
   const dropZone = document.getElementById('tabCart');
   document.querySelectorAll('[data-pid]').forEach(card => {
     const pid = card.dataset.pid;
-        card.addEventListener('contextmenu', e => e.preventDefault());
     let lastTap = 0, ghost = null, isDragging = false, holdTimer = null, startX = 0, startY = 0;
+
+    card.addEventListener('contextmenu', e => e.preventDefault());
 
     card.addEventListener('click', () => {
       if (isDragging) return;
+      const p = catalog[pid];
+      if (p && p.subs && Object.keys(p.subs).length > 0) {
+        openSubPickerModal(pid);
+        return;
+      }
       const now = Date.now();
       if (now - lastTap < 350) openAddModal(pid);
       lastTap = now;
@@ -608,12 +680,12 @@ function bindCardDragAndTap() {
         card.classList.add('grabbed');
         if (navigator.vibrate) navigator.vibrate(25);
         const p = catalog[pid];
+        const dObj = getDeptObj(p.dept);
         ghost = document.createElement('div');
         ghost.className = 'drag-ghost';
-        ghost.innerHTML = `<div style="font-size:1.5rem">${p.emoji}</div><div>${p.name}</div>`;
-        ghost.style.left = Math.min(window.innerWidth - 65, Math.max(65, t.clientX)) + 'px';
-        ghost.style.top = Math.max(30, t.clientY) + 'px';
-
+        ghost.innerHTML = `<div style="font-size:1.3rem">${dObj.icon}</div><div>${p.name}</div>`;
+        ghost.style.left = Math.min(window.innerWidth - 75, Math.max(75, startX)) + 'px';
+        ghost.style.top = Math.max(30, startY) + 'px';
         document.body.appendChild(ghost);
       }, 300);
     }, { passive: true });
@@ -626,11 +698,10 @@ function bindCardDragAndTap() {
       }
       e.preventDefault();
       if (ghost) {
-        ghost.style.left = t.clientX + 'px';
-        ghost.style.top = t.clientY + 'px';
+        ghost.style.left = Math.min(window.innerWidth - 75, Math.max(75, t.clientX)) + 'px';
+        ghost.style.top = Math.max(30, t.clientY) + 'px';
         const rect = dropZone.getBoundingClientRect();
-        const over = t.clientY <= rect.bottom + 25;
-        dropZone.classList.toggle('over', over);
+        dropZone.classList.toggle('over', t.clientY <= rect.bottom + 25);
       }
     }, { passive: false });
 
@@ -644,31 +715,59 @@ function bindCardDragAndTap() {
         if (ghost) { ghost.remove(); ghost = null; }
         dropZone.classList.remove('over');
         setTimeout(() => { isDragging = false; }, 50);
-        if (dropped) openAddModal(pid);
+        if (dropped) onCardSingleTap(pid);
       }
     };
     card.addEventListener('touchend', endTouch);
     card.addEventListener('touchcancel', endTouch);
-
-  
   });
-
-  dropZone.ondragover = e => { e.preventDefault(); dropZone.classList.add('over'); };
-  dropZone.ondragleave = () => dropZone.classList.remove('over');
-  dropZone.ondrop = e => {
-    e.preventDefault(); dropZone.classList.remove('over');
-    const pid = e.dataTransfer.getData('text/plain');
-    if (pid && catalog[pid]) openAddModal(pid);
-  };
 }
+
+window.openSubPickerModal = function(pid) {
+  const p = catalog[pid];
+  if (!p) return;
+  pickingSubPid = pid;
+  const dObj = getDeptObj(p.dept);
+  document.getElementById('mSubPickEmoji').textContent = dObj.icon;
+  document.getElementById('mSubPickTitle').textContent = p.name;
+  document.getElementById('quickSubIn').value = '';
+
+  const subs = p.subs ? Object.entries(p.subs) : [];
+  let html = `<div class="sub-row" style="cursor:pointer;border-color:var(--acc)" onclick="pickVariant('${pid}', '${p.name.replace(/'/g,"\\'")}')">
+    <span>${p.name} (generico)</span><span>➕</span>
+  </div>`;
+  subs.forEach(([sid, sName]) => {
+    html += `<div class="sub-row" style="cursor:pointer" onclick="pickVariant('${pid}', '${sName.replace(/'/g,"\\'")}')">
+      <span>${sName}</span><span>➕</span>
+    </div>`;
+  });
+  document.getElementById('mSubPickList').innerHTML = html;
+  document.getElementById('modalSubPick').style.display = 'flex';
+};
+
+window.pickVariant = function(pid, chosenName) {
+  const p = catalog[pid];
+  if (!p) return;
+  closeModal('modalSubPick');
+  openAddModal(null, { name: chosenName, dept: p.dept });
+};
+
+window.quickAddAndPickSub = function() {
+  const val = document.getElementById('quickSubIn').value.trim();
+  if (!val || !pickingSubPid || !catalog[pickingSubPid]) return;
+  push(ref(db, `liste/${familyCode}/catalog/${pickingSubPid}/subs`), val);
+  const pid = pickingSubPid;
+  closeModal('modalSubPick');
+  openAddModal(null, { name: val, dept: catalog[pid].dept });
+};
 window.openAddModal = function(pid, tempProd = null) {
   const p = tempProd || catalog[pid];
   if (!p) return;
   editingCartId = null;
-  pendingProd = { pid: tempProd ? null : pid, ...p };
-  const dObj = DEPTS.find(d => d.id === p.dept) || DEPTS[0];
+  pendingProd = { pid: tempProd ? null : pid, name: p.name, dept: p.dept };
+  const dObj = getDeptObj(p.dept);
 
-  document.getElementById('mAddEmoji').textContent = p.emoji;
+  document.getElementById('mAddEmoji').textContent = dObj.icon;
   document.getElementById('mAddName').textContent = p.name;
   document.getElementById('mAddDept').textContent = dObj.name;
   document.getElementById('mAddQty').value = 1;
@@ -685,9 +784,9 @@ window.openEditCartItem = function(cid) {
   if (!item) return;
   editingCartId = cid;
   pendingProd = null;
-  const dObj = DEPTS.find(d => d.id === item.dept) || DEPTS[0];
+  const dObj = getDeptObj(item.dept);
 
-  document.getElementById('mAddEmoji').textContent = item.emoji || '🛒';
+  document.getElementById('mAddEmoji').textContent = dObj.icon;
   document.getElementById('mAddName').textContent = item.name;
   document.getElementById('mAddDept').textContent = dObj.name;
   document.getElementById('mAddQty').value = item.qty || 1;
@@ -710,10 +809,6 @@ window.stepModalQty = function(d) {
   const el = document.getElementById('mAddQty');
   el.value = Math.min(99, Math.max(1, (+el.value || 1) + d));
 };
-window.addQuickNote = function(txt) {
-  const el = document.getElementById('mAddNote');
-  el.value = el.value ? el.value + ' ' + txt : txt;
-};
 
 window.confirmAddToCart = function() {
   const qty = Math.min(99, Math.max(1, +document.getElementById('mAddQty').value || 1));
@@ -728,7 +823,7 @@ window.confirmAddToCart = function() {
     editingCartId = null;
   } else if (pendingProd) {
     push(ref(db, `liste/${familyCode}/cart`), {
-      name: pendingProd.name, dept: pendingProd.dept, emoji: pendingProd.emoji,
+      name: pendingProd.name, dept: pendingProd.dept,
       qty, note, store: lastUsedStore, offer, taken: false, ts: Date.now()
     });
   }
@@ -741,8 +836,9 @@ window.openNewProdModal = function(prefillName) {
   document.getElementById('mProdName').value = prefillName;
   document.getElementById('mSaveCatalogWrap').style.display = 'flex';
   document.getElementById('mSaveCatalog').checked = true;
-  fillDeptSelect('dispensa');
-  onProdNameInput();
+  document.getElementById('mSubsSection').style.display = 'none';
+  fillDeptSelect(filterDeptId !== 'all' ? filterDeptId : DEPTS[0].id);
+  onProdDeptChange();
   document.getElementById('modalProd').style.display = 'flex';
 };
 
@@ -753,10 +849,11 @@ window.openEditProdModal = function(pid) {
   document.getElementById('mProdTitle').textContent = 'Modifica Prodotto';
   document.getElementById('mProdName').value = p.name;
   document.getElementById('mSaveCatalogWrap').style.display = 'none';
+  document.getElementById('mSubsSection').style.display = 'block';
+  document.getElementById('newSubIn').value = '';
   fillDeptSelect(p.dept);
-  selectedEmoji = p.emoji;
-  document.getElementById('mProdPreview').textContent = selectedEmoji;
-  renderEmojiChoices();
+  onProdDeptChange();
+  renderEditSubList();
   document.getElementById('modalProd').style.display = 'flex';
 };
 
@@ -766,30 +863,35 @@ function fillDeptSelect(sel) {
   ).join('');
 }
 
-window.onProdNameInput = function() {
-  const words = normalizeStr(document.getElementById('mProdName').value).split(' ');
-  let found = null;
-  for (const w of words) { if (KEYWORD_EMOJIS[w]) { found = KEYWORD_EMOJIS[w]; break; } }
-  const deptId = document.getElementById('mProdDept').value;
-  const dObj = DEPTS.find(d => d.id === deptId) || DEPTS[0];
-  selectedEmoji = found || dObj.icon;
-  document.getElementById('mProdPreview').textContent = selectedEmoji;
-  renderEmojiChoices();
+window.onProdDeptChange = function() {
+  const dObj = getDeptObj(document.getElementById('mProdDept').value);
+  document.getElementById('mProdPreview').textContent = dObj.icon;
 };
 
-function renderEmojiChoices() {
-  const deptId = document.getElementById('mProdDept').value;
-  const dObj = DEPTS.find(d => d.id === deptId) || DEPTS[0];
-  const extras = ['📦','🛒','⭐','🔥','🆕','✨','🥗','🍖','🧀','🥫','🧴','🧻'];
-  const list = Array.from(new Set([selectedEmoji, dObj.icon, ...extras])).slice(0, 12);
-  document.getElementById('mEmojiGrid').innerHTML = list.map(em =>
-    `<button type="button" class="e-opt ${em===selectedEmoji?'sel':''}" onclick="pickEmoji('${em}')">${em}</button>`
-  ).join('');
-}
-window.pickEmoji = function(em) {
-  selectedEmoji = em;
-  document.getElementById('mProdPreview').textContent = em;
-  renderEmojiChoices();
+window.renderEditSubList = function() {
+  const p = catalog[editingCatalogId];
+  const list = document.getElementById('mSubList');
+  if (!p || !p.subs) { list.innerHTML = ''; return; }
+  list.innerHTML = Object.entries(p.subs).map(([sid, sName]) => `
+    <div class="sub-row">
+      <span>${sName}</span>
+      <button type="button" class="c-del" onclick="deleteSubItem('${sid}')">✕</button>
+    </div>
+  `).join('');
+};
+
+window.addSubItem = function() {
+  if (!editingCatalogId) return;
+  const input = document.getElementById('newSubIn');
+  const val = input.value.trim();
+  if (!val) return;
+  push(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}/subs`), val);
+  input.value = '';
+};
+
+window.deleteSubItem = function(sid) {
+  if (!editingCatalogId) return;
+  remove(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}/subs/${sid}`));
 };
 
 window.saveCatalogProduct = function() {
@@ -801,14 +903,15 @@ window.saveCatalogProduct = function() {
   const dup = Object.entries(catalog).find(([id, p]) =>
     id !== editingCatalogId && singularize(normalizeStr(p.name)) === normNew
   );
-  if (dup) return alert(`Esiste già in anagrafica: "${dup[1].name}". Usa quello oppure specifica una variante nella nota del carrello.`);
+  if (dup) return alert(`Esiste già in anagrafica: "${dup[1].name}". Usa quello oppure aggiungilo come variante dentro "${dup[1].name}".`);
 
   if (editingCatalogId) {
-    update(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}`), { name, dept, emoji: selectedEmoji });
+    update(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}`), { name, dept });
+    editingCatalogId = null;
     closeModal('modalProd');
   } else {
     const saveToCat = document.getElementById('mSaveCatalog').checked;
-    const prodData = { name, dept, emoji: selectedEmoji, fav: false };
+    const prodData = { name, dept, fav: false };
     let newId = null;
     if (saveToCat) newId = push(ref(db, `liste/${familyCode}/catalog`), prodData).key;
     closeModal('modalProd');
@@ -817,7 +920,10 @@ window.saveCatalogProduct = function() {
   }
 };
 
-window.closeModal = function(id) { document.getElementById(id).style.display = 'none'; };
+window.closeModal = function(id) {
+  if (id === 'modalProd') editingCatalogId = null;
+  document.getElementById(id).style.display = 'none';
+};
 window.renderCart = function() {
   const storeChips = document.getElementById('storeChips');
   let sHtml = `<button type="button" class="chip ${activeStoreFilter==='all'?'act':''}" onclick="setStoreFilter('all')">📋 Lista Completa</button>`;
@@ -880,7 +986,7 @@ function renderItemsByDeptOrder(items, deptOrder, showStoreSub) {
       html += `<div class="c-wrap" data-cid="${item.id}">
         <div class="c-swipe-bg"><span>🗑️ Elimina</span><span>✅ Preso</span></div>
         <div class="c-item ${item.offer ? 'offer' : ''}">
-          <button type="button" class="qty-pill" onclick="openEditCartItem('${item.id}')" title="Modifica quantità">${item.qty}</button>
+          <button type="button" class="qty-pill" onclick="openEditCartItem('${item.id}')" title="Modifica">${item.qty}</button>
           <div class="c-center" onclick="openEditCartItem('${item.id}')">
             <div class="c-title-row">
               <span class="c-title">${item.name}</span>
@@ -963,53 +1069,6 @@ window.addStore = function() {
   input.value = ''; selectedMapStore = sid;
 };
 
-function renderMapEditor() {
-  document.getElementById('mapStoreChips').innerHTML = Object.entries(stores).map(([sid, s]) =>
-    `<button type="button" class="chip ${sid===selectedMapStore?'act':''}" onclick="selectMapStore('${sid}')">${s.name}</button>`
-  ).join('');
-  const sObj = stores[selectedMapStore]; if (!sObj) return;
-  const baseOrd = sObj.order ? sObj.order : new Array();
-  const order = Array.from(new Set([...baseOrd, ...DEPTS.map(d => d.id)]));
-
-  let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <strong style="font-size:.95rem">🗺️ Sequenza reparti: ${sObj.name}</strong>
-    ${selectedMapStore !== 'qualsiasi' ? `<button type="button" class="c-del" onclick="deleteStore('${selectedMapStore}')">🗑️</button>` : ''}
-  </div>`;
-  order.forEach((dId, idx) => {
-    const dObj = DEPTS.find(d => d.id === dId) || DEPTS[0];
-    html += `<div class="map-row">
-      <span>${idx + 1}. ${dObj.icon} ${dObj.name}</span>
-      <div class="map-arrows">
-        <button type="button" class="m-btn" ${idx===0?'disabled':''} onclick="moveMapDept(${idx}, -1)">▲</button>
-        <button type="button" class="m-btn" ${idx===order.length-1?'disabled':''} onclick="moveMapDept(${idx}, 1)">▼</button>
-      </div>
-    </div>`;
-  });
-  document.getElementById('mapEditorBox').innerHTML = html;
-}
-
-window.selectMapStore = function(sid) { selectedMapStore = sid; renderMapEditor(); };
-window.moveMapDept = function(idx, dir) {
-  const sObj = stores[selectedMapStore]; if (!sObj) return;
-  const baseOrd = sObj.order ? sObj.order : new Array();
-  const order = Array.from(new Set([...baseOrd, ...DEPTS.map(d => d.id)]));
-  const target = idx + dir;
-  if (target < 0 || target >= order.length) return;
-  [order[idx], order[target]] = [order[target], order[idx]];
-  update(ref(db, `liste/${familyCode}/stores/${selectedMapStore}`), { order });
-};
-window.deleteStore = function(sid) {
-  if (sid !== 'qualsiasi' && confirm(`Eliminare "${stores[sid].name}"?`)) {
-    remove(ref(db, `liste/${familyCode}/stores/${sid}`));
-    selectedMapStore = 'qualsiasi';
-  }
-};
-  window.resetBaseCatalog = function() {
-  if (!confirm('Aggiornare l\'elenco prodotti con la nuova lista base?')) return;
-  const initCat = {};
-  INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], emoji: p[2], fav: false }; });
-  set(ref(db, `liste/${familyCode}/catalog`), initCat);
-};
 window.addDept = function() {
   const nameIn = document.getElementById('newDeptNameIn');
   const iconIn = document.getElementById('newDeptIconIn');
@@ -1025,34 +1084,111 @@ window.addDept = function() {
 
 window.deleteDept = function(id) {
   if (DEPTS.length <= 1) return alert('Deve rimanere almeno un reparto.');
-  const dObj = DEPTS.find(d => d.id === id);
-  if (!dObj || !confirm(`Eliminare il reparto "${dObj.name}"?`)) return;
+  const dObj = getDeptObj(id);
+  if (!confirm(`Eliminare il reparto "${dObj.name}"?`)) return;
   const fallbackId = DEPTS.find(d => d.id !== id).id;
   const updates = {};
   updates[`depts/${id}`] = null;
+
   Object.entries(catalog).forEach(([pid, p]) => {
     if (p.dept === id) updates[`catalog/${pid}/dept`] = fallbackId;
   });
   Object.entries(cart).forEach(([cid, c]) => {
     if (c.dept === id) updates[`cart/${cid}/dept`] = fallbackId;
   });
+  Object.entries(stores).forEach(([sid, s]) => {
+    if (s.order) {
+      updates[`stores/${sid}/order`] = s.order.filter(dId => dId !== id);
+    }
+  });
+
   update(baseRef, updates);
-  if (activeDeptFilter === id) activeDeptFilter = 'all';
+  if (filterDeptId === id) filterDeptId = 'all';
 };
 
-const origRenderMapEditor = renderMapEditor;
-renderMapEditor = function() {
-  origRenderMapEditor();
-  const listEl = document.getElementById('deptManagerList');
-  if (!listEl) return;
-  listEl.innerHTML = DEPTS.map(d => `
-    <div class="map-row">
-      <span>${d.icon} ${d.name}</span>
-      <button type="button" class="c-del" onclick="deleteDept('${d.id}')" title="Elimina reparto">✕</button>
-    </div>
-  `).join('');
-};
+function renderMapEditor() {
+  document.getElementById('mapStoreChips').innerHTML = Object.entries(stores).map(([sid, s]) =>
+    `<button type="button" class="chip ${sid===selectedMapStore?'act':''}" onclick="selectMapStore('${sid}')">${s.name}</button>`
+  ).join('');
 
+  const sObj = stores[selectedMapStore]; if (!sObj) return;
+  const validIds = new Set(DEPTS.map(d => d.id));
+  const cleanSaved = (sObj.order || []).filter(dId => validIds.has(dId));
+  const order = Array.from(new Set([...cleanSaved, ...DEPTS.map(d => d.id)]));
+
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <strong style="font-size:.95rem">🗺️ Corsie: ${sObj.name} (trascina per ordinare)</strong>
+    ${selectedMapStore !== 'qualsiasi' ? `<button type="button" class="c-del" onclick="deleteStore('${selectedMapStore}')" title="Elimina negozio">🗑️</button>` : ''}
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:10px">
+    <input type="text" class="m-in" id="newDeptIconIn" value="📦" style="width:48px;text-align:center;padding:0">
+    <input type="text" class="m-in" id="newDeptNameIn" placeholder="Nuovo reparto...">
+    <button type="button" class="btn-pri" style="padding:0 14px" onclick="addDept()">➕</button>
+  </div>
+  <div id="deptDragList">`;
+
+  order.forEach((dId, idx) => {
+    const dObj = getDeptObj(dId);
+    html += `<div class="dept-box" data-did="${dId}">
+      <div style="display:flex;align-items:center">
+        <span class="drag-handle">⠿</span>
+        <span>${idx + 1}. ${dObj.icon} ${dObj.name}</span>
+      </div>
+      <button type="button" class="c-del" onclick="deleteDept('${dId}')" title="Elimina reparto">✕</button>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById('mapEditorBox').innerHTML = html;
+  bindDeptDragSort();
+}
+
+function bindDeptDragSort() {
+  const list = document.getElementById('deptDragList');
+  if (!list) return;
+  let draggedEl = null;
+
+  list.querySelectorAll('.drag-handle').forEach(handle => {
+    const box = handle.closest('.dept-box');
+
+    handle.addEventListener('touchstart', e => {
+      e.preventDefault();
+      draggedEl = box;
+      box.classList.add('dragging');
+    }, { passive: false });
+
+    handle.addEventListener('touchmove', e => {
+      if (!draggedEl) return;
+      e.preventDefault();
+      const y = e.touches[0].clientY;
+      const boxes = Array.from(list.querySelectorAll('.dept-box:not(.dragging)'));
+      const afterEl = boxes.find(b => {
+        const rect = b.getBoundingClientRect();
+        return y < rect.top + rect.height / 2;
+      });
+      if (afterEl) list.insertBefore(draggedEl, afterEl);
+      else list.appendChild(draggedEl);
+    }, { passive: false });
+
+    const finishDrag = () => {
+      if (!draggedEl) return;
+      draggedEl.classList.remove('dragging');
+      draggedEl = null;
+      const newOrder = Array.from(list.querySelectorAll('.dept-box')).map(b => b.dataset.did);
+      update(ref(db, `liste/${familyCode}/stores/${selectedMapStore}`), { order: newOrder });
+    };
+
+    handle.addEventListener('touchend', finishDrag);
+    handle.addEventListener('touchcancel', finishDrag);
+  });
+}
+
+window.selectMapStore = function(sid) { selectedMapStore = sid; renderMapEditor(); };
+window.deleteStore = function(sid) {
+  if (sid !== 'qualsiasi' && confirm(`Eliminare "${stores[sid].name}"?`)) {
+    remove(ref(db, `liste/${familyCode}/stores/${sid}`));
+    selectedMapStore = 'qualsiasi';
+  }
+};
 </script>
 </body>
 </html>
