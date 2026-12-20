@@ -58,8 +58,8 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;cursor:pointer;min-width:0;position:relative;overflow:hidden}
 .dept-card.act{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}
-.dept-card-icon{font-size:clamp(3rem,14vw,4.2rem);line-height:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.32;pointer-events:none}
-.dept-card-name{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 12px);padding:4px 5px;border-radius:8px;background:rgba(255,255,255,.84);color:#111827;font-size:.72rem;font-weight:900;line-height:1.12;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;pointer-events:none}
+.dept-card-icon{font-size:clamp(3rem,14vw,4.2rem);line-height:1;position:absolute;left:50%;top:16%;transform:translateX(-50%);pointer-events:none}
+.dept-card-name{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:calc(100% - 12px);padding:4px 5px;border-radius:8px;background:rgba(255,255,255,.84);color:#111827;font-size:.72rem;font-weight:900;line-height:1.12;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;pointer-events:none}
 body.dark .dept-card-name{background:rgba(18,18,18,.84);color:#f8fafc}
 .alpha-bar{display:flex;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .alpha-bar::-webkit-scrollbar{display:none}
@@ -271,6 +271,9 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
     <span class="field-lbl">Nome prodotto</span>
     <input type="text" class="m-in" id="mProdName">
 
+    <span class="field-lbl">Icona prodotto (emoji)</span>
+    <input type="text" class="m-in" id="mProdIcon" maxlength="8" placeholder="🍎">
+
     <span class="field-lbl">Reparto</span>
     <select class="m-in" id="mProdDept" onchange="onProdDeptChange()"></select>
 
@@ -291,6 +294,22 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
     <div class="modal-btns">
       <button type="button" class="btn-sec" onclick="closeModal('modalProd')">Annulla</button>
       <button type="button" class="btn-pri" onclick="saveCatalogProduct()">Conferma</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalDept">
+  <div class="modal">
+    <h2><span id="mDeptPreview">📦</span> <span>Modifica reparto</span></h2>
+    <span class="field-lbl">Nome reparto</span>
+    <input type="text" class="m-in" id="mDeptName">
+    <span class="field-lbl">Icona reparto (emoji)</span>
+    <input type="text" class="m-in" id="mDeptIcon" maxlength="8">
+    <span class="field-lbl">Colore</span>
+    <select class="m-in" id="mDeptColor"></select>
+    <div class="modal-btns">
+      <button type="button" class="btn-sec" onclick="closeModal('modalDept')">Annulla</button>
+      <button type="button" class="btn-pri" onclick="saveDept()">Salva reparto</button>
     </div>
   </div>
 </div>
@@ -368,6 +387,43 @@ const DEFAULT_DEPTS = [
   { id: 'igiene', name: 'Igiene Personale', icon: '🧴', cls: 'c-11' },
   { id: 'animali', name: 'Animali', icon: '🐾', cls: 'c-12' }
 ];
+function getDefaultProductIcon(name, dept) {
+  const n = normalizeStr(name);
+  const matches = [
+    [/mela/, '🍎'], [/per/, '🍐'], [/banana/, '🍌'], [/arance?|mandarini?/, '🍊'],
+    [/limon/, '🍋'], [/kiwi/, '🥝'], [/uva/, '🍇'], [/fragol/, '🍓'],
+    [/pesche?|albicocc/, '🍑'], [/cilieg/, '🍒'], [/anguria/, '🍉'], [/melon/, '🍈'],
+    [/ananas/, '🍍'], [/frutti di bosco/, '🫐'], [/noci/, '🌰'], [/pistacchi/, '🥜'],
+    [/insalata|rucola|bietole|spinaci|verdure in busta/, '🥬'], [/pomodor/, '🍅'],
+    [/carote/, '🥕'], [/zucchin|cetriol/, '🥒'], [/melanzan/, '🍆'],
+    [/peperon/, '🫑'], [/patate/, '🥔'], [/cipoll/, '🧅'], [/aglio/, '🧄'],
+    [/broccoli|cavolfiore/, '🥦'], [/funghi/, '🍄'], [/erbe aromatiche/, '🌿'],
+    [/pane/, '🍞'], [/fette biscottate|crackers|grissini/, '🥨'], [/piadine/, '🫓'],
+    [/pizza/, '🍕'], [/pollo|tacchino/, '🍗'], [/manzo|macinato|fettine/, '🥩'],
+    [/maiale|lonza|salamine|salame|speck|mortadella|prosciutto|bresaola/, '🥓'],
+    [/hamburger/, '🍔'], [/wurstel/, '🌭'], [/salmone|merluzzo|orata|branzino|pesce/, '🐟'],
+    [/gamberi/, '🦐'], [/tonno|sgombro|acciughe/, '🐠'], [/latte/, '🥛'],
+    [/yogurt/, '🥣'], [/burro|panna|mascarpone|ricotta|stracchino|formagg|parmigiano|grana|mozzarella/, '🧀'],
+    [/uova/, '🥚'], [/pasta|spaghetti|tagliatelle|ravioli/, '🍝'], [/riso/, '🍚'],
+    [/farina/, '🌾'], [/fagioli|ceci/, '🫘'], [/passata|pelati|sottoli|sottaceti|pesto|maionese|senape|brodo/, '🫙'],
+    [/olio/, '🫒'], [/aceto/, '🍶'], [/sale|pepe|zucchero|miele/, '🧂'],
+    [/caff[eè]/, '☕'], [/t[eè] e tisane/, '🍵'], [/biscott|merendine/, '🍪'],
+    [/cereali|fiocchi davena/, '🥣'], [/marmellata|nutella|cioccolato|cacao/, '🍫'],
+    [/lievito/, '🧁'], [/surgelat|minestrone|piselli/, '🧊'], [/patatine da forno|gelato/, '🍟'],
+    [/acqua/, '💧'], [/succhi|bibite/, '🧃'], [/birra/, '🍺'], [/vino/, '🍷'],
+    [/detersivo|ammorbidente|sgrassatore|detergente|candeggina|anticalcare/, '🧴'],
+    [/pastiglie lavastoviglie|spugne/, '🧽'], [/sacchi della spazzatura/, '🗑️'],
+    [/carta forno|pellicola|sacchetti gelo|alluminio/, '🧻'], [/carta igienica|fazzoletti|salviette/, '🧻'],
+    [/sapone|bagnoschiuma|shampoo|balsamo|crema|deodorante/, '🧴'],
+    [/dentifricio|spazzolino/, '🪥'], [/rasoi/, '🪒'], [/crocchette|scatolette per animali/, '🐶'],
+    [/lettiera/, '🐱']
+  ];
+  const match = matches.find(([pattern]) => pattern.test(n));
+  return match?.[1] || getDeptObj(dept).icon;
+}
+function getProductIcon(product) {
+  return product.icon || getDefaultProductIcon(product.name, product.dept);
+}
 let DEPTS = [...DEFAULT_DEPTS];
 const INITIAL_164 = [
   ['Mele','frutta'],['Pere','frutta'],['Banane','frutta'],['Arance','frutta'],
@@ -440,7 +496,8 @@ let catMode = 'depts';
 let activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
 let lastUsedStore = localStorage.getItem('spesa_last_store') || 'qualsiasi';
 let catViewMode = localStorage.getItem('spesa_cat_view') || 'grid';
-let pendingProd = null, editingCartId = null, editingCatalogId = null, pickingSubPid = null, takenOpen = false;
+let pendingProd = null, editingCartId = null, editingCatalogId = null, editingDeptId = null, pickingSubPid = null, takenOpen = false;
+let productIconEdited = false;
 
 function getDeptObj(id) {
   return DEPTS.find(d => d.id === id) || DEPTS[0] || { id: 'dispensa', name: 'Dispensa', icon: '📦', cls: 'c-6' };
@@ -468,7 +525,7 @@ onValue(baseRef, snap => {
   const data = snap.val();
   if (!data || !data.initialized) {
     const initCat = {};
-    INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], fav: false }; });
+    INITIAL_164.forEach((p, idx) => { initCat['p_' + idx] = { name: p[0], dept: p[1], icon: getDefaultProductIcon(p[0], p[1]), fav: false }; });
     const initDepts = {};
     DEFAULT_DEPTS.forEach((d, idx) => { initDepts[d.id] = { name: d.name, icon: d.icon, cls: d.cls, idx }; });
     set(baseRef, {
@@ -536,6 +593,18 @@ searchIn.addEventListener('input', () => {
   renderCatalog();
 });
 clrSearch.onclick = () => { searchIn.value = ''; clrSearch.style.display = 'none'; renderCatalog(); };
+const prodNameInput = document.getElementById('mProdName');
+const prodIconInput = document.getElementById('mProdIcon');
+prodNameInput.addEventListener('input', () => {
+  if (!productIconEdited) onProdDeptChange();
+});
+prodIconInput.addEventListener('input', () => {
+  productIconEdited = true;
+  document.getElementById('mProdPreview').textContent = prodIconInput.value || '📦';
+});
+document.getElementById('mDeptIcon').addEventListener('input', () => {
+  document.getElementById('mDeptPreview').textContent = document.getElementById('mDeptIcon').value || '📦';
+});
 
 function renderFilterControls() {
   document.getElementById('btnModeDept').classList.toggle('act', catMode === 'depts');
@@ -620,7 +689,7 @@ function renderCatalog() {
   let entries = Object.entries(catalog).map(([id, item]) => ({ id, ...item }));
   entries.sort((a, b) => a.name.localeCompare(b.name, 'it'));
 
-  if (catMode === 'depts') {
+  if (catMode === 'depts' && !qNorm) {
     container.style.display = 'none';
     banner.innerHTML = '';
     alphaBar.style.display = 'none';
@@ -678,6 +747,7 @@ function renderCatalog() {
   }
 
   container.className = (catViewMode === 'grid') ? 'prod-grid' : 'prod-list';
+  container.style.display = (catViewMode === 'grid') ? 'grid' : 'flex';
 
   if (catViewMode === 'grid') {
     container.innerHTML = entries.map(p => {
@@ -686,7 +756,7 @@ function renderCatalog() {
       return `<div class="p-card ${dObj.cls}" data-pid="${p.id}">
         <div class="p-top">
           <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
-          <span class="p-dept-ico">${dObj.icon}</span>
+          <span class="p-dept-ico">${getProductIcon(p)}</span>
           <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
         </div>
         <div class="p-name-wrap">
@@ -699,7 +769,7 @@ function renderCatalog() {
       const dObj = getDeptObj(p.dept);
       const subCount = p.subs ? Object.keys(p.subs).length : 0;
       return `<div class="p-list-row ${dObj.cls}" data-pid="${p.id}">
-        <span class="p-list-name">${dObj.icon} ${p.name}${subCount ? ` (${subCount})` : ''}</span>
+        <span class="p-list-name">${getProductIcon(p)} ${p.name}${subCount ? ` (${subCount})` : ''}</span>
         <div class="p-list-btns">
           <button type="button" class="ico-btn" onclick="event.stopPropagation();toggleFav('${p.id}')">${p.fav?'⭐':'☆'}</button>
           <button type="button" class="ico-btn" onclick="event.stopPropagation();openEditProdModal('${p.id}')">✏️</button>
@@ -758,7 +828,7 @@ function bindCardDragAndTap() {
         const dObj = getDeptObj(p.dept);
         ghost = document.createElement('div');
         ghost.className = 'drag-ghost';
-        ghost.innerHTML = `<div style="font-size:1.3rem">${dObj.icon}</div><div>${p.name}</div>`;
+        ghost.innerHTML = `<div style="font-size:1.3rem">${getProductIcon(p)}</div><div>${p.name}</div>`;
         ghost.style.left = Math.min(window.innerWidth - 75, Math.max(75, startX)) + 'px';
         ghost.style.top = Math.max(30, startY) + 'px';
         document.body.appendChild(ghost);
@@ -824,7 +894,7 @@ window.pickVariant = function(pid, chosenName) {
   const p = catalog[pid];
   if (!p) return;
   closeModal('modalSubPick');
-  openAddModal(null, { name: chosenName, dept: p.dept });
+  openAddModal(null, { name: chosenName, dept: p.dept, icon: getProductIcon(p) });
 };
 
 window.quickAddAndPickSub = function() {
@@ -833,16 +903,16 @@ window.quickAddAndPickSub = function() {
   push(ref(db, `liste/${familyCode}/catalog/${pickingSubPid}/subs`), val);
   const pid = pickingSubPid;
   closeModal('modalSubPick');
-  openAddModal(null, { name: val, dept: catalog[pid].dept });
+  openAddModal(null, { name: val, dept: catalog[pid].dept, icon: getProductIcon(catalog[pid]) });
 };
 window.openAddModal = function(pid, tempProd = null) {
   const p = tempProd || catalog[pid];
   if (!p) return;
   editingCartId = null;
-  pendingProd = { pid: tempProd ? null : pid, name: p.name, dept: p.dept };
+  pendingProd = { pid: tempProd ? null : pid, name: p.name, dept: p.dept, icon: getProductIcon(p) };
   const dObj = getDeptObj(p.dept);
 
-  document.getElementById('mAddEmoji').textContent = dObj.icon;
+  document.getElementById('mAddEmoji').textContent = pendingProd.icon;
   document.getElementById('mAddName').textContent = p.name;
   document.getElementById('mAddDept').textContent = dObj.name;
   document.getElementById('mAddQty').value = 1;
@@ -861,7 +931,7 @@ window.openEditCartItem = function(cid) {
   pendingProd = null;
   const dObj = getDeptObj(item.dept);
 
-  document.getElementById('mAddEmoji').textContent = dObj.icon;
+  document.getElementById('mAddEmoji').textContent = item.icon || getDefaultProductIcon(item.name, item.dept);
   document.getElementById('mAddName').textContent = item.name;
   document.getElementById('mAddDept').textContent = dObj.name;
   document.getElementById('mAddQty').value = item.qty || 1;
@@ -898,7 +968,7 @@ window.confirmAddToCart = function() {
     editingCartId = null;
   } else if (pendingProd) {
     push(ref(db, `liste/${familyCode}/cart`), {
-      name: pendingProd.name, dept: pendingProd.dept,
+      name: pendingProd.name, dept: pendingProd.dept, icon: pendingProd.icon,
       qty, note, store: lastUsedStore, offer, taken: false, ts: Date.now()
     });
   }
@@ -907,8 +977,10 @@ window.confirmAddToCart = function() {
 
 window.openNewProdModal = function(prefillName) {
   editingCatalogId = null;
+  productIconEdited = false;
   document.getElementById('mProdTitle').textContent = 'Nuovo Prodotto';
   document.getElementById('mProdName').value = prefillName;
+  document.getElementById('mProdIcon').value = getDefaultProductIcon(prefillName, filterDeptId !== 'all' ? filterDeptId : DEPTS[0].id);
   document.getElementById('mSaveCatalogWrap').style.display = 'flex';
   document.getElementById('mSaveCatalog').checked = true;
   document.getElementById('mSubsSection').style.display = 'none';
@@ -921,8 +993,10 @@ window.openEditProdModal = function(pid) {
   const p = catalog[pid];
   if (!p) return;
   editingCatalogId = pid;
+  productIconEdited = true;
   document.getElementById('mProdTitle').textContent = 'Modifica Prodotto';
   document.getElementById('mProdName').value = p.name;
+  document.getElementById('mProdIcon').value = getProductIcon(p);
   document.getElementById('mSaveCatalogWrap').style.display = 'none';
   document.getElementById('mSubsSection').style.display = 'block';
   document.getElementById('newSubIn').value = '';
@@ -939,8 +1013,9 @@ function fillDeptSelect(sel) {
 }
 
 window.onProdDeptChange = function() {
-  const dObj = getDeptObj(document.getElementById('mProdDept').value);
-  document.getElementById('mProdPreview').textContent = dObj.icon;
+  const iconInput = document.getElementById('mProdIcon');
+  if (!productIconEdited) iconInput.value = getDefaultProductIcon(document.getElementById('mProdName').value, document.getElementById('mProdDept').value);
+  document.getElementById('mProdPreview').textContent = iconInput.value || '📦';
 };
 
 window.renderEditSubList = function() {
@@ -948,11 +1023,20 @@ window.renderEditSubList = function() {
   const list = document.getElementById('mSubList');
   if (!p || !p.subs) { list.innerHTML = ''; return; }
   list.innerHTML = Object.entries(p.subs).map(([sid, sName]) => `
-    <div class="sub-row">
-      <span>${sName}</span>
+    <div class="sub-row" style="gap:6px">
+      <input type="text" class="m-in" id="sub-edit-${sid}" value="${sName}" aria-label="Nome variante">
+      <button type="button" class="btn-sm" onclick="saveSubItem('${sid}')">💾</button>
       <button type="button" class="c-del" onclick="deleteSubItem('${sid}')">✕</button>
     </div>
   `).join('');
+};
+
+window.saveSubItem = function(sid) {
+  if (!editingCatalogId) return;
+  const input = document.getElementById(`sub-edit-${sid}`);
+  const name = input?.value.trim();
+  if (!name) return alert('Inserisci il nome della variante.');
+  set(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}/subs/${sid}`), name);
 };
 
 window.addSubItem = function() {
@@ -972,6 +1056,7 @@ window.deleteSubItem = function(sid) {
 window.saveCatalogProduct = function() {
   const name = document.getElementById('mProdName').value.trim();
   const dept = document.getElementById('mProdDept').value;
+  const icon = document.getElementById('mProdIcon').value.trim() || getDefaultProductIcon(name, dept);
   if (!name) return alert('Inserisci il nome del prodotto.');
 
   const normNew = singularize(normalizeStr(name));
@@ -981,12 +1066,12 @@ window.saveCatalogProduct = function() {
   if (dup) return alert(`Esiste già in anagrafica: "${dup[1].name}". Usa quello oppure aggiungilo come variante dentro "${dup[1].name}".`);
 
   if (editingCatalogId) {
-    update(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}`), { name, dept });
+    update(ref(db, `liste/${familyCode}/catalog/${editingCatalogId}`), { name, icon, dept });
     editingCatalogId = null;
     closeModal('modalProd');
   } else {
     const saveToCat = document.getElementById('mSaveCatalog').checked;
-    const prodData = { name, dept, fav: false };
+    const prodData = { name, icon, dept, fav: false };
     let newId = null;
     if (saveToCat) newId = push(ref(db, `liste/${familyCode}/catalog`), prodData).key;
     closeModal('modalProd');
@@ -1064,7 +1149,7 @@ function renderItemsByDeptOrder(items, deptOrder, showStoreSub) {
           <button type="button" class="qty-pill" onclick="openEditCartItem('${item.id}')" title="Modifica">${item.qty}</button>
           <div class="c-center" onclick="openEditCartItem('${item.id}')">
             <div class="c-title-row">
-              <span class="c-title">${item.name}</span>
+              <span class="c-title">${item.icon || getDefaultProductIcon(item.name, item.dept)} ${item.name}</span>
               ${item.note ? `<span class="c-note">${item.note}</span>` : ''}
             </div>
             ${showStoreSub ? `<div class="c-store-sub">${sName}</div>` : ''}
@@ -1157,6 +1242,29 @@ window.addDept = function() {
   iconIn.value = '📦';
 };
 
+window.openEditDeptModal = function(id) {
+  const dObj = getDeptObj(id);
+  editingDeptId = id;
+  document.getElementById('mDeptName').value = dObj.name;
+  document.getElementById('mDeptIcon').value = dObj.icon;
+  document.getElementById('mDeptPreview').textContent = dObj.icon;
+  document.getElementById('mDeptColor').innerHTML = Array.from({ length: 13 }, (_, idx) =>
+    `<option value="c-${idx}" ${dObj.cls === `c-${idx}` ? 'selected' : ''}>Colore ${idx + 1}</option>`
+  ).join('');
+  document.getElementById('modalDept').style.display = 'flex';
+};
+
+window.saveDept = function() {
+  const name = document.getElementById('mDeptName').value.trim();
+  const icon = document.getElementById('mDeptIcon').value.trim() || '📦';
+  const cls = document.getElementById('mDeptColor').value;
+  if (!editingDeptId) return;
+  if (!name) return alert('Inserisci il nome del reparto.');
+  update(ref(db, `liste/${familyCode}/depts/${editingDeptId}`), { name, icon, cls });
+  editingDeptId = null;
+  closeModal('modalDept');
+};
+
 window.deleteDept = function(id) {
   if (DEPTS.length <= 1) return alert('Deve rimanere almeno un reparto.');
   const dObj = getDeptObj(id);
@@ -1209,7 +1317,10 @@ function renderMapEditor() {
         <span class="drag-handle">⠿</span>
         <span>${idx + 1}. ${dObj.icon} ${dObj.name}</span>
       </div>
-      <button type="button" class="c-del" onclick="deleteDept('${dId}')" title="Elimina reparto">✕</button>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="ico-btn" onclick="openEditDeptModal('${dId}')" title="Modifica reparto">✏️</button>
+        <button type="button" class="c-del" onclick="deleteDept('${dId}')" title="Elimina reparto">✕</button>
+      </div>
     </div>`;
   });
   html += `</div>`;
