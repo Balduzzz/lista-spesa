@@ -50,6 +50,9 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .search-in:focus{border-color:var(--acc)}
 .clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
 .view-toggle-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-picker{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:7px}
+.icon-choice{height:38px;border:1.5px solid var(--brd);border-radius:10px;background:var(--card);font-size:1.35rem;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon-choice.selected{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 2px rgba(16,185,129,.12)}
 .filter-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
 .f-btn{height:44px;padding:0 6px;border-radius:12px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:.72rem;font-weight:900;cursor:pointer;white-space:nowrap;text-transform:uppercase}
 .f-btn.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
@@ -273,6 +276,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
 
     <span class="field-lbl">Icona prodotto (emoji)</span>
     <input type="text" class="m-in" id="mProdIcon" maxlength="8" placeholder="🍎">
+    <div class="icon-picker" id="mProdIconPicker" aria-label="Icone prodotto suggerite"></div>
 
     <span class="field-lbl">Reparto</span>
     <select class="m-in" id="mProdDept" onchange="onProdDeptChange()"></select>
@@ -305,6 +309,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
     <input type="text" class="m-in" id="mDeptName">
     <span class="field-lbl">Icona reparto (emoji)</span>
     <input type="text" class="m-in" id="mDeptIcon" maxlength="8">
+    <div class="icon-picker" id="mDeptIconPicker" aria-label="Icone reparto suggerite"></div>
     <span class="field-lbl">Colore</span>
     <select class="m-in" id="mDeptColor"></select>
     <div class="modal-btns">
@@ -521,6 +526,36 @@ function getDeptIcon(name, savedIcon) {
   if (n.includes('igiene') || n.includes('cura personale') || n.includes('bagno')) return '🧴';
   return '📦';
 }
+
+const DEPT_ICON_OPTIONS = ['❄️','🥤','🍎','🥬','🥩','🧹','🐾','🐟','🧀','🥖','🍝','🍪','🧴','🥫','🍯','🧼','🥚','🧺'];
+const PRODUCT_ICON_OPTIONS = ['🍎','🍐','🍌','🍊','🍋','🥝','🍇','🍓','🍑','🍒','🥬','🍅','🥕','🥒','🍆','🫑','🥔','🧅','🍞','🥖','🥩','🍗','🐟','🥛','🧀','🥚','🍝','🍚','☕','🧃','🍪','🍫','🧊','🧴','🧽','🐶'];
+
+function renderIconPicker(containerId, inputId, previewId, icons, onChoose) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const input = document.getElementById(inputId);
+  container.innerHTML = icons.map(icon =>
+    `<button type="button" class="icon-choice ${input?.value === icon ? 'selected' : ''}" title="Usa ${icon}" onclick="${onChoose}('${icon}')">${icon}</button>`
+  ).join('');
+}
+
+window.chooseProdIcon = function(icon) {
+  productIconEdited = true;
+  document.getElementById('mProdIcon').value = icon;
+  document.getElementById('mProdPreview').textContent = icon;
+  renderIconPicker('mProdIconPicker', 'mProdIcon', 'mProdPreview', PRODUCT_ICON_OPTIONS, 'chooseProdIcon');
+};
+
+window.chooseDeptIcon = function(icon) {
+  document.getElementById('mDeptIcon').value = icon;
+  document.getElementById('mDeptPreview').textContent = icon;
+  renderIconPicker('mDeptIconPicker', 'mDeptIcon', 'mDeptPreview', DEPT_ICON_OPTIONS, 'chooseDeptIcon');
+};
+
+window.chooseNewDeptIcon = function(icon) {
+  document.getElementById('newDeptIconIn').value = icon;
+  renderIconPicker('newDeptIconPicker', 'newDeptIconIn', 'newDeptIconIn', DEPT_ICON_OPTIONS, 'chooseNewDeptIcon');
+};
 
 function updateViewToggleBtn() {
   document.getElementById('btnViewMode').textContent = (catViewMode === 'grid') ? '☰' : '▦';
@@ -1010,6 +1045,7 @@ window.openNewProdModal = function(prefillName) {
   document.getElementById('mSaveCatalogWrap').style.display = 'flex';
   document.getElementById('mSaveCatalog').checked = true;
   document.getElementById('mSubsSection').style.display = 'none';
+  renderIconPicker('mProdIconPicker', 'mProdIcon', 'mProdPreview', PRODUCT_ICON_OPTIONS, 'chooseProdIcon');
   fillDeptSelect(filterDeptId !== 'all' ? filterDeptId : DEPTS[0].id);
   onProdDeptChange();
   document.getElementById('modalProd').style.display = 'flex';
@@ -1026,6 +1062,7 @@ window.openEditProdModal = function(pid) {
   document.getElementById('mSaveCatalogWrap').style.display = 'none';
   document.getElementById('mSubsSection').style.display = 'block';
   document.getElementById('newSubIn').value = '';
+  renderIconPicker('mProdIconPicker', 'mProdIcon', 'mProdPreview', PRODUCT_ICON_OPTIONS, 'chooseProdIcon');
   fillDeptSelect(p.dept);
   onProdDeptChange();
   renderEditSubList();
@@ -1108,6 +1145,7 @@ window.saveCatalogProduct = function() {
 
 window.closeModal = function(id) {
   if (id === 'modalProd') editingCatalogId = null;
+  if (id === 'modalDept') editingDeptId = null;
   document.getElementById(id).style.display = 'none';
 };
 window.renderCart = function() {
@@ -1274,6 +1312,7 @@ window.openEditDeptModal = function(id) {
   document.getElementById('mDeptName').value = dObj.name;
   document.getElementById('mDeptIcon').value = dObj.icon;
   document.getElementById('mDeptPreview').textContent = dObj.icon;
+  renderIconPicker('mDeptIconPicker', 'mDeptIcon', 'mDeptPreview', DEPT_ICON_OPTIONS, 'chooseDeptIcon');
   document.getElementById('mDeptColor').innerHTML = Array.from({ length: 13 }, (_, idx) =>
     `<option value="c-${idx}" ${dObj.cls === `c-${idx}` ? 'selected' : ''}>Colore ${idx + 1}</option>`
   ).join('');
@@ -1289,6 +1328,24 @@ window.saveDept = function() {
   update(ref(db, `liste/${familyCode}/depts/${editingDeptId}`), { name, icon, cls });
   editingDeptId = null;
   closeModal('modalDept');
+};
+
+window.saveDept = function() {
+  const name = document.getElementById('mDeptName').value.trim();
+  const icon = document.getElementById('mDeptIcon').value.trim() || getDeptIcon(name);
+  const cls = document.getElementById('mDeptColor').value;
+  if (!editingDeptId) return;
+  if (!name) return alert('Inserisci il nome del reparto.');
+  const id = editingDeptId;
+  const idx = DEPTS.findIndex(d => d.id === id);
+  if (idx >= 0) DEPTS[idx] = { ...DEPTS[idx], name, icon, cls };
+  update(ref(db, `liste/${familyCode}/depts/${id}`), { name, icon, cls })
+    .then(() => {
+      editingDeptId = null;
+      closeModal('modalDept');
+      updateUI();
+    })
+    .catch(() => alert('Non è stato possibile salvare il reparto. Controlla la connessione.'));
 };
 
 window.deleteDept = function(id) {
@@ -1334,6 +1391,7 @@ function renderMapEditor() {
     <input type="text" class="m-in" id="newDeptNameIn" placeholder="Nuovo reparto...">
     <button type="button" class="btn-pri" style="padding:0 14px" onclick="addDept()">➕</button>
   </div>
+  <div class="icon-picker" id="newDeptIconPicker" aria-label="Icone nuovo reparto"></div>
   <div id="deptDragList">`;
 
   order.forEach((dId, idx) => {
@@ -1352,6 +1410,7 @@ function renderMapEditor() {
   html += `</div>`;
   document.getElementById('mapEditorBox').innerHTML = html;
   bindDeptDragSort();
+  renderIconPicker('newDeptIconPicker', 'newDeptIconIn', 'newDeptIconIn', DEPT_ICON_OPTIONS, 'chooseNewDeptIcon');
 }
 
 function bindDeptDragSort() {
