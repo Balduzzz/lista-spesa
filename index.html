@@ -139,7 +139,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
 .dept-box{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:6px;font-weight:800;font-size:.92rem;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s}
 .dept-box > div:first-child span:last-child{text-transform:uppercase}
 .dept-box.dragging{opacity:.85;transform:scale(1.02);border-color:var(--acc);box-shadow:0 6px 16px rgba(0,0,0,.18);background:var(--card)}
-.drag-handle{font-size:1.2rem;color:var(--mut);padding-right:10px;cursor:grab;touch-action:none}
+.drag-handle{font-size:1.2rem;color:var(--mut);padding-right:10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .c-del{background:rgba(239,68,68,.15);color:var(--danger);border:none;width:30px;height:30px;border-radius:8px;font-weight:800;font-size:.9rem;cursor:pointer;flex-shrink:0}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;display:none;align-items:center;justify-content:center;padding:10px}
 .modal{background:var(--card);color:var(--txt);width:100%;max-width:440px;border-radius:22px;padding:16px;border:1px solid var(--brd);max-height:90vh;overflow-y:auto}
@@ -717,8 +717,6 @@ function bindDeptCardDragSort() {
     let startY = 0;
     let dragStarted = false;
     let didReorder = false;
-    let lastTargetId = null;
-    let holdTimer = null;
 
     card.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -729,40 +727,51 @@ function bindDeptCardDragSort() {
       startY = e.clientY;
       dragStarted = false;
       didReorder = false;
-      lastTargetId = null;
       card.setPointerCapture(e.pointerId);
-      holdTimer = setTimeout(() => {
-        if (activePointer === e.pointerId) {
-          dragStarted = true;
-          suppressDeptClick = true;
-          card.classList.add('dragging');
-          if (navigator.vibrate) navigator.vibrate(20);
-        }
-      }, 1000);
     });
 
     card.addEventListener('pointermove', e => {
       if (e.pointerId !== activePointer) return;
       if (!dragStarted) {
-        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
-          clearTimeout(holdTimer);
-        }
-        return;
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) < 8) return;
+        dragStarted = true;
+        suppressDeptClick = true;
+        card.classList.add('dragging');
+        if (navigator.vibrate) navigator.vibrate(20);
       }
       e.preventDefault();
 
-      const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.dept-card');
-      if (!target || target === card || target.parentElement !== grid) {
-        lastTargetId = null;
-        return;
-      }
-      if (target.dataset.did === lastTargetId) return;
-      lastTargetId = target.dataset.did;
+      const cards = Array.from(grid.querySelectorAll('.dept-card')).filter(el => el !== card);
+      if (!cards.length) return;
 
-      const cards = Array.from(grid.querySelectorAll('.dept-card'));
-      const cardIndex = cards.indexOf(card);
-      const targetIndex = cards.indexOf(target);
-      if (cardIndex < targetIndex) {
+      let target = null;
+      let targetRect = null;
+      let minDistance = Infinity;
+      cards.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        const distance = dx * dx + dy * dy;
+        if (distance < minDistance) {
+          minDistance = distance;
+          target = el;
+          targetRect = rect;
+        }
+      });
+      if (!target || !targetRect) return;
+
+      const allCards = Array.from(grid.querySelectorAll('.dept-card'));
+      const targetIndex = allCards.indexOf(target);
+      const cardIndex = allCards.indexOf(card);
+      const dx = e.clientX - (targetRect.left + targetRect.width / 2);
+      const dy = e.clientY - (targetRect.top + targetRect.height / 2);
+      const putAfter = Math.abs(dx) >= Math.abs(dy) ? dx > 0 : dy > 0;
+
+      const desiredIndex = targetIndex + (putAfter ? 1 : 0);
+      const oldIndex = cardIndex;
+      if (desiredIndex === oldIndex || (putAfter && desiredIndex === oldIndex + 1)) return;
+
+      if (putAfter) {
         grid.insertBefore(card, target.nextElementSibling);
       } else {
         grid.insertBefore(card, target);
@@ -772,7 +781,6 @@ function bindDeptCardDragSort() {
 
     const finishDrag = e => {
       if (e.pointerId !== activePointer) return;
-      clearTimeout(holdTimer);
       activePointer = null;
       card.classList.remove('dragging');
 
@@ -1530,20 +1538,27 @@ function bindDeptDragSort() {
   const list = document.getElementById('deptDragList');
   if (!list) return;
   let draggedEl = null;
+  let activePointer = null;
+  let originalOrder = null;
 
   list.querySelectorAll('.drag-handle').forEach(handle => {
     const box = handle.closest('.dept-box');
 
-    handle.addEventListener('touchstart', e => {
+    handle.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.preventDefault();
+      activePointer = e.pointerId;
       draggedEl = box;
+      originalOrder = Array.from(list.querySelectorAll('.dept-box')).map(el => el.dataset.did);
       box.classList.add('dragging');
-    }, { passive: false });
+      handle.setPointerCapture(e.pointerId);
+      if (navigator.vibrate) navigator.vibrate(20);
+    });
 
-    handle.addEventListener('touchmove', e => {
-      if (!draggedEl) return;
+    handle.addEventListener('pointermove', e => {
+      if (!draggedEl || e.pointerId !== activePointer) return;
       e.preventDefault();
-      const y = e.touches[0].clientY;
+      const y = e.clientY;
       const boxes = Array.from(list.querySelectorAll('.dept-box:not(.dragging)'));
       const afterEl = boxes.find(b => {
         const rect = b.getBoundingClientRect();
@@ -1553,16 +1568,21 @@ function bindDeptDragSort() {
       else list.appendChild(draggedEl);
     }, { passive: false });
 
-    const finishDrag = () => {
-      if (!draggedEl) return;
+    const finishDrag = e => {
+      if (!draggedEl || e.pointerId !== activePointer) return;
       draggedEl.classList.remove('dragging');
-      draggedEl = null;
       const newOrder = Array.from(list.querySelectorAll('.dept-box')).map(b => b.dataset.did);
-      update(ref(db, `liste/${familyCode}/stores/${selectedMapStore}`), { order: newOrder });
+      activePointer = null;
+      draggedEl = null;
+      if (originalOrder && originalOrder.join('|') !== newOrder.join('|')) {
+        update(ref(db, `liste/${familyCode}/stores/${selectedMapStore}`), { order: newOrder })
+          .catch(() => alert('Non è stato possibile salvare l\'ordine delle corsie.'));
+      }
+      originalOrder = null;
     };
 
-    handle.addEventListener('touchend', finishDrag);
-    handle.addEventListener('touchcancel', finishDrag);
+    handle.addEventListener('pointerup', finishDrag);
+    handle.addEventListener('pointercancel', finishDrag);
   });
 }
 
