@@ -1706,20 +1706,25 @@ new MutationObserver(() => {
   });
 }).observe(document.body, { childList: true, subtree: true });
 // 1. Pressione di 1 secondo in Home per riordinare i reparti
-const deptGrid = document.getElementById('deptGrid');
-if (deptGrid) {
-  let holdT = null, ready = false;
-  deptGrid.addEventListener('pointerdown', e => {
-    if (!e.target.closest('.dept-card')) return;
-    ready = false; clearTimeout(holdT);
-    holdT = setTimeout(() => { ready = true; if (navigator.vibrate) navigator.vibrate(25); }, 1000);
+const dg = document.getElementById('deptGrid');
+if (dg) {
+  let t = null, dragCard = null, sx = 0, sy = 0, moved = false;
+  dg.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.dept-card');
+    if (!c) return;
+    sx = e.clientX; sy = e.clientY; moved = false; clearTimeout(t);
+    t = setTimeout(() => { dragCard = c; c.classList.add('dragging'); c.setPointerCapture(e.pointerId); if (navigator.vibrate) navigator.vibrate(25); }, 1000);
   }, true);
-  deptGrid.addEventListener('pointermove', e => {
-    if (!ready) { e.stopImmediatePropagation(); }
-  }, true);
-  ['pointerup','pointercancel'].forEach(ev => deptGrid.addEventListener(ev, () => { clearTimeout(holdT); ready = false; }, true));
+  dg.addEventListener('pointermove', e => {
+    if (!dragCard) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(t); return; }
+    e.preventDefault(); e.stopImmediatePropagation(); moved = true;
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList?.contains('dept-card') && el !== dragCard);
+    if (hit) { const all = [...dg.children]; dg.insertBefore(dragCard, all.indexOf(dragCard) < all.indexOf(hit) ? hit.nextSibling : hit); }
+  }, { capture: true, passive: false });
+  const stopDrag = e => { clearTimeout(t); if (!dragCard) return; dragCard.classList.remove('dragging'); dragCard = null;
+    if (moved && fam) { const u = {}; [...dg.querySelectorAll('.dept-card')].forEach((el, i) => u[`depts/${el.dataset.did}/idx`] = i); update(ref(db, `liste/${fam}`), u); } };
+  ['pointerup','pointercancel'].forEach(ev => dg.addEventListener(ev, stopDrag, true));
 }
-
 // 2. Riordino corsie nei Supermercati reali (senza "Qualsiasi")
 setInterval(() => {
   const chips = Array.from(document.querySelectorAll('#mapStoreChips .chip')).filter(c => c.style.display !== 'none');
