@@ -767,15 +767,14 @@ function bindDeptCardDragSort() {
       const dy = e.clientY - (targetRect.top + targetRect.height / 2);
       const putAfter = Math.abs(dx) >= Math.abs(dy) ? dx > 0 : dy > 0;
 
-      const desiredIndex = targetIndex + (putAfter ? 1 : 0);
-      const oldIndex = cardIndex;
-      if (desiredIndex === oldIndex || (putAfter && desiredIndex === oldIndex + 1)) return;
+      const nextOrder = allCards.slice();
+      nextOrder.splice(cardIndex, 1);
+      let desiredIndex = nextOrder.indexOf(target) + (putAfter ? 1 : 0);
+      if (desiredIndex > nextOrder.length) desiredIndex = nextOrder.length;
+      if (desiredIndex === cardIndex) return;
 
-      if (putAfter) {
-        grid.insertBefore(card, target.nextElementSibling);
-      } else {
-        grid.insertBefore(card, target);
-      }
+      nextOrder.splice(desiredIndex, 0, card);
+      nextOrder.forEach(el => grid.appendChild(el));
       didReorder = true;
     }, { passive: false });
 
@@ -783,6 +782,7 @@ function bindDeptCardDragSort() {
       if (e.pointerId !== activePointer) return;
       activePointer = null;
       card.classList.remove('dragging');
+      try { card.releasePointerCapture(e.pointerId); } catch (_) {}
 
       if (dragStarted) {
         if (didReorder) {
@@ -1602,6 +1602,9 @@ function bindDeptDragSort() {
   let draggedEl = null;
   let activePointer = null;
   let originalOrder = null;
+  let startX = 0;
+  let startY = 0;
+  let dragStarted = false;
 
   list.querySelectorAll('.drag-handle').forEach(handle => {
     const box = handle.closest('.dept-box');
@@ -1611,15 +1614,22 @@ function bindDeptDragSort() {
       e.preventDefault();
       activePointer = e.pointerId;
       draggedEl = box;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragStarted = false;
       originalOrder = Array.from(list.querySelectorAll('.dept-box')).map(el => el.dataset.did);
-      box.classList.add('dragging');
-      handle.setPointerCapture(e.pointerId);
-      if (navigator.vibrate) navigator.vibrate(20);
+      try { handle.setPointerCapture(e.pointerId); } catch (_) {}
     });
 
     handle.addEventListener('pointermove', e => {
       if (!draggedEl || e.pointerId !== activePointer) return;
       e.preventDefault();
+      if (!dragStarted) {
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) < 6) return;
+        dragStarted = true;
+        draggedEl.classList.add('dragging');
+        if (navigator.vibrate) navigator.vibrate(20);
+      }
       const y = e.clientY;
       const boxes = Array.from(list.querySelectorAll('.dept-box:not(.dragging)'));
       const afterEl = boxes.find(b => {
@@ -1634,6 +1644,7 @@ function bindDeptDragSort() {
       if (!draggedEl || e.pointerId !== activePointer) return;
       draggedEl.classList.remove('dragging');
       const newOrder = Array.from(list.querySelectorAll('.dept-box')).map(b => b.dataset.did);
+      try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
       activePointer = null;
       draggedEl = null;
       if (originalOrder && originalOrder.join('|') !== newOrder.join('|')) {
