@@ -1753,6 +1753,17 @@ document.addEventListener('mousedown', e => {
 document.addEventListener('touchmove', e => { if (drag) { e.preventDefault(); moveBox(e.touches[0].clientY); } }, { passive: false });
 document.addEventListener('mousemove', e => { if (drag) moveBox(e.clientY); });
 ['touchend', 'touchcancel', 'mouseup'].forEach(ev => document.addEventListener(ev, dropBox));
+['btnModeDept', 'btnModeProducts', 'btnModeFav', 'tabCat', 'tabCart', 'tabMap'].forEach(id => {
+  document.getElementById(id)?.addEventListener('click', () => {
+    const s = document.getElementById('searchIn');
+    if (s && s.value) {
+      s.value = '';
+      document.getElementById('clrSearch').style.display = 'none';
+      s.dispatchEvent(new Event('input'));
+    }
+  }, true);
+});
+
 </script>
 
 </body>
