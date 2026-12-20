@@ -59,7 +59,7 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;cursor:pointer;min-width:0;position:relative;overflow:hidden}
 .dept-card.act{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}
 .dept-card-icon{font-size:clamp(3rem,14vw,4.2rem);line-height:1;position:absolute;left:50%;top:16%;transform:translateX(-50%);pointer-events:none}
-.dept-card-name{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:calc(100% - 12px);padding:4px 5px;border-radius:8px;background:rgba(255,255,255,.84);color:#111827;font-size:.72rem;font-weight:900;line-height:1.12;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;pointer-events:none}
+.dept-card-name{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:calc(100% - 10px);padding:5px 6px;border-radius:8px;background:rgba(255,255,255,.84);color:#111827;font-size:clamp(.82rem,4vw,1rem);font-weight:900;line-height:1.12;text-align:center;overflow-wrap:normal;word-break:normal;white-space:normal;pointer-events:none}
 body.dark .dept-card-name{background:rgba(18,18,18,.84);color:#f8fafc}
 .alpha-bar{display:flex;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .alpha-bar::-webkit-scrollbar{display:none}
@@ -503,6 +503,25 @@ function getDeptObj(id) {
   return DEPTS.find(d => d.id === id) || DEPTS[0] || { id: 'dispensa', name: 'Dispensa', icon: '📦', cls: 'c-6' };
 }
 
+function getDeptIcon(name, savedIcon) {
+  if (savedIcon && savedIcon !== '📦') return savedIcon;
+  const n = normalizeStr(name);
+  if (n.includes('surge') || n.includes('gelat') || n.includes('congel')) return '❄️';
+  if (n.includes('bevand') || n.includes('bevande') || n.includes('bibite') || n.includes('drink')) return '🥤';
+  if (n.includes('frutta') || n.includes('frutti')) return '🍎';
+  if (n.includes('verdura') || n.includes('ortaggi') || n.includes('vegetali')) return '🥬';
+  if (n.includes('salum') || n.includes('carne') || n.includes('banco')) return '🥩';
+  if (n.includes('pulizia') || n.includes('deters') || n.includes('casa')) return '🧹';
+  if (n.includes('animali') || n.includes('pet')) return '🐾';
+  if (n.includes('pesce') || n.includes('ittic')) return '🐟';
+  if (n.includes('latte') || n.includes('latticin') || n.includes('uova') || n.includes('formagg')) return '🧀';
+  if (n.includes('pane') || n.includes('forno') || n.includes('bakery')) return '🥖';
+  if (n.includes('pasta') || n.includes('riso') || n.includes('dispensa')) return '🍝';
+  if (n.includes('colazione') || n.includes('dolci') || n.includes('snack')) return '🍪';
+  if (n.includes('igiene') || n.includes('cura personale') || n.includes('bagno')) return '🧴';
+  return '📦';
+}
+
 function updateViewToggleBtn() {
   document.getElementById('btnViewMode').textContent = (catViewMode === 'grid') ? '☰' : '▦';
 }
@@ -539,7 +558,7 @@ onValue(baseRef, snap => {
   }
   if (data.depts) {
     DEPTS = Object.entries(data.depts)
-      .map(([id, d]) => ({ id, name: d.name, icon: d.icon || '📦', cls: d.cls || 'c-6', idx: d.idx ?? 99 }))
+      .map(([id, d]) => ({ id, name: d.name, icon: getDeptIcon(d.name, d.icon), cls: d.cls || 'c-6', idx: d.idx ?? 99 }))
       .sort((a, b) => a.idx - b.idx);
   }
   catalog = data.catalog || {};
@@ -590,6 +609,13 @@ const searchIn = document.getElementById('searchIn');
 const clrSearch = document.getElementById('clrSearch');
 searchIn.addEventListener('input', () => {
   clrSearch.style.display = searchIn.value ? 'block' : 'none';
+  if (searchIn.value.trim()) {
+    catMode = 'products';
+    filterFavOnly = false;
+    filterDeptId = 'all';
+    filterLetter = 'all';
+    renderFilterControls();
+  }
   renderCatalog();
 });
 clrSearch.onclick = () => { searchIn.value = ''; clrSearch.style.display = 'none'; renderCatalog(); };
@@ -1233,7 +1259,7 @@ window.addDept = function() {
   const nameIn = document.getElementById('newDeptNameIn');
   const iconIn = document.getElementById('newDeptIconIn');
   const name = nameIn.value.trim();
-  const icon = iconIn.value.trim() || '📦';
+  const icon = getDeptIcon(name, iconIn.value.trim());
   if (!name) return;
   const id = 'dp_' + Date.now();
   const cls = 'c-' + (DEPTS.length % 13);
@@ -1256,7 +1282,7 @@ window.openEditDeptModal = function(id) {
 
 window.saveDept = function() {
   const name = document.getElementById('mDeptName').value.trim();
-  const icon = document.getElementById('mDeptIcon').value.trim() || '📦';
+  const icon = getDeptIcon(name, document.getElementByById('mDeptIcon').value.trim());
   const cls = document.getElementById('mDeptColor').value;
   if (!editingDeptId) return;
   if (!name) return alert('Inserisci il nome del reparto.');
