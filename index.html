@@ -1690,50 +1690,50 @@ window.deleteStore = function(sid) {
   }
 };
 </script>
-
 <script type="module">
-const fbBase = ['https://www', 'gstatic', 'com/firebasejs/10.12.2'].join('.');
-const { getDatabase, ref, update } = await import(`${fbBase}/firebase-database.js`);
-const db = getDatabase();
-const fam = localStorage.getItem('spesa_family_code');
+const cdn = ['https://www', 'gstatic', 'com/firebasejs/10.12.2'].join('.');
+const { initializeApp, getApps } = await import(`${cdn}/firebase-app.js`);
+const { getDatabase, ref, update } = await import(`${cdn}/firebase-database.js`);
+const host = ['lista-spesa-condivisa-19911-default-rtdb', 'europe-west1', 'firebasedatabase', 'app'].join('.');
+const fbApp = getApps().length ? getApps()[0] : initializeApp({ databaseURL: `https://${host}` });
+const fbDb = getDatabase(fbApp);
+const fam = new URLSearchParams(location.search).get('f')?.trim().replace(/[^a-zA-Z0-9_-]/g, '') || localStorage.getItem('spesa_family_code');
 
-const extraIcons = ['🍎','🍐','🍌','🍊','🍋','🥝','🍇','🍓','🍑','🍒','🍉','🍍','🫐','🥑','🥭','🥥','🥬','🍅','🥕','🥒','🍆','🫑','🥔','🧅','🧄','🥦','🍄','🌽','🥗','🌶️','🍞','🥖','🥨','🥐','🫓','🍕','🥪','🍔','🌭','🥩','🍗','🥓','🐟','🦐','🍣','🥚','🥛','🧀','🧈','🍦','🍰','🍪','🍫','🍯','☕','🍵','🧃','💧','🍺','🍷','🍝','🍚','🥫','🫒','🧂','🧊','🍟','🍿','🥜','🧴','🧼','🧽','🧹','🧻','🪥','🪒','🐶','🐱'];
-const oneEmoji = s => (Array.from(new Intl.Segmenter('it',{granularity:'grapheme'}).segment(s||'')).map(x=>x.segment).find(c=>/\p{Extended_Pictographic}/u.test(c))) || '';
-['mProdIcon','mDeptIcon'].forEach(id => document.getElementById(id)?.addEventListener('input', e => { e.target.value = oneEmoji(e.target.value); }));
+const icons = ['🍎','🍐','🍌','🍊','🍋','🥝','🍇','🍓','🍑','🍒','🍉','🍍','🫐','🥑','🥭','🥥','🥬','🍅','🥕','🥒','🍆','🫑','🥔','🧅','🧄','🥦','🍄','🌽','🥗','🌶️','🍞','🥖','🥨','🥐','🫓','🍕','🥪','🍔','🌭','🥩','🍗','🥓','🐟','🦐','🍣','🥚','🥛','🧀','🧈','🍦','🍰','🍪','🍫','🍯','☕','🍵','🧃','💧','🍺','🍷','🍝','🍚','🥫','🫒','🧂','🧊','🍟','🍿','🥜','🧴','🧼','🧽','🧹','🧻','🪥','🪒','🐶','🐱'];
+const pick1 = s => (Array.from(new Intl.Segmenter('it',{granularity:'grapheme'}).segment(s||'')).map(x=>x.segment).find(c=>/\p{Extended_Pictographic}/u.test(c))) || '';
+['mProdIcon','mDeptIcon'].forEach(id => document.getElementById(id)?.addEventListener('input', e => { e.target.value = pick1(e.target.value); }));
 
 new MutationObserver(() => {
   document.querySelectorAll('#mProdIconPicker, #mDeptIconPicker').forEach(p => {
     if (p.dataset.ext) return; p.dataset.ext = '1';
-    extraIcons.forEach(ic => { const b = document.createElement('button'); b.type='button'; b.className='icon-choice'; b.textContent=ic; b.onclick=()=>{ const inp=p.previousElementSibling; inp.value=ic; inp.dispatchEvent(new Event('input')); }; p.appendChild(b); });
+    icons.forEach(ic => { const b = document.createElement('button'); b.type='button'; b.className='icon-choice'; b.textContent=ic; b.onclick=()=>{ const inp=p.previousElementSibling; inp.value=ic; inp.dispatchEvent(new Event('input')); }; p.appendChild(b); });
   });
 }).observe(document.body, { childList: true, subtree: true });
 
-const dg = document.getElementById('deptGrid');
-if (dg) dg.addEventListener('pointermove', e => e.stopImmediatePropagation(), true);
-let activeDrag = null;
-const onMove = y => {
-  if (!activeDrag) return;
-  const { box, list } = activeDrag;
-  const others = [...list.querySelectorAll('.dept-box:not(.dragging)')];
-  const after = others.find(b => y < b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2);
-  after ? list.insertBefore(box, after) : list.appendChild(box);
+document.getElementById('deptGrid')?.addEventListener('pointermove', e => e.stopImmediatePropagation(), true);
+let drag = null;
+const moveBox = y => {
+  if (!drag) return;
+  const { box, list } = drag;
+  const rest = [...list.querySelectorAll('.dept-box:not(.dragging)')];
+  const target = rest.find(b => y < b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2);
+  target ? list.insertBefore(box, target) : list.appendChild(box);
   [...list.querySelectorAll('.dept-box')].forEach((b, i) => {
     const lbl = b.querySelector('span:last-child');
     if (lbl) lbl.textContent = lbl.textContent.replace(/^\d+\.\s*/, `${i + 1}. `);
   });
 };
-const onEnd = () => {
-  if (!activeDrag) return;
-  const { box, list } = activeDrag;
+const dropBox = () => {
+  if (!drag) return;
+  const { box, list } = drag;
   box.classList.remove('dragging');
-  activeDrag = null;
-  const actChip = document.querySelector('#mapStoreChips .chip.act');
-  const sid = actChip?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
-  const order = [...list.querySelectorAll('.dept-box')].map(b => b.dataset.did);
-  if (fam && order.length) {
-    const updates = { [`stores/${sid}/order`]: order };
-    if (sid === 'qualsiasi') order.forEach((did, idx) => { updates[`depts/${did}/idx`] = idx; });
-    update(ref(db, `liste/${fam}`), updates);
+  drag = null;
+  const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
+  const seq = [...list.querySelectorAll('.dept-box')].map(b => b.dataset.did);
+  if (fam && seq.length) {
+    const patch = { [`stores/${sid}/order`]: seq };
+    if (sid === 'qualsiasi') seq.forEach((did, idx) => { patch[`depts/${did}/idx`] = idx; });
+    update(ref(fbDb, `liste/${fam}`), patch);
   }
 };
 document.addEventListener('pointerdown', e => { if (e.target.closest('#deptDragList .drag-handle')) e.stopImmediatePropagation(); }, true);
@@ -1741,19 +1741,19 @@ document.addEventListener('touchstart', e => {
   const h = e.target.closest('#deptDragList .drag-handle'); if (!h) return;
   e.preventDefault(); e.stopImmediatePropagation();
   const box = h.closest('.dept-box'); box.classList.add('dragging');
-  activeDrag = { box, list: box.parentElement };
+  drag = { box, list: box.parentElement };
   if (navigator.vibrate) navigator.vibrate(20);
 }, { capture: true, passive: false });
 document.addEventListener('mousedown', e => {
   const h = e.target.closest('#deptDragList .drag-handle'); if (!h) return;
   e.preventDefault(); e.stopImmediatePropagation();
   const box = h.closest('.dept-box'); box.classList.add('dragging');
-  activeDrag = { box, list: box.parentElement };
+  drag = { box, list: box.parentElement };
 }, true);
-document.addEventListener('touchmove', e => { if (activeDrag) { e.preventDefault(); onMove(e.touches[0].clientY); } }, { passive: false });
-document.addEventListener('mousemove', e => { if (activeDrag) onMove(e.clientY); });
-['touchend', 'touchcancel', 'mouseup'].forEach(ev => document.addEventListener(ev, onEnd));
+document.addEventListener('touchmove', e => { if (drag) { e.preventDefault(); moveBox(e.touches[0].clientY); } }, { passive: false });
+document.addEventListener('mousemove', e => { if (drag) moveBox(e.clientY); });
+['touchend', 'touchcancel', 'mouseup'].forEach(ev => document.addEventListener(ev, dropBox));
 </script>
-  
+
 </body>
 </html>
