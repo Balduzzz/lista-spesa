@@ -50,7 +50,7 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .search-in:focus{border-color:var(--acc)}
 .clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
 .view-toggle-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.icon-picker{display:none;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:7px}
+.icon-picker{display:none;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:7px;max-height:150px;overflow-y:auto}
 .icon-picker.show{display:grid}
 .icon-choice{height:38px;border:1.5px solid var(--brd);border-radius:10px;background:var(--card);font-size:1.35rem;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .icon-choice.selected{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 2px rgba(16,185,129,.12)}
@@ -60,7 +60,7 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .dept-sel{width:100%;height:38px;padding:0 10px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;outline:none;cursor:pointer;min-width:0}
 .dept-sel.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 .dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;cursor:grab;min-width:0;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s,opacity .12s}
+.dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;cursor:grab;min-width:0;position:relative;overflow:hidden;touch-action: pan-y;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s,opacity .12s}
 .dept-card.dragging{opacity:.85;transform:scale(1.04);border-color:var(--acc);box-shadow:0 8px 20px rgba(16,185,129,.35);z-index:5;cursor:grabbing}
 .dept-card.act{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}
 .dept-card-icon{font-size:clamp(3rem,14vw,4.2rem);line-height:1;position:absolute;left:50%;top:16%;transform:translateX(-50%);pointer-events:none}
@@ -531,8 +531,19 @@ function getDeptIcon(name, savedIcon) {
   return '📦';
 }
 
-const DEPT_ICON_OPTIONS = ['❄️','🥤','🍎','🥬','🥩','🧹','🐾','🐟','🧀','🥖','🍝','🍪','🧴','🥫','🍯','🧼','🥚','🧺'];
-const PRODUCT_ICON_OPTIONS = ['🍎','🍐','🍌','🍊','🍋','🥝','🍇','🍓','🍑','🍒','🥬','🍅','🥕','🥒','🍆','🫑','🥔','🧅','🍞','🥖','🥩','🍗','🐟','🥛','🧀','🥚','🍝','🍚','☕','🧃','🍪','🍫','🧊','🧴','🧽','🐶'];
+const DEPT_ICON_OPTIONS = [
+  '❄️','🥤','🍎','🥬','🥩','🧹','🐾','🐟','🧀','🥖','🍝','🍪','🧴','🥫','🍯','🧼','🥚','🧺',
+  '🍷','🍺','☕','🧊','👶','💊','🌸','🛠️','🎁','🏠','🛒','🛍️','📦','🧻','🪴','🔋'
+];
+
+const PRODUCT_ICON_OPTIONS = [
+  '🍎','🍐','🍌','🍊','🍋','🥝','🍇','🍓','🍑','🍒','🍉','🍈','🍍','🫐','🥑','🥭','🥥','🌰','🥜',
+  '🥬','🍅','🥕','🥒','🍆','🫑','🥔','🧅','🧄','🥦','🍄','🌽','🥗','🌶️','🫒','🌿','🫘','🍠',
+  '🍞','🥖','🥨','🥐','🫓','🍕','🥪','🍔','🌭','🥩','🍗','🥓','🍖','🐟','🦐','🦑','🍣','🦞','🐠',
+  '🥛','🧀','🥚','🧈','🥣','🍦','🍨','🍰','🧁','🍪','🍫','🍬','🍭','🍯','🧇','🥞','🍩','🥧',
+  '☕','🍵','🧃','💧','🥤','🍺','🍷','🥂','🍾','🧊','🍝','🍜','🍚','🌾','🥫','🫙','🧂','🍶','🍟','🍿',
+  '🧴','🧼','🧽','🧹','🧻','🪥','🪒','🗑️','🧺','💊','🩹','👶','🐶','🐱','🐾','🪴','🔋','🕯️'
+];
 
 function renderIconPicker(containerId, inputId, previewId, icons, onChoose) {
   const container = document.getElementById(containerId);
@@ -641,6 +652,12 @@ window.switchTab = function(t) {
   });
   document.getElementById('catStickyControls').style.display = (t === 'cat') ? 'block' : 'none';
 };
+function extractSingleEmoji(val) {
+  const chars = Array.from(new Intl.Segmenter('it', { granularity: 'grapheme' }).segment(val || ''))
+    .map(s => s.segment)
+    .filter(c => /\p{Extended_Pictographic}/u.test(c));
+  return chars[0] || '';
+}
 function normalizeStr(s) {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").trim();
 }
@@ -680,11 +697,17 @@ prodNameInput.addEventListener('input', () => {
   if (!productIconEdited) onProdDeptChange();
 });
 prodIconInput.addEventListener('input', () => {
+  const clean = extractSingleEmoji(prodIconInput.value);
+  prodIconInput.value = clean;
   productIconEdited = true;
-  document.getElementById('mProdPreview').textContent = prodIconInput.value || '📦';
+  document.getElementById('mProdPreview').textContent = clean || '📦';
 });
+
 document.getElementById('mDeptIcon').addEventListener('input', () => {
-  document.getElementById('mDeptPreview').textContent = document.getElementById('mDeptIcon').value || '📦';
+  const input = document.getElementById('mDeptIcon');
+  const clean = extractSingleEmoji(input.value);
+  input.value = clean;
+  document.getElementById('mDeptPreview').textContent = clean || '📦';
 });
 
 function renderFilterControls() {
