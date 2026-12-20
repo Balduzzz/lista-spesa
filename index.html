@@ -1708,23 +1708,29 @@ new MutationObserver(() => {
 // 1. Pressione di 1 secondo in Home per riordinare i reparti
 const dg = document.getElementById('deptGrid');
 if (dg) {
-  let t = null, dragCard = null, sx = 0, sy = 0, moved = false;
-  dg.addEventListener('pointerdown', e => {
+  let t = null, dragCard = null, sx = 0, sy = 0, moved = false, blockClick = false;
+  dg.style.webkitTouchCallout = 'none';
+  dg.addEventListener('click', e => { if (blockClick) { e.stopImmediatePropagation(); e.preventDefault(); blockClick = false; } }, true);
+  dg.addEventListener('touchstart', e => {
     const c = e.target.closest('.dept-card');
-    if (!c) return;
-    sx = e.clientX; sy = e.clientY; moved = false; clearTimeout(t);
-    t = setTimeout(() => { dragCard = c; c.classList.add('dragging'); c.setPointerCapture(e.pointerId); if (navigator.vibrate) navigator.vibrate(25); }, 1000);
-  }, true);
-  dg.addEventListener('pointermove', e => {
-    if (!dragCard) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(t); return; }
-    e.preventDefault(); e.stopImmediatePropagation(); moved = true;
-    const hit = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList?.contains('dept-card') && el !== dragCard);
+    if (!c || e.touches.length > 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; clearTimeout(t);
+    t = setTimeout(() => { dragCard = c; blockClick = true; c.style.touchAction = 'none'; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(25); }, 450);
+  }, { passive: true });
+
+    dg.addEventListener('touchmove', e => {
+    const touch = e.touches[0];
+    if (!dragCard) { if (Math.hypot(touch.clientX - sx, touch.clientY - sy) > 8) clearTimeout(t); return; }
+    e.preventDefault(); moved = true;
+    const hit = document.elementsFromPoint(touch.clientX, touch.clientY).find(el => el.classList?.contains('dept-card') && el !== dragCard);
     if (hit) { const all = [...dg.children]; dg.insertBefore(dragCard, all.indexOf(dragCard) < all.indexOf(hit) ? hit.nextSibling : hit); }
-  }, { capture: true, passive: false });
-  const stopDrag = e => { clearTimeout(t); if (!dragCard) return; dragCard.classList.remove('dragging'); dragCard = null;
+  }, { passive: false });
+  const endTouch = () => { clearTimeout(t); if (!dragCard) return; dragCard.style.touchAction = 'pan-y'; dragCard.classList.remove('dragging'); dragCard = null;
+    setTimeout(() => { blockClick = false; }, 100);
     if (moved && fam) { const u = {}; [...dg.querySelectorAll('.dept-card')].forEach((el, i) => u[`depts/${el.dataset.did}/idx`] = i); update(ref(db, `liste/${fam}`), u); } };
-  ['pointerup','pointercancel'].forEach(ev => dg.addEventListener(ev, stopDrag, true));
+  ['touchend', 'touchcancel'].forEach(ev => dg.addEventListener(ev, endTouch));
 }
+
 // 2. Riordino corsie nei Supermercati reali (senza "Qualsiasi")
 setInterval(() => {
   const chips = Array.from(document.querySelectorAll('#mapStoreChips .chip')).filter(c => c.style.display !== 'none');
