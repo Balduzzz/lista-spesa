@@ -715,7 +715,9 @@ function bindDeptCardDragSort() {
     let activePointer = null;
     let startX = 0;
     let startY = 0;
-    let moved = false;
+    let dragStarted = false;
+    let didReorder = false;
+    let lastTargetId = null;
     let holdTimer = null;
 
     card.addEventListener('contextmenu', e => e.preventDefault());
@@ -725,19 +727,23 @@ function bindDeptCardDragSort() {
       activePointer = e.pointerId;
       startX = e.clientX;
       startY = e.clientY;
-      moved = false;
+      dragStarted = false;
+      didReorder = false;
+      lastTargetId = null;
       card.setPointerCapture(e.pointerId);
       holdTimer = setTimeout(() => {
-        moved = true;
-        suppressDeptClick = true;
-        card.classList.add('dragging');
-        if (navigator.vibrate) navigator.vibrate(20);
+        if (activePointer === e.pointerId) {
+          dragStarted = true;
+          suppressDeptClick = true;
+          card.classList.add('dragging');
+          if (navigator.vibrate) navigator.vibrate(20);
+        }
       }, 1000);
     });
 
     card.addEventListener('pointermove', e => {
       if (e.pointerId !== activePointer) return;
-      if (!moved) {
+      if (!dragStarted) {
         if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
           clearTimeout(holdTimer);
         }
@@ -745,20 +751,23 @@ function bindDeptCardDragSort() {
       }
       e.preventDefault();
 
-      const others = Array.from(grid.querySelectorAll('.dept-card:not(.dragging)'));
-      let inserted = false;
-      for (const other of others) {
-        const rect = other.getBoundingClientRect();
-        const beforeRow = e.clientY < rect.top + rect.height / 2;
-        const sameRowBeforeColumn = Math.abs(e.clientY - (rect.top + rect.height / 2)) <= rect.height / 2 &&
-          e.clientX < rect.left + rect.width / 2;
-        if (beforeRow || sameRowBeforeColumn) {
-          grid.insertBefore(card, other);
-          inserted = true;
-          break;
-        }
+      const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.dept-card');
+      if (!target || target === card || target.parentElement !== grid) {
+        lastTargetId = null;
+        return;
       }
-      if (!inserted) grid.appendChild(card);
+      if (target.dataset.did === lastTargetId) return;
+      lastTargetId = target.dataset.did;
+
+      const cards = Array.from(grid.querySelectorAll('.dept-card'));
+      const cardIndex = cards.indexOf(card);
+      const targetIndex = cards.indexOf(target);
+      if (cardIndex < targetIndex) {
+        grid.insertBefore(card, target.nextElementSibling);
+      } else {
+        grid.insertBefore(card, target);
+      }
+      didReorder = true;
     }, { passive: false });
 
     const finishDrag = e => {
@@ -767,14 +776,15 @@ function bindDeptCardDragSort() {
       activePointer = null;
       card.classList.remove('dragging');
 
-      if (moved) {
-        const newOrder = Array.from(grid.querySelectorAll('.dept-card')).map(el => el.dataset.did);
-        localStorage.setItem('spesa_dept_order', JSON.stringify(newOrder));
-        const updates = {};
-        newOrder.forEach((deptId, idx) => {
-          updates[`depts/${deptId}/idx`] = idx;
-        });
-        update(baseRef, updates).catch(() => alert('Non è stato possibile salvare l\'ordine dei reparti.'));
+      if (dragStarted) {
+        if (didReorder) {
+          const newOrder = Array.from(grid.querySelectorAll('.dept-card')).map(el => el.dataset.did);
+          const updates = {};
+          newOrder.forEach((deptId, idx) => {
+            updates[`depts/${deptId}/idx`] = idx;
+          });
+          update(baseRef, updates).catch(() => alert('Non è stato possibile salvare l\'ordine dei reparti.'));
+        }
         setTimeout(() => { suppressDeptClick = false; }, 250);
       }
     };
