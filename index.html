@@ -1690,78 +1690,69 @@ window.deleteStore = function(sid) {
   }
 };
 </script>
+
 <script type="module">
 const fbBase = ['https://www', 'gstatic', 'com/firebasejs/10.12.2'].join('.');
-const { getDatabase, ref, update, set } = await import(`${fbBase}/firebase-database.js`);
+const { getDatabase, ref, update } = await import(`${fbBase}/firebase-database.js`);
 const db = getDatabase();
 const fam = localStorage.getItem('spesa_family_code');
+
 const extraIcons = ['🍎','🍐','🍌','🍊','🍋','🥝','🍇','🍓','🍑','🍒','🍉','🍍','🫐','🥑','🥭','🥥','🥬','🍅','🥕','🥒','🍆','🫑','🥔','🧅','🧄','🥦','🍄','🌽','🥗','🌶️','🍞','🥖','🥨','🥐','🫓','🍕','🥪','🍔','🌭','🥩','🍗','🥓','🐟','🦐','🍣','🥚','🥛','🧀','🧈','🍦','🍰','🍪','🍫','🍯','☕','🍵','🧃','💧','🍺','🍷','🍝','🍚','🥫','🫒','🧂','🧊','🍟','🍿','🥜','🧴','🧼','🧽','🧹','🧻','🪥','🪒','🐶','🐱'];
 const oneEmoji = s => (Array.from(new Intl.Segmenter('it',{granularity:'grapheme'}).segment(s||'')).map(x=>x.segment).find(c=>/\p{Extended_Pictographic}/u.test(c))) || '';
 ['mProdIcon','mDeptIcon'].forEach(id => document.getElementById(id)?.addEventListener('input', e => { e.target.value = oneEmoji(e.target.value); }));
+
 new MutationObserver(() => {
-  document.querySelectorAll('#mapStoreChips .chip').forEach(b => { if (b.textContent.trim() === 'Qualsiasi') b.style.display = 'none'; });
   document.querySelectorAll('#mProdIconPicker, #mDeptIconPicker').forEach(p => {
     if (p.dataset.ext) return; p.dataset.ext = '1';
     extraIcons.forEach(ic => { const b = document.createElement('button'); b.type='button'; b.className='icon-choice'; b.textContent=ic; b.onclick=()=>{ const inp=p.previousElementSibling; inp.value=ic; inp.dispatchEvent(new Event('input')); }; p.appendChild(b); });
   });
 }).observe(document.body, { childList: true, subtree: true });
-// 1. Pressione di 1 secondo in Home per riordinare i reparti
+
 const dg = document.getElementById('deptGrid');
-if (dg) {
-  let t = null, dragCard = null, sx = 0, sy = 0, moved = false, blockClick = false;
-  dg.style.webkitTouchCallout = 'none';
-  dg.addEventListener('click', e => { if (blockClick) { e.stopImmediatePropagation(); e.preventDefault(); blockClick = false; } }, true);
-  dg.addEventListener('touchstart', e => {
-    const c = e.target.closest('.dept-card');
-    if (!c || e.touches.length > 1) return;
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; clearTimeout(t);
-    t = setTimeout(() => { dragCard = c; blockClick = true; c.style.touchAction = 'none'; c.classList.add('dragging'); if (navigator.vibrate) navigator.vibrate(25); }, 450);
-  }, { passive: true });
-
-    dg.addEventListener('touchmove', e => {
-    const touch = e.touches[0];
-    if (!dragCard) { if (Math.hypot(touch.clientX - sx, touch.clientY - sy) > 8) clearTimeout(t); return; }
-    e.preventDefault(); moved = true;
-    const hit = document.elementsFromPoint(touch.clientX, touch.clientY).find(el => el.classList?.contains('dept-card') && el !== dragCard);
-    if (hit) { const all = [...dg.children]; dg.insertBefore(dragCard, all.indexOf(dragCard) < all.indexOf(hit) ? hit.nextSibling : hit); }
-  }, { passive: false });
-  const endTouch = () => { clearTimeout(t); if (!dragCard) return; dragCard.style.touchAction = 'pan-y'; dragCard.classList.remove('dragging'); dragCard = null;
-    setTimeout(() => { blockClick = false; }, 100);
-    if (moved && fam) { const u = {}; [...dg.querySelectorAll('.dept-card')].forEach((el, i) => u[`depts/${el.dataset.did}/idx`] = i); update(ref(db, `liste/${fam}`), u); } };
-  ['touchend', 'touchcancel'].forEach(ev => dg.addEventListener(ev, endTouch));
-}
-
-// 2. Riordino corsie nei Supermercati reali (senza "Qualsiasi")
-setInterval(() => {
-  const chips = Array.from(document.querySelectorAll('#mapStoreChips .chip')).filter(c => c.style.display !== 'none');
-  if (chips.length && !chips.some(c => c.classList.contains('act'))) chips[0].click();
-  const list = document.getElementById('deptDragList');
-  if (!list || list.dataset.fixed) return;
-  list.dataset.fixed = '1';
-  let dragBox = null;
-  list.querySelectorAll('.drag-handle').forEach(h => {
-    h.addEventListener('pointerdown', e => { e.stopImmediatePropagation(); dragBox = h.closest('.dept-box'); dragBox.classList.add('dragging'); h.setPointerCapture(e.pointerId); }, true);
-    h.addEventListener('pointermove', e => {
-      if (!dragBox) return; e.stopImmediatePropagation(); e.preventDefault();
-      const boxes = Array.from(list.querySelectorAll('.dept-box:not(.dragging)'));
-      const after = boxes.find(b => e.clientY < b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2);
-      after ? list.insertBefore(dragBox, after) : list.appendChild(dragBox);
-      Array.from(list.querySelectorAll('.dept-box')).forEach((b, i) => {
-        const lbl = b.querySelector('span:last-child');
-        if (lbl) lbl.textContent = lbl.textContent.replace(/^\d+\.\s*/, `${i + 1}. `);
-      });
-    }, true);
-    ['pointerup','pointercancel'].forEach(ev => h.addEventListener(ev, e => {
-      if (!dragBox) return; e.stopImmediatePropagation();
-      dragBox.classList.remove('dragging'); dragBox = null;
-      const actChip = document.querySelector('#mapStoreChips .chip.act');
-      const sid = actChip?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
-      const order = Array.from(list.querySelectorAll('.dept-box')).map(b => b.dataset.did);
-      if (sid && fam) set(ref(db, `liste/${fam}/stores/${sid}/order`), order);
-    }, true));
+if (dg) dg.addEventListener('pointermove', e => e.stopImmediatePropagation(), true);
+let activeDrag = null;
+const onMove = y => {
+  if (!activeDrag) return;
+  const { box, list } = activeDrag;
+  const others = [...list.querySelectorAll('.dept-box:not(.dragging)')];
+  const after = others.find(b => y < b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2);
+  after ? list.insertBefore(box, after) : list.appendChild(box);
+  [...list.querySelectorAll('.dept-box')].forEach((b, i) => {
+    const lbl = b.querySelector('span:last-child');
+    if (lbl) lbl.textContent = lbl.textContent.replace(/^\d+\.\s*/, `${i + 1}. `);
   });
-}, 400);
-  
+};
+const onEnd = () => {
+  if (!activeDrag) return;
+  const { box, list } = activeDrag;
+  box.classList.remove('dragging');
+  activeDrag = null;
+  const actChip = document.querySelector('#mapStoreChips .chip.act');
+  const sid = actChip?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
+  const order = [...list.querySelectorAll('.dept-box')].map(b => b.dataset.did);
+  if (fam && order.length) {
+    const updates = { [`stores/${sid}/order`]: order };
+    if (sid === 'qualsiasi') order.forEach((did, idx) => { updates[`depts/${did}/idx`] = idx; });
+    update(ref(db, `liste/${fam}`), updates);
+  }
+};
+document.addEventListener('pointerdown', e => { if (e.target.closest('#deptDragList .drag-handle')) e.stopImmediatePropagation(); }, true);
+document.addEventListener('touchstart', e => {
+  const h = e.target.closest('#deptDragList .drag-handle'); if (!h) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const box = h.closest('.dept-box'); box.classList.add('dragging');
+  activeDrag = { box, list: box.parentElement };
+  if (navigator.vibrate) navigator.vibrate(20);
+}, { capture: true, passive: false });
+document.addEventListener('mousedown', e => {
+  const h = e.target.closest('#deptDragList .drag-handle'); if (!h) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const box = h.closest('.dept-box'); box.classList.add('dragging');
+  activeDrag = { box, list: box.parentElement };
+}, true);
+document.addEventListener('touchmove', e => { if (activeDrag) { e.preventDefault(); onMove(e.touches[0].clientY); } }, { passive: false });
+document.addEventListener('mousemove', e => { if (activeDrag) onMove(e.clientY); });
+['touchend', 'touchcancel', 'mouseup'].forEach(ev => document.addEventListener(ev, onEnd));
 </script>
   
 </body>
