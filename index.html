@@ -50,7 +50,8 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .search-in:focus{border-color:var(--acc)}
 .clear-search{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:4px 8px}
 .view-toggle-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.25rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.icon-picker{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:7px}
+.icon-picker{display:none;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:7px}
+.icon-picker.show{display:grid}
 .icon-choice{height:38px;border:1.5px solid var(--brd);border-radius:10px;background:var(--card);font-size:1.35rem;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .icon-choice.selected{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 2px rgba(16,185,129,.12)}
 .filter-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:center}
@@ -62,8 +63,8 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;cursor:pointer;min-width:0;position:relative;overflow:hidden}
 .dept-card.act{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}
 .dept-card-icon{font-size:clamp(3rem,14vw,4.2rem);line-height:1;position:absolute;left:50%;top:16%;transform:translateX(-50%);pointer-events:none}
-.dept-card-name{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:calc(100% - 10px);padding:5px 6px;border-radius:8px;background:rgba(255,255,255,.84);color:#111827;font-size:clamp(.82rem,4vw,1rem);font-weight:900;line-height:1.12;text-align:center;overflow-wrap:normal;word-break:normal;white-space:normal;pointer-events:none}
-body.dark .dept-card-name{background:rgba(18,18,18,.84);color:#f8fafc}
+.dept-card-name{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:calc(100% - 10px);padding:5px 6px;border-radius:8px;background:transparent;color:var(--txt);font-size:clamp(.82rem,4vw,1rem);font-weight:900;line-height:1.12;text-align:center;overflow-wrap:normal;word-break:normal;white-space:normal;text-transform:uppercase;pointer-events:none}
+body.dark .dept-card-name{background:transparent;color:var(--txt)}
 .alpha-bar{display:flex;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .alpha-bar::-webkit-scrollbar{display:none}
 .a-pill{min-width:32px;height:32px;padding:0 8px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;cursor:pointer;flex-shrink:0}
@@ -82,12 +83,12 @@ body.dark .dept-card-name{background:rgba(18,18,18,.84);color:#f8fafc}
 .prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .p-card{aspect-ratio:1/1;border-radius:16px;padding:6px 7px 8px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
 .p-card.grabbed,.p-list-row.grabbed{transform:scale(1.03);box-shadow:0 8px 20px rgba(16,185,129,.45);border-color:var(--acc)}
-.p-top{width:100%;display:flex;justify-content:space-between;align-items:center;height:28px;flex-shrink:0}
+.p-top{position:absolute;z-index:2;top:6px;left:6px;right:6px;width:auto;display:flex;justify-content:space-between;align-items:center;height:28px;flex-shrink:0}
 .ico-btn{background:rgba(255,255,255,.6);border:none;border-radius:8px;width:28px;height:28px;font-size:.88rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 body.dark .ico-btn{background:rgba(0,0,0,.45);color:#fff}
-.p-dept-ico{font-size:1.3rem;line-height:1;pointer-events:none}
-.p-name-wrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:2px 2px 0;overflow:hidden}
-.p-name{font-size:1.32rem;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;pointer-events:none}
+.p-dept-ico{font-size:clamp(3rem,14vw,4.2rem);line-height:1;position:absolute;left:50%;top:16%;transform:translateX(-50%);pointer-events:none}
+.p-name-wrap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:calc(100% - 10px);padding:5px 6px;border-radius:8px;background:transparent;overflow:hidden}
+.p-name{font-size:clamp(.82rem,4vw,1rem);font-weight:900;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal;pointer-events:none}
 .sub-badge{font-size:.78rem;font-weight:800;opacity:.75;margin-left:4px}
 
 /* Vista Lista Compatta */
@@ -122,7 +123,7 @@ body.dark .store-hdr{color:var(--acc)}
 .qty-pill{width:42px;height:38px;border-radius:10px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);font-size:1.15rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-variant-numeric:tabular-nums}
 .c-center{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .c-title-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-.c-title{font-size:1.22rem;font-weight:800;line-height:1.15;word-break:break-word}
+.c-title{font-size:1.22rem;font-weight:800;line-height:1.15;overflow-wrap:normal;word-break:normal;hyphens:none}
 .c-note{font-size:.88rem;color:var(--mut);font-weight:700}
 .c-store-sub{font-size:.7rem;font-weight:800;color:var(--mut);margin-top:2px;text-transform:uppercase;letter-spacing:.03em}
 .se-offerta{background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;border-radius:8px;padding:4px 8px;font-size:.72rem;font-weight:800;letter-spacing:.03em;white-space:nowrap;flex-shrink:0;cursor:pointer}
@@ -135,6 +136,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
 .clear-done-btn{width:100%;margin-top:10px;padding:11px;border:none;border-radius:12px;background:var(--danger);color:#fff;font-weight:800;font-size:.88rem;cursor:pointer}
 .map-card{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:12px;margin-bottom:10px}
 .dept-box{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:6px;font-weight:800;font-size:.92rem;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s}
+.dept-box > div:first-child span:last-child{text-transform:uppercase}
 .dept-box.dragging{opacity:.85;transform:scale(1.02);border-color:var(--acc);box-shadow:0 6px 16px rgba(0,0,0,.18);background:var(--card)}
 .drag-handle{font-size:1.2rem;color:var(--mut);padding-right:10px;cursor:grab;touch-action:none}
 .c-del{background:rgba(239,68,68,.15);color:var(--danger);border:none;width:30px;height:30px;border-radius:8px;font-weight:800;font-size:.9rem;cursor:pointer;flex-shrink:0}
@@ -306,7 +308,7 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
   <div class="modal">
     <h2><span id="mDeptPreview">📦</span> <span>Modifica reparto</span></h2>
     <span class="field-lbl">Nome reparto</span>
-    <input type="text" class="m-in" id="mDeptName">
+    <input type="text" class="m-in" id="mDeptName" oninput="this.value=this.value.toUpperCase()">
     <span class="field-lbl">Icona reparto (emoji)</span>
     <input type="text" class="m-in" id="mDeptIcon" maxlength="8">
     <div class="icon-picker" id="mDeptIconPicker" aria-label="Icone reparto suggerite"></div>
@@ -537,6 +539,22 @@ function renderIconPicker(containerId, inputId, previewId, icons, onChoose) {
   container.innerHTML = icons.map(icon =>
     `<button type="button" class="icon-choice ${input?.value === icon ? 'selected' : ''}" title="Usa ${icon}" onclick="${onChoose}('${icon}')">${icon}</button>`
   ).join('');
+}
+
+function setupIconPicker(inputId, pickerId) {
+  const input = document.getElementById(inputId);
+  const picker = document.getElementById(pickerId);
+  if (!input || !picker) return;
+  if (input.dataset.iconPickerBound === 'true') {
+    picker.classList.remove('show');
+    return;
+  }
+  input.dataset.iconPickerBound = 'true';
+  input.addEventListener('focus', () => picker.classList.add('show'));
+  input.addEventListener('blur', () => setTimeout(() => {
+    if (document.activeElement !== input) picker.classList.remove('show');
+  }, 120));
+  picker.classList.remove('show');
 }
 
 window.chooseProdIcon = function(icon) {
@@ -1046,6 +1064,7 @@ window.openNewProdModal = function(prefillName) {
   document.getElementById('mSaveCatalog').checked = true;
   document.getElementById('mSubsSection').style.display = 'none';
   renderIconPicker('mProdIconPicker', 'mProdIcon', 'mProdPreview', PRODUCT_ICON_OPTIONS, 'chooseProdIcon');
+  setupIconPicker('mProdIcon', 'mProdIconPicker');
   fillDeptSelect(filterDeptId !== 'all' ? filterDeptId : DEPTS[0].id);
   onProdDeptChange();
   document.getElementById('modalProd').style.display = 'flex';
@@ -1063,6 +1082,7 @@ window.openEditProdModal = function(pid) {
   document.getElementById('mSubsSection').style.display = 'block';
   document.getElementById('newSubIn').value = '';
   renderIconPicker('mProdIconPicker', 'mProdIcon', 'mProdPreview', PRODUCT_ICON_OPTIONS, 'chooseProdIcon');
+  setupIconPicker('mProdIcon', 'mProdIconPicker');
   fillDeptSelect(p.dept);
   onProdDeptChange();
   renderEditSubList();
@@ -1296,7 +1316,7 @@ window.addStore = function() {
 window.addDept = function() {
   const nameIn = document.getElementById('newDeptNameIn');
   const iconIn = document.getElementById('newDeptIconIn');
-  const name = nameIn.value.trim();
+  const name = nameIn.value.trim().toUpperCase();
   const icon = getDeptIcon(name, iconIn.value.trim());
   if (!name) return;
   const id = 'dp_' + Date.now();
@@ -1309,10 +1329,11 @@ window.addDept = function() {
 window.openEditDeptModal = function(id) {
   const dObj = getDeptObj(id);
   editingDeptId = id;
-  document.getElementById('mDeptName').value = dObj.name;
+  document.getElementById('mDeptName').value = dObj.name.toUpperCase();
   document.getElementById('mDeptIcon').value = dObj.icon;
   document.getElementById('mDeptPreview').textContent = dObj.icon;
   renderIconPicker('mDeptIconPicker', 'mDeptIcon', 'mDeptPreview', DEPT_ICON_OPTIONS, 'chooseDeptIcon');
+  setupIconPicker('mDeptIcon', 'mDeptIconPicker');
   document.getElementById('mDeptColor').innerHTML = Array.from({ length: 13 }, (_, idx) =>
     `<option value="c-${idx}" ${dObj.cls === `c-${idx}` ? 'selected' : ''}>Colore ${idx + 1}</option>`
   ).join('');
@@ -1320,7 +1341,7 @@ window.openEditDeptModal = function(id) {
 };
 
 window.saveDept = function() {
-  const name = document.getElementById('mDeptName').value.trim();
+  const name = document.getElementById('mDeptName').value.trim().toUpperCase();
   const icon = getDeptIcon(name, document.getElementByById('mDeptIcon').value.trim());
   const cls = document.getElementById('mDeptColor').value;
   if (!editingDeptId) return;
@@ -1331,7 +1352,7 @@ window.saveDept = function() {
 };
 
 window.saveDept = function() {
-  const name = document.getElementById('mDeptName').value.trim();
+  const name = document.getElementById('mDeptName').value.trim().toUpperCase();
   const icon = document.getElementById('mDeptIcon').value.trim() || getDeptIcon(name);
   const cls = document.getElementById('mDeptColor').value;
   if (!editingDeptId) return;
@@ -1388,7 +1409,7 @@ function renderMapEditor() {
   </div>
   <div style="display:flex;gap:6px;margin-bottom:10px">
     <input type="text" class="m-in" id="newDeptIconIn" value="📦" style="width:48px;text-align:center;padding:0">
-    <input type="text" class="m-in" id="newDeptNameIn" placeholder="Nuovo reparto...">
+    <input type="text" class="m-in" id="newDeptNameIn" placeholder="Nuovo reparto..." oninput="this.value=this.value.toUpperCase()">
     <button type="button" class="btn-pri" style="padding:0 14px" onclick="addDept()">➕</button>
   </div>
   <div class="icon-picker" id="newDeptIconPicker" aria-label="Icone nuovo reparto"></div>
@@ -1411,6 +1432,7 @@ function renderMapEditor() {
   document.getElementById('mapEditorBox').innerHTML = html;
   bindDeptDragSort();
   renderIconPicker('newDeptIconPicker', 'newDeptIconIn', 'newDeptIconIn', DEPT_ICON_OPTIONS, 'chooseNewDeptIcon');
+  setupIconPicker('newDeptIconIn', 'newDeptIconPicker');
 }
 
 function bindDeptDragSort() {
