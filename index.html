@@ -56,10 +56,11 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .dept-sel{width:100%;height:38px;padding:0 10px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;outline:none;cursor:pointer;min-width:0}
 .dept-sel.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 .dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center;cursor:pointer;min-width:0}
+.dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;cursor:pointer;min-width:0;position:relative;overflow:hidden}
 .dept-card.act{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}
-.dept-card-icon{font-size:2rem;line-height:1}
-.dept-card-name{font-size:.72rem;font-weight:900;line-height:1.12;max-width:100%;overflow:hidden}
+.dept-card-icon{font-size:clamp(3rem,14vw,4.2rem);line-height:1;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.78;pointer-events:none}
+.dept-card-name{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 12px);padding:4px 5px;border-radius:8px;background:rgba(255,255,255,.84);color:#111827;font-size:.72rem;font-weight:900;line-height:1.12;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;pointer-events:none}
+body.dark .dept-card-name{background:rgba(18,18,18,.84);color:#f8fafc}
 .alpha-bar{display:flex;gap:5px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .alpha-bar::-webkit-scrollbar{display:none}
 .a-pill{min-width:32px;height:32px;padding:0 8px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;cursor:pointer;flex-shrink:0}
@@ -183,8 +184,8 @@ body.dark .se-offerta{background:#451a03;color:#fbbf24;border-color:#d97706}
       </div>
 
       <div class="filter-bar">
-        <button type="button" class="f-btn" id="btnModeDept" onclick="showDeptMode()">🗂️ Reparti</button>
-        <button type="button" class="f-btn act" id="btnModeProducts" onclick="showProductsMode()">📦 Prodotti</button>
+        <button type="button" class="f-btn act" id="btnModeDept" onclick="showDeptMode()">🗂️ Reparti</button>
+        <button type="button" class="f-btn" id="btnModeProducts" onclick="showProductsMode()">📦 Prodotti</button>
         <button type="button" class="f-btn" id="btnModeFav" onclick="showFavoritesMode()">⭐ Preferiti</button>
       </div>
 
@@ -435,7 +436,7 @@ let catalog = {}, cart = {}, stores = { qualsiasi: { name: 'Qualsiasi', order: D
 let filterFavOnly = false;
 let filterDeptId = 'all';
 let filterLetter = 'all';
-let catMode = 'products';
+let catMode = 'depts';
 let activeStoreFilter = 'all', selectedMapStore = 'qualsiasi';
 let lastUsedStore = localStorage.getItem('spesa_last_store') || 'qualsiasi';
 let catViewMode = localStorage.getItem('spesa_cat_view') || 'grid';
