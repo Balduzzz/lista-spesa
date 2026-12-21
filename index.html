@@ -1801,7 +1801,47 @@ if (mapCard) {
   window.addEventListener('resize', syncMapPos);
   setTimeout(syncMapPos, 100);
 }
-  
+const shopBar = document.querySelector('#viewCart .shop-bar');
+if (shopBar) {
+  const stCart = document.createElement('style');
+  stCart.textContent = `#viewCart > .shop-bar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;z-index:25;margin:0;box-shadow:0 6px 16px rgba(0,0,0,.25)}`;
+  document.head.appendChild(stCart);
+  const syncCartPos = () => {
+    const topH = document.querySelector('.sticky-top')?.getBoundingClientRect().bottom || 115;
+    shopBar.style.top = topH + 'px';
+    document.getElementById('viewCart').style.paddingTop = (shopBar.offsetHeight + 10) + 'px';
+  };
+  new ResizeObserver(syncCartPos).observe(document.querySelector('.sticky-top'));
+  new ResizeObserver(syncCartPos).observe(shopBar);
+  window.addEventListener('resize', syncCartPos);
+  setTimeout(syncCartPos, 100);
+}
+const origConfirmAdd = window.confirmAddToCart;
+window.confirmAddToCart = function() {
+  const submitTxt = document.getElementById('mAddSubmitBtn')?.textContent || '';
+  if (submitTxt.includes('Metti nel Carrello')) {
+    const name = document.getElementById('mAddName')?.textContent.trim();
+    const addQty = Math.max(1, +document.getElementById('mAddQty')?.value || 1);
+    const note = document.getElementById('mAddNote')?.value.trim();
+    const selStore = document.querySelector('#mStoreChips .chip.act')?.textContent.trim().toLowerCase();
+    const existing = [...document.querySelectorAll('#cartListMount .c-wrap')].find(w => {
+      const t = w.querySelector('.c-title')?.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase();
+      return t === name?.toLowerCase();
+    });
+    if (existing) {
+      const cid = existing.dataset.cid;
+      const curQty = +existing.querySelector('.qty-pill')?.textContent || 1;
+      if (!confirm(`"${name}" è già nella lista (quantità: ${curQty}). Vuoi aggiungere ${addQty} alla riga esistente?`)) return;
+      update(ref(fbDb, `liste/${fam}/cart/${cid}`), { qty: curQty + addQty, ...(note ? { note } : {}) });
+      closeModal('modalAdd');
+      return;
+    }
+  }
+  if (typeof origConfirmAdd === 'function') origConfirmAdd();
+};
+
+
+
 </script>
 </body>
 </html>
