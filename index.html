@@ -2003,7 +2003,15 @@ if (prodModalBtns && !document.getElementById('btnDelCatalogProd')) {
     closeModal('modalProd');
   };
 }
-  
+['tabCat', 'tabCart', 'tabMap', 'btnModeDept', 'btnModeProducts', 'btnModeFav'].forEach(id => {
+  document.getElementById(id)?.addEventListener('click', () => {
+    window.scrollTo(0, 0);
+  });
+});
+document.getElementById('deptGrid')?.addEventListener('click', e => {
+  if (e.target.closest('.dept-card')) window.scrollTo(0, 0);
+});
+
 </script>
 </body>
 </html>
