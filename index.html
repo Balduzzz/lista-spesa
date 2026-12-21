@@ -1896,13 +1896,7 @@ document.addEventListener('click', async e => {
 const subSt = document.createElement('style');
 subSt.textContent = `.p-card .p-name{display:flex!important;flex-direction:column!important;align-items:center!important;line-height:1.08!important}.p-card .sub-badge{display:block!important;margin:2px 0 0!important;font-size:.76rem!important;line-height:1!important}`;
 document.head.appendChild(subSt);
-  new MutationObserver(() => {
-  document.querySelectorAll('#prodGrid .p-card .p-name').forEach(el => {
-    const maxW = Math.max(...el.childNodes[0]?.textContent.trim().split(/\s+/).map(w => w.length) || [0]);
-    if (maxW >= 15) el.style.fontSize = '.68rem';
-    else if (maxW >= 13) el.style.fontSize = '.76rem';
-  });
-}).observe(document.getElementById('prodGrid'), { childList: true });
+  
 const cleanCardSt = document.createElement('style');
 cleanCardSt.textContent = `.p-card .p-top button:last-child{display:none!important}`;
 document.head.appendChild(cleanCardSt);
