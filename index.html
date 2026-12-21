@@ -1911,8 +1911,8 @@ const fitLongLabels = () => {
   document.querySelectorAll('#prodGrid .p-card .p-name, #deptGrid .dept-card .dept-card-name').forEach(el => {
     const raw = (el.childNodes[0]?.textContent || el.textContent || '').trim();
     const maxW = Math.max(...raw.split(/\s+/).map(w => w.length), 0);
-    if (maxW >= 12) el.style.fontSize = '.68rem';
-    else if (maxW >= 10) el.style.fontSize = '.76rem';
+    if (maxW >= 15) el.style.fontSize = '.68rem';
+    else if (maxW >= 13) el.style.fontSize = '.76rem';
   });
 };
 ['prodGrid', 'deptGrid'].forEach(id => {
