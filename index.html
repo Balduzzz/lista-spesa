@@ -1693,7 +1693,7 @@ window.deleteStore = function(sid) {
 <script type="module">
 const cdn = ['https://www', 'gstatic', 'com/firebasejs/10.12.2'].join('.');
 const { initializeApp, getApps } = await import(`${cdn}/firebase-app.js`);
-const { getDatabase, ref, update } = await import(`${cdn}/firebase-database.js`);
+const { getDatabase, ref, update, set, get, push } = await import(`${cdn}/firebase-database.js`);
 const host = ['lista-spesa-condivisa-19911-default-rtdb', 'europe-west1', 'firebasedatabase', 'app'].join('.');
 const fbApp = getApps().length ? getApps()[0] : initializeApp({ databaseURL: `https://${host}` });
 const fbDb = getDatabase(fbApp);
@@ -1816,31 +1816,124 @@ if (shopBar) {
   window.addEventListener('resize', syncCartPos);
   setTimeout(syncCartPos, 100);
 }
-const origConfirmAdd = window.confirmAddToCart;
-window.confirmAddToCart = function() {
-  const submitTxt = document.getElementById('mAddSubmitBtn')?.textContent || '';
-  if (submitTxt.includes('Metti nel Carrello')) {
-    const name = document.getElementById('mAddName')?.textContent.trim();
-    const addQty = Math.max(1, +document.getElementById('mAddQty')?.value || 1);
-    const note = document.getElementById('mAddNote')?.value.trim();
-    const selStore = document.querySelector('#mStoreChips .chip.act')?.textContent.trim().toLowerCase();
-    const existing = [...document.querySelectorAll('#cartListMount .c-wrap')].find(w => {
-      const t = w.querySelector('.c-title')?.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase();
-      return t === name?.toLowerCase();
-    });
-    if (existing) {
-      const cid = existing.dataset.cid;
-      const curQty = +existing.querySelector('.qty-pill')?.textContent || 1;
-      if (!confirm(`"${name}" è già nella lista (quantità: ${curQty}). Vuoi aggiungere ${addQty} alla riga esistente?`)) return;
-      update(ref(fbDb, `liste/${fam}/cart/${cid}`), { qty: curQty + addQty, ...(note ? { note } : {}) });
+const { get, push } = await import(`${cdn}/firebase-database.js`);
+
+document.getElementById('mAddSubmitBtn')?.addEventListener('click', e => {
+  if (!e.target.textContent.includes('Metti nel Carrello')) return;
+  const name = document.getElementById('mAddName')?.textContent.trim();
+  const addQty = Math.max(1, +document.getElementById('mAddQty')?.value || 1);
+  const note = document.getElementById('mAddNote')?.value.trim();
+  const existing = [...document.querySelectorAll('#cartListMount .c-wrap')].find(w =>
+    w.querySelector('.c-title')?.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase() === name?.toLowerCase()
+  );
+  if (existing) {
+    e.stopImmediatePropagation();
+    const curQty = +existing.querySelector('.qty-pill')?.textContent || 1;
+    if (confirm(`"${name}" è già nella lista (quantità: ${curQty}). Vuoi aggiungere ${addQty} alla riga esistente?`)) {
+      update(ref(fbDb, `liste/${fam}/cart/${existing.dataset.cid}`), { qty: curQty + addQty, ...(note ? { note } : {}) });
       closeModal('modalAdd');
-      return;
     }
   }
-  if (typeof origConfirmAdd === 'function') origConfirmAdd();
-};
+}, true);
+const row = document.getElementById('groupToggleRow');
+if (row) {
+  row.style.display = 'flex';
+  const lbl = row.querySelector('span');
+  if (lbl) lbl.textContent = 'Raggruppa';
+  const recBtn = document.createElement('button');
+  recBtn.type = 'button'; recBtn.className = 'chip'; recBtn.style.marginLeft = 'auto';
+  recBtn.textContent = '📜 Recenti';
+  recBtn.onclick = () => window.openRecentModal();
+  row.appendChild(recBtn);
+}
 
-
+document.querySelector('.clear-done-btn')?.addEventListener('click', async () => {
+  if (!fam) return;
+  const snap = await get(ref(fbDb, `liste/${fam}`));
+  const val = snap.val() || {};
+  const taken = Object.values(val.cart || {}).filter(x => x.taken);
+  if (!taken.length) return;
+  const day = new Date().toISOString().slice(0, 10);
+  const hist = val.history || {};
+  taken.forEach(item => {
+    const sid = item.store || 'qualsiasi';
+    const list = [...(hist[sid] || [])];
+    let entry = list.find(e => e.date === day);
+    if (!entry) { entry = { date: day, items: [] }; list.unshift(entry); }
+    const ex = entry.items.find(i => i.name.toLowerCase() === item.name.toLowerCase());
+    if (ex) ex.qty += (item.qty || 1);
+    else entry.items.push({ name: item.name, dept: item.dept, icon: item.icon || '', qty: item.qty || 1 });
+    hist[sid] = list.slice(0, 5);
+  });
+  await update(ref(fbDb, `liste/${fam}`), { history: hist });
+}, true);
+document.querySelector('.clear-done-btn')?.addEventListener('click', () => {
+  const day = new Date().toISOString().slice(0, 10);
+  const grouped = {};
+  document.querySelectorAll('#takenListMount .done-row span').forEach(sp => {
+    const raw = sp.textContent.trim();
+    const m = raw.match(/^(.+?)\s*\((\d+)(?:\s*·\s*(.+))?\)$/);
+    const name = m ? m[1].trim() : raw;
+    const qty = m ? +m[2] : 1;
+    const note = m?.[3]?.trim() || '';
+    const st = document.querySelector('#storeChips .chip.act')?.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim() || 'Qualsiasi';
+    const key = st === 'Lista Completa' ? 'Qualsiasi' : st;
+    (grouped[key] = grouped[key] || []).push({ name, qty, note });
+  });
+  Object.entries(grouped).forEach(([storeName, items]) => {
+    const sid = storeName.toLowerCase().replace(/[^a-z0-9]/g, '_') || 'qualsiasi';
+    get(ref(fbDb, `liste/${fam}/history/${sid}`)).then(snap => {
+      const h = snap.val() || {};
+      const prev = Array.isArray(h[day]?.items) ? h[day].items : [];
+      const merged = [...prev];
+      items.forEach(it => {
+        const f = merged.find(x => x.name.toLowerCase() === it.name.toLowerCase());
+        f ? (f.qty += it.qty) : merged.push(it);
+      });
+      h[day] = { store: storeName, date: day, items: merged };
+      const keep = Object.keys(h).sort().slice(-5);
+      const clean = {}; keep.forEach(k => clean[k] = h[k]);
+      set(ref(fbDb, `liste/${fam}/history/${sid}`), clean);
+    });
+  });
+}, true);
+document.getElementById('btnRecentLists')?.addEventListener('click', async () => {
+  const snap = await get(ref(fbDb, `liste/${fam}/history`));
+  const allH = snap.val() || {};
+  const actChip = document.querySelector('#storeChips .chip.act')?.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim() || 'Lista Completa';
+  const cards = [];
+  Object.entries(allH).forEach(([sid, days]) => {
+    Object.entries(days || {}).sort((a, b) => b[0].localeCompare(a[0])).forEach(([d, rec]) => {
+      if (actChip !== 'Lista Completa' && rec.store !== actChip) return;
+      const txt = (rec.items || []).map(i => `${i.qty}x ${i.name}${i.note ? ` (${i.note})` : ''}`).join(', ');
+      cards.push(`<div class="map-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong>🏪 ${rec.store} · ${d.split('-').reverse().join('/')}</strong><button type="button" class="btn-sm" data-reload='${JSON.stringify(rec).replace(/'/g, "&apos;")}'>🛒 Carica</button></div><div style="font-size:.88rem;color:var(--mut);line-height:1.4">${txt}</div></div>`);
+    });
+  });
+  let m = document.getElementById('modalRecent');
+  if (!m) { m = document.createElement('div'); m.id = 'modalRecent'; m.className = 'modal-bg'; m.innerHTML = `<div class="modal"><h2>📜 Liste Recenti</h2><div id="recentBody"></div><div class="modal-btns" style="grid-template-columns:1fr"><button type="button" class="btn-sec" onclick="this.closest('.modal-bg').style.display='none'">Chiudi</button></div></div>`; document.body.appendChild(m); }
+  document.getElementById('recentBody').innerHTML = cards.length ? cards.join('') : '<p style="color:var(--mut);text-align:center">Nessuna spesa archiviata per questa vista.</p>';
+  m.style.display = 'flex';
+});
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-reload]');
+  if (!btn) return;
+  const rec = JSON.parse(btn.dataset.reload);
+  const inCart = new Set([...document.querySelectorAll('#cartListMount .c-title')].map(el => el.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase()));
+  let added = 0;
+  (rec.items || []).forEach(it => {
+    if (inCart.has(it.name.toLowerCase())) return;
+    push(ref(fbDb, `liste/${fam}/cart`), { name: it.name, dept: 'dispensa', icon: '🛒', qty: it.qty || 1, note: it.note || '', store: 'qualsiasi', offer: false, taken: false, ts: Date.now() });
+    added++;
+  });
+  document.getElementById('modalRecent').style.display = 'none';
+  alert(added ? `Aggiunti ${added} articoli nel carrello!` : 'Tutti gli articoli di questa lista erano già presenti nel carrello.');
+});
+const subSt = document.createElement('style');
+subSt.textContent = `
+  .p-card .p-name{display:flex!important;flex-direction:column!important;align-items:center!important;line-height:1.08!important}
+  .p-card .sub-badge{display:block!important;margin-left:0!important;margin-top:2px!important;font-size:.76rem!important;line-height:1!important}
+`;
+document.head.appendChild(subSt);
 
 </script>
 </body>
