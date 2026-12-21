@@ -1926,7 +1926,7 @@ const setupFontCtrl = (inputId, pathPrefix, getIdFn) => {
     if (curSize) return curSize;
     const raw = (inp.value || '').trim();
     const maxW = Math.max(...raw.split(/\s+/).map(w => w.length), 0);
-    return maxW >= 13 ? 0.90 : maxW >= 12 ? 1.0 : maxW >= 10 ? 1.12 : 1.25;
+    return maxW >= 13 ? 0.90 : maxW >= 12 ? 1.0 : maxW >= 10 ? 1.12 : 1.24;
   };
   minB.onclick = () => saveSize(getBase() - 0.02);
   plusB.onclick = () => saveSize(getBase() + 0.02);
