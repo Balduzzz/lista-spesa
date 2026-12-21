@@ -1922,8 +1922,8 @@ const setupFontCtrl = (inputId, pathPrefix, getIdFn) => {
     if (id && fam) { customSizes[`${pathPrefix}/${id}`] = curSize; update(ref(fbDb, `liste/${fam}/${pathPrefix}/${id}`), { fontSize: curSize }); fitLongLabels(); }
   };
   autoB.onclick = () => saveSize(null);
-  minB.onclick = () => saveSize((curSize || 0.84) - 0.04);
-  plusB.onclick = () => saveSize((curSize || 0.84) + 0.04);
+  minB.onclick = () => saveSize((curSize || 0.84) - 0.02);
+  plusB.onclick = () => saveSize((curSize || 0.84) + 0.02);
   new MutationObserver(() => {
     const id = getIdFn();
     curSize = id ? (customSizes[`${pathPrefix}/${id}`] || null) : null;
@@ -1942,7 +1942,7 @@ const fitLongLabels = () => {
     if (customSizes[key]) { el.style.fontSize = customSizes[key] + 'rem'; return; }
     const raw = (el.childNodes[0]?.textContent || el.textContent || '').trim();
     const maxW = Math.max(...raw.split(/\s+/).map(w => w.length), 0);
-    el.style.fontSize = maxW >= 13 ? '.68rem' : maxW >= 12 ? '.76rem' : maxW >= 10 ? '.84rem' : '';
+    el.style.fontSize = maxW >= 13 ? '.72rem' : maxW >= 12 ? '.80rem' : maxW >= 10 ? '.88rem' : '';
   });
 };
 if (fam) get(ref(fbDb, `liste/${fam}`)).then(s => {
