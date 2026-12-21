@@ -1899,11 +1899,49 @@ document.head.appendChild(subSt);
   new MutationObserver(() => {
   document.querySelectorAll('#prodGrid .p-card .p-name').forEach(el => {
     const maxW = Math.max(...el.childNodes[0]?.textContent.trim().split(/\s+/).map(w => w.length) || [0]);
-    if (maxW >= 14) el.style.fontSize = '.68rem';
-    else if (maxW >= 12) el.style.fontSize = '.76rem';
+    if (maxW >= 15) el.style.fontSize = '.68rem';
+    else if (maxW >= 13) el.style.fontSize = '.76rem';
   });
 }).observe(document.getElementById('prodGrid'), { childList: true });
+const cleanCardSt = document.createElement('style');
+cleanCardSt.textContent = `.p-card .p-top button:last-child{display:none!important}`;
+document.head.appendChild(cleanCardSt);
 
+const fitLongLabels = () => {
+  document.querySelectorAll('#prodGrid .p-card .p-name, #deptGrid .dept-card .dept-card-name').forEach(el => {
+    const raw = (el.childNodes[0]?.textContent || el.textContent || '').trim();
+    const maxW = Math.max(...raw.split(/\s+/).map(w => w.length), 0);
+    if (maxW >= 12) el.style.fontSize = '.68rem';
+    else if (maxW >= 10) el.style.fontSize = '.76rem';
+  });
+};
+['prodGrid', 'deptGrid'].forEach(id => {
+  const box = document.getElementById(id);
+  if (box) new MutationObserver(fitLongLabels).observe(box, { childList: true });
+});
+setTimeout(fitLongLabels, 200);
+let lastTappedPid = null;
+document.getElementById('prodGrid')?.addEventListener('pointerdown', e => {
+  const c = e.target.closest('[data-pid]');
+  if (c) lastTappedPid = c.dataset.pid;
+}, true);
+
+[['modalAdd', 'mAddName'], ['modalSubPick', 'mSubPickTitle']].forEach(([mId, titleId]) => {
+  const h2 = document.getElementById(titleId)?.closest('h2');
+  if (!h2 || h2.querySelector('.m-edit-btn')) return;
+  const eb = document.createElement('button');
+  eb.type = 'button'; eb.className = 'ico-btn m-edit-btn';
+  eb.style.cssText = 'margin-left:auto;width:34px;height:34px;font-size:1rem';
+  eb.textContent = '✏️'; eb.title = 'Modifica prodotto';
+  eb.onclick = () => {
+    if (!lastTappedPid) return;
+    closeModal(mId);
+    openEditProdModal(lastTappedPid);
+  };
+  h2.appendChild(eb);
+});
+
+  
 </script>
 </body>
 </html>
