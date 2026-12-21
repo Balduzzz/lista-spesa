@@ -1818,15 +1818,21 @@ if (shopBar) {
 }
 const row = document.getElementById('groupToggleRow');
 if (row) {
-  const lbl = row.querySelector('span');
-  if (lbl) lbl.textContent = 'Raggruppa';
+  const lbl = row.querySelector('span'), chk = row.querySelector('input');
+  if (lbl) { lbl.textContent = 'Raggruppa'; lbl.style.cssText = 'margin-left:auto;margin-right:8px'; }
   if (!document.getElementById('btnRecentLists')) {
     const rb = document.createElement('button');
-    rb.type = 'button'; rb.id = 'btnRecentLists'; rb.className = 'chip';
-    rb.style.cssText = 'margin-left:auto;margin-right:10px'; rb.textContent = '📜 Recenti';
-    lbl ? lbl.after(rb) : row.prepend(rb);
+    rb.type = 'button'; rb.id = 'btnRecentLists'; rb.className = 'chip'; rb.textContent = '📜 Recenti';
+    row.prepend(rb);
   }
+  new MutationObserver(() => {
+    const isAll = document.querySelector('#storeChips .chip.act')?.textContent.includes('Lista Completa');
+    if (lbl) lbl.style.display = isAll ? '' : 'none';
+    if (chk) chk.style.display = isAll ? '' : 'none';
+    row.style.display = 'flex';
+  }).observe(document.getElementById('storeChips'), { childList: true });
 }
+
 document.getElementById('mAddSubmitBtn')?.addEventListener('click', e => {
   if (!e.target.textContent.includes('Metti nel Carrello')) return;
   const name = document.getElementById('mAddName')?.textContent.trim();
@@ -1882,6 +1888,14 @@ document.addEventListener('click', e => {
 const subSt = document.createElement('style');
 subSt.textContent = `.p-card .p-name{display:flex!important;flex-direction:column!important;align-items:center!important;line-height:1.08!important}.p-card .sub-badge{display:block!important;margin:2px 0 0!important;font-size:.76rem!important;line-height:1!important}`;
 document.head.appendChild(subSt);
+  new MutationObserver(() => {
+  document.querySelectorAll('#prodGrid .p-card .p-name').forEach(el => {
+    const maxW = Math.max(...el.childNodes[0]?.textContent.trim().split(/\s+/).map(w => w.length) || [0]);
+    if (maxW >= 13) el.style.fontSize = '.68rem';
+    else if (maxW >= 11) el.style.fontSize = '.76rem';
+  });
+}).observe(document.getElementById('prodGrid'), { childList: true });
+
 </script>
 </body>
 </html>
