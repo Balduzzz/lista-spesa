@@ -59,7 +59,7 @@ h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:-.02em}
 .f-btn.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 .dept-sel{width:100%;height:38px;padding:0 10px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:.82rem;font-weight:800;outline:none;cursor:pointer;min-width:0}
 .dept-sel.act{background:var(--txt);color:var(--bg);border-color:var(--txt)}
-.dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:10px}
 .dept-card{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--brd);background:var(--card);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center;cursor:grab;min-width:0;position:relative;overflow:hidden;touch-action: pan-y;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s,opacity .12s}
 .dept-card.dragging{opacity:.85;transform:scale(1.04);border-color:var(--acc);box-shadow:0 8px 20px rgba(16,185,129,.35);z-index:5;cursor:grabbing}
 .dept-card.act{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}
@@ -81,7 +81,7 @@ body.dark .dept-card-name{background:transparent;color:var(--txt)}
 .create-banner{width:100%;padding:14px;border-radius:16px;border:2px dashed var(--acc);background:var(--soft);color:var(--txt);font-size:.95rem;font-weight:800;cursor:pointer;margin-bottom:12px;text-align:center}
 
 /* Griglia prodotti su 3 colonne */
-.prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .p-card{aspect-ratio:1/1;border-radius:16px;padding:6px 7px 8px;border:1.5px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:transform .12s,box-shadow .12s;overflow:hidden}
 .p-card.grabbed,.p-list-row.grabbed{transform:scale(1.03);box-shadow:0 8px 20px rgba(16,185,129,.45);border-color:var(--acc)}
 .p-top{position:absolute;z-index:2;top:6px;left:6px;right:6px;width:auto;display:flex;justify-content:space-between;align-items:center;height:28px;flex-shrink:0}
@@ -1865,21 +1865,29 @@ document.querySelector('.clear-done-btn')?.addEventListener('click', async () =>
   });
   await update(ref(fbDb, `liste/${fam}`), { history: hist });
 }, true);
-document.getElementById('btnRecentLists')?.addEventListener('click', async () => {
+const renderRecentLists = async () => {
   const allH = (await get(ref(fbDb, `liste/${fam}/history`))).val() || {};
   const act = document.querySelector('#storeChips .chip.act')?.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim() || 'Lista Completa';
   const cards = [];
   Object.entries(allH).forEach(([sid, days]) => Object.entries(days || {}).sort((a, b) => b[0].localeCompare(a[0])).forEach(([d, rec]) => {
     if (act !== 'Lista Completa' && rec.store !== act) return;
     const txt = (rec.items || []).map(i => `${i.qty}x ${i.name}`).join(', ');
-    cards.push(`<div class="map-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong>🏪 ${rec.store} · ${d.split('-').reverse().join('/')}</strong><button type="button" class="btn-sm" data-reload='${JSON.stringify({ sid, items: rec.items }).replace(/'/g, "&apos;")}'>🛒 Carica</button></div><div style="font-size:.88rem;color:var(--mut)">${txt}</div></div>`);
+    cards.push(`<div class="map-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><strong>🏪 ${rec.store} · ${d.split('-').reverse().join('/')}</strong><div style="display:flex;gap:6px"><button type="button" class="btn-sm" data-reload='${JSON.stringify({ sid, items: rec.items }).replace(/'/g, "&apos;")}'>🛒 Carica</button><button type="button" class="c-del" data-delhist="${sid}|${d}" title="Elimina">✕</button></div></div><div style="font-size:.88rem;color:var(--mut)">${txt}</div></div>`);
   }));
   let m = document.getElementById('modalRecent');
   if (!m) { m = document.createElement('div'); m.id = 'modalRecent'; m.className = 'modal-bg'; m.innerHTML = `<div class="modal"><h2>📜 Liste Recenti</h2><div id="recentBody"></div><div class="modal-btns" style="grid-template-columns:1fr"><button type="button" class="btn-sec" onclick="this.closest('.modal-bg').style.display='none'">Chiudi</button></div></div>`; document.body.appendChild(m); }
   document.getElementById('recentBody').innerHTML = cards.length ? cards.join('') : '<p style="color:var(--mut);text-align:center">Nessuna spesa archiviata.</p>';
   m.style.display = 'flex';
+};
+document.getElementById('btnRecentLists')?.addEventListener('click', renderRecentLists);
+document.addEventListener('click', async e => {
+  const del = e.target.closest('[data-delhist]'); if (!del) return;
+  const [sid, d] = del.dataset.delhist.split('|');
+  if (!confirm(`Eliminare la lista del ${d.split('-').reverse().join('/')}?`)) return;
+  await set(ref(fbDb, `liste/${fam}/history/${sid}/${d}`), null);
+  renderRecentLists();
 });
-document.addEventListener('click', e => {
+  document.addEventListener('click', e => {
   const btn = e.target.closest('[data-reload]'); if (!btn) return;
   const { sid, items } = JSON.parse(btn.dataset.reload), inCart = new Set([...document.querySelectorAll('#cartListMount .c-title')].map(el => el.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim().toLowerCase()));
   let n = 0; (items || []).forEach(it => { if (!inCart.has(it.name.toLowerCase())) { push(ref(fbDb, `liste/${fam}/cart`), { name: it.name, dept: it.dept || 'dispensa', icon: it.icon || '🛒', qty: it.qty || 1, note: it.note || '', store: sid || 'qualsiasi', offer: false, taken: false, ts: Date.now() }); n++; } });
@@ -1891,8 +1899,8 @@ document.head.appendChild(subSt);
   new MutationObserver(() => {
   document.querySelectorAll('#prodGrid .p-card .p-name').forEach(el => {
     const maxW = Math.max(...el.childNodes[0]?.textContent.trim().split(/\s+/).map(w => w.length) || [0]);
-    if (maxW >= 13) el.style.fontSize = '.68rem';
-    else if (maxW >= 11) el.style.fontSize = '.76rem';
+    if (maxW >= 14) el.style.fontSize = '.68rem';
+    else if (maxW >= 12) el.style.fontSize = '.76rem';
   });
 }).observe(document.getElementById('prodGrid'), { childList: true });
 
