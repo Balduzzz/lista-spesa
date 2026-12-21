@@ -1922,8 +1922,15 @@ const setupFontCtrl = (inputId, pathPrefix, getIdFn) => {
     if (id && fam) { customSizes[`${pathPrefix}/${id}`] = curSize; update(ref(fbDb, `liste/${fam}/${pathPrefix}/${id}`), { fontSize: curSize }); fitLongLabels(); }
   };
   autoB.onclick = () => saveSize(null);
-  minB.onclick = () => saveSize((curSize || 0.84) - 0.02);
-  plusB.onclick = () => saveSize((curSize || 0.84) + 0.02);
+   const getBase = () => {
+    if (curSize) return curSize;
+    const raw = (inp.value || '').trim();
+    const maxW = Math.max(...raw.split(/\s+/).map(w => w.length), 0);
+    return maxW >= 13 ? 0.72 : maxW >= 12 ? 0.80 : maxW >= 10 ? 0.88 : 1.00;
+  };
+  minB.onclick = () => saveSize(getBase() - 0.02);
+  plusB.onclick = () => saveSize(getBase() + 0.02);
+
   new MutationObserver(() => {
     const id = getIdFn();
     curSize = id ? (customSizes[`${pathPrefix}/${id}`] || null) : null;
