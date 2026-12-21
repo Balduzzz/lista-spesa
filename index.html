@@ -1981,7 +1981,28 @@ document.getElementById('prodGrid')?.addEventListener('pointerdown', e => {
   };
   h2.appendChild(eb);
 });
+const prodModalBtns = document.querySelector('#modalProd .modal-btns');
+if (prodModalBtns && !document.getElementById('btnDelCatalogProd')) {
+  const delB = document.createElement('button');
+  delB.type = 'button'; delB.id = 'btnDelCatalogProd'; delB.className = 'clear-done-btn';
+  delB.style.marginTop = '8px'; delB.textContent = '🗑️ Elimina prodotto';
+  prodModalBtns.after(delB);
 
+  const syncDelBtn = () => {
+    const isEdit = document.getElementById('mProdTitle')?.textContent.includes('Modifica');
+    delB.style.display = isEdit ? 'block' : 'none';
+  };
+  new MutationObserver(syncDelBtn).observe(document.getElementById('modalProd'), { attributes: true, attributeFilter: ['style'] });
+
+  delB.onclick = async () => {
+    const name = document.getElementById('mProdName')?.value.trim();
+    const pid = document.querySelector('#modalProd [data-edit-id]')?.dataset.editId || lastTappedPid;
+    if (!pid || !fam) return;
+    if (!confirm(`Eliminare definitivamente "${name}" dall'anagrafica della famiglia?`)) return;
+    await set(ref(fbDb, `liste/${fam}/catalog/${pid}`), null);
+    closeModal('modalProd');
+  };
+}
   
 </script>
 </body>
