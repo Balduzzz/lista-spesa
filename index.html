@@ -1373,7 +1373,7 @@ window.renderCart = function() {
 
   const mount = document.getElementById('cartListMount');
   if (active.length === 0) {
-    mount.innerHTML = `<div style="text-align:center;padding:36px 16px;color:var(--mut);font-weight:700"><div style="font-size:2.4rem;margin-bottom:8px">🛒</div>Nessun articolo da comprare in questa vista.</div>`;
+    mount.innerHTML = `<div style="text-align:center;padding:36px 16px;color:var(--mut);font-weight:700"><div style="font-size:2.4rem;margin-bottom:8px">🛒</div>Carrello vuoto</div>`;
   } else if (groupByStore) {
     let html = '';
     Object.entries(stores).forEach(([sid, sObj]) => {
@@ -2170,12 +2170,11 @@ const mapBoxObs = document.getElementById('mapEditorBox');
 if (mapBoxObs) new MutationObserver(muts => {
   if (muts.some(m => m.target.id === 'deptDragList' || m.target.id === 'mapEditorBox')) syncStoreHiddenDepts();
 }).observe(mapBoxObs, { childList: true });
-  document.getElementById('tabCat')?.addEventListener('click', () => {
-  setTimeout(() => {
-    document.getElementById('btnModeDept')?.click();
-    document.activeElement?.blur();
-    document.querySelectorAll('#deptGrid .dept-card').forEach(c => c.classList.remove('act'));
-  }, 10);
+ const noHover = document.createElement('style');
+noHover.textContent = `.dept-card:hover, .dept-card:focus, .p-card:hover, .p-card:focus { border-color: var(--brd) !important; background: var(--card) !important; box-shadow: none !important; }`;
+document.head.appendChild(noHover);
+document.getElementById('tabCat')?.addEventListener('click', () => {
+  setTimeout(() => document.getElementById('btnModeDept')?.click(), 10);
 });
 
 </script>
