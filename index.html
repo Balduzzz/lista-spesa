@@ -2031,7 +2031,7 @@ document.getElementById('btnDelCatalogProd')?.addEventListener('click', async ()
   Object.entries(cart).forEach(([cid, it]) => { if (it?.name?.trim().toLowerCase() === name) patch[`cart/${cid}`] = null; });
   if (Object.keys(patch).length) await update(ref(fbDb, `liste/${fam}`), patch);
 }, true);
-window.deleteDept = async function(did) {
+const handleDeptTrashOrHide = async (did) => {
   const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
   if (!did || !fam) return;
   const val = (await get(ref(fbDb, `liste/${fam}`))).val() || {};
@@ -2074,7 +2074,13 @@ window.deleteDept = async function(did) {
     m.style.display = 'none';
   };
 };
-let syncingHidden = false;
+
+document.addEventListener('click', e => {
+  const actBtn = e.target.closest('[data-dept-action]');
+  if (actBtn) { e.preventDefault(); handleDeptTrashOrHide(actBtn.dataset.deptAction); }
+});
+
+  let syncingHidden = false;
 const syncStoreHiddenDepts = async () => {
   if (syncingHidden) return;
   const list = document.getElementById('deptDragList');
@@ -2083,6 +2089,10 @@ const syncStoreHiddenDepts = async () => {
   try {
     const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
     let hidBox = document.getElementById('hiddenStoreDeptsBox');
+        list.querySelectorAll('[onclick*="deleteDept"]').forEach(b => {
+      b.dataset.deptAction = b.getAttribute('onclick').match(/'([^']+)'/)?.[1];
+      b.removeAttribute('onclick');
+    });
     if (sid === 'qualsiasi') { if (hidBox) hidBox.remove(); return; }
 
     const val = (await get(ref(fbDb, `liste/${fam}`))).val() || {};
