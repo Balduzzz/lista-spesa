@@ -2031,16 +2031,11 @@ document.getElementById('btnDelCatalogProd')?.addEventListener('click', async ()
   Object.entries(cart).forEach(([cid, it]) => { if (it?.name?.trim().toLowerCase() === name) patch[`cart/${cid}`] = null; });
   if (Object.keys(patch).length) await update(ref(fbDb, `liste/${fam}`), patch);
 }, true);
-
-document.addEventListener('click', async e => {
-  const delBtn = e.target.closest('#deptDragList [onclick*="deleteDept"]');
-  if (!delBtn) return;
-  e.preventDefault(); e.stopImmediatePropagation();
-  const did = delBtn.getAttribute('onclick').match(/'([^']+)'/)?.[1];
+window.deleteDept = async function(did) {
   const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
   if (!did || !fam) return;
-
   const val = (await get(ref(fbDb, `liste/${fam}`))).val() || {};
+
   if (sid !== 'qualsiasi') {
     const hid = new Set(Array.isArray(val.stores?.[sid]?.hiddenDepts) ? val.stores[sid].hiddenDepts : []);
     hid.add(did);
@@ -2049,7 +2044,7 @@ document.addEventListener('click', async e => {
       if (it?.store === sid && it?.dept === did) patch[`cart/${cid}/store`] = 'qualsiasi';
     });
     await update(ref(fbDb, `liste/${fam}`), patch);
-    syncStoreHiddenDepts();
+    setTimeout(syncStoreHiddenDepts, 100);
     return;
   }
 
@@ -2065,6 +2060,7 @@ document.addEventListener('click', async e => {
     cleanGhostCart();
     return;
   }
+
   let m = document.getElementById('modalMoveDept');
   if (!m) { m = document.createElement('div'); m.id = 'modalMoveDept'; m.className = 'modal-bg'; document.body.appendChild(m); }
   m.innerHTML = `<div class="modal"><h2>🗑️ Elimina "${dName}"</h2><p style="font-size:.9rem;margin-bottom:10px">Sposta i <strong>${linked.length} prodotti</strong> prima di eliminare il reparto:</p><select id="selTargetDept" class="in" style="margin-bottom:12px">${others.map(([k, d]) => `<option value="${k}">${d.icon || '📦'} ${d.name}</option>`).join('')}</select><div class="modal-btns"><button type="button" class="btn-sec" onclick="this.closest('.modal-bg').style.display='none'">Annulla</button><button type="button" class="btn-pri" id="btnConfirmMoveDept">Sposta ed Elimina</button></div></div>`;
@@ -2077,35 +2073,42 @@ document.addEventListener('click', async e => {
     await update(ref(fbDb, `liste/${fam}`), patch);
     m.style.display = 'none';
   };
-}, true);
+};
+let syncingHidden = false;
 const syncStoreHiddenDepts = async () => {
+  if (syncingHidden) return;
   const list = document.getElementById('deptDragList');
   if (!list || !fam) return;
-  const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
-  let hidBox = document.getElementById('hiddenStoreDeptsBox');
-  if (sid === 'qualsiasi') { if (hidBox) hidBox.remove(); return; }
+  syncingHidden = true;
+  try {
+    const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
+    let hidBox = document.getElementById('hiddenStoreDeptsBox');
+    if (sid === 'qualsiasi') { if (hidBox) hidBox.remove(); return; }
 
-  const val = (await get(ref(fbDb, `liste/${fam}`))).val() || {};
-  const hidList = Array.isArray(val.stores?.[sid]?.hiddenDepts) ? val.stores[sid].hiddenDepts : [];
-  const hidSet = new Set(hidList);
+    const val = (await get(ref(fbDb, `liste/${fam}`))).val() || {};
+    const hidList = Array.isArray(val.stores?.[sid]?.hiddenDepts) ? val.stores[sid].hiddenDepts : [];
+    const hidSet = new Set(hidList);
 
-  let visIdx = 1;
-  list.querySelectorAll('.dept-box').forEach(box => {
-    const did = box.dataset.did;
-    const isHid = hidSet.has(did);
-    box.style.display = isHid ? 'none' : '';
-    if (!isHid) {
-      const lbl = box.querySelector('span:last-child');
-      if (lbl) lbl.textContent = lbl.textContent.replace(/^\d+\.\s*/, `${visIdx++}. `);
-      const b = box.querySelector('[onclick*="deleteDept"]');
-      if (b) { b.textContent = '👁️‍🗨️'; b.title = 'Nascondi da questo negozio'; }
-    }
-  });
+    let visIdx = 1;
+    list.querySelectorAll('.dept-box').forEach(box => {
+      const did = box.dataset.did;
+      const isHid = hidSet.has(did);
+      box.style.display = isHid ? 'none' : '';
+      if (!isHid) {
+        const lbl = box.querySelector('span:last-child');
+        if (lbl) lbl.textContent = lbl.textContent.replace(/^\d+\.\s*/, `${visIdx++}. `);
+        const b = box.querySelector('[onclick*="deleteDept"]');
+        if (b && b.textContent !== '👁️‍🗨️') { b.textContent = '👁️‍🗨️'; b.title = 'Nascondi da questo negozio'; }
+      }
+    });
 
-  const hidden = hidList.filter(k => val.depts?.[k]).map(k => [k, val.depts[k]]);
-  if (!hidden.length) { if (hidBox) hidBox.remove(); return; }
-  if (!hidBox) { hidBox = document.createElement('div'); hidBox.id = 'hiddenStoreDeptsBox'; hidBox.className = 'map-card'; hidBox.style.marginTop = '10px'; list.parentElement.appendChild(hidBox); }
-  hidBox.innerHTML = `<div class="field-lbl" style="margin-bottom:6px">Corsie nascoste in questo negozio</div><div style="display:flex;flex-wrap:wrap;gap:6px">${hidden.map(([k, d]) => `<button type="button" class="chip" data-restore-dept="${k}">+ ${d.icon || '📦'} ${d.name}</button>`).join('')}</div>`;
+    const hidden = hidList.filter(k => val.depts?.[k]).map(k => [k, val.depts[k]]);
+    if (!hidden.length) { if (hidBox) hidBox.remove(); return; }
+    if (!hidBox) { hidBox = document.createElement('div'); hidBox.id = 'hiddenStoreDeptsBox'; hidBox.className = 'map-card'; hidBox.style.marginTop = '10px'; list.parentElement.appendChild(hidBox); }
+    hidBox.innerHTML = `<div class="field-lbl" style="margin-bottom:6px">Corsie nascoste in questo negozio</div><div style="display:flex;flex-wrap:wrap;gap:6px">${hidden.map(([k, d]) => `<button type="button" class="chip" data-restore-dept="${k}">+ ${d.icon || '📦'} ${d.name}</button>`).join('')}</div>`;
+  } finally {
+    setTimeout(() => { syncingHidden = false; }, 120);
+  }
 };
 
 document.addEventListener('click', async e => {
@@ -2133,8 +2136,9 @@ new MutationObserver(async () => {
 }).observe(document.getElementById('modalAdd'), { attributes: true, attributeFilter: ['style'] });
 
 const mapBoxObs = document.getElementById('mapEditorBox');
-if (mapBoxObs) new MutationObserver(() => setTimeout(syncStoreHiddenDepts, 60)).observe(mapBoxObs, { childList: true, subtree: true });
-
+if (mapBoxObs) new MutationObserver(muts => {
+  if (muts.some(m => m.target.id === 'deptDragList' || m.target.id === 'mapEditorBox')) syncStoreHiddenDepts();
+}).observe(mapBoxObs, { childList: true });
 
 </script>
 </body>
