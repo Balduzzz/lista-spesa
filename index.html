@@ -2121,19 +2121,31 @@ document.addEventListener('click', async e => {
   await set(ref(fbDb, `liste/${fam}/stores/${sid}/hiddenDepts`), cur.filter(x => x !== did));
   syncStoreHiddenDepts();
 });
-
-new MutationObserver(async () => {
-  const m = document.getElementById('modalAdd');
-  if (!m || m.style.display !== 'flex' || !lastTappedPid || !fam) return;
+const enforceStoreDeptRules = async () => {
+  if (!fam) return;
   const val = (await get(ref(fbDb, `liste/${fam}`))).val() || {};
-  const did = val.catalog?.[lastTappedPid]?.dept;
+  const stores = val.stores || {}, cart = val.cart || {}, cat = val.catalog || {};
+  const patch = {};
+  Object.entries(cart).forEach(([cid, it]) => {
+    if (it?.store && it.store !== 'qualsiasi' && (stores[it.store]?.hiddenDepts || []).includes(it.dept)) {
+      patch[`cart/${cid}/store`] = 'qualsiasi';
+    }
+  });
+  if (Object.keys(patch).length) await update(ref(fbDb, `liste/${fam}`), patch);
+
+  const m = document.getElementById('modalAdd');
+  if (!m || m.style.display !== 'flex') return;
+  const pName = document.getElementById('mAddName')?.textContent.trim().toLowerCase();
+  const did = (lastTappedPid && cat[lastTappedPid]?.dept) || Object.values(cat).find(p => p.name?.trim().toLowerCase() === pName)?.dept;
   if (!did) return;
   document.querySelectorAll('#mStoreChips .chip').forEach(ch => {
     const s = ch.getAttribute('onclick')?.match(/'([^']+)'/)?.[1];
-    const isHid = s && s !== 'qualsiasi' && (val.stores?.[s]?.hiddenDepts || []).includes(did);
+    const isHid = s && s !== 'qualsiasi' && (stores[s]?.hiddenDepts || []).includes(did);
     ch.style.display = isHid ? 'none' : '';
   });
-}).observe(document.getElementById('modalAdd'), { attributes: true, attributeFilter: ['style'] });
+};
+new MutationObserver(enforceStoreDeptRules).observe(document.getElementById('modalAdd'), { attributes: true, attributeFilter: ['style'] });
+document.getElementById('tabCart')?.addEventListener('click', enforceStoreDeptRules);
 
 const mapBoxObs = document.getElementById('mapEditorBox');
 if (mapBoxObs) new MutationObserver(muts => {
