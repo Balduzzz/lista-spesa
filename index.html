@@ -2107,8 +2107,8 @@ const syncStoreHiddenDepts = async () => {
       if (!isHid) {
         const lbl = box.querySelector('span:last-child');
         if (lbl) lbl.textContent = lbl.textContent.replace(/^\d+\.\s*/, `${visIdx++}. `);
-        const b = box.querySelector('[onclick*="deleteDept"]');
-        if (b && b.textContent !== '👁️‍🗨️') { b.textContent = '👁️‍🗨️'; b.title = 'Nascondi da questo negozio'; }
+        const b = box.querySelector('[data-dept-action]');
+if (b && b.textContent !== '👁️‍🗨️') { b.textContent = '👁️‍🗨️'; b.title = 'Nascondi da questo negozio'; }
       }
     });
 
@@ -2156,6 +2156,8 @@ const enforceStoreDeptRules = async () => {
 };
 new MutationObserver(enforceStoreDeptRules).observe(document.getElementById('modalAdd'), { attributes: true, attributeFilter: ['style'] });
 document.getElementById('tabCart')?.addEventListener('click', enforceStoreDeptRules);
+const mChips = document.getElementById('mStoreChips');
+if (mChips) new MutationObserver(enforceStoreDeptRules).observe(mChips, { childList: true });
 
 const mapBoxObs = document.getElementById('mapEditorBox');
 if (mapBoxObs) new MutationObserver(muts => {
