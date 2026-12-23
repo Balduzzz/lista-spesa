@@ -2171,9 +2171,13 @@ if (mapBoxObs) new MutationObserver(muts => {
   if (muts.some(m => m.target.id === 'deptDragList' || m.target.id === 'mapEditorBox')) syncStoreHiddenDepts();
 }).observe(mapBoxObs, { childList: true });
   document.getElementById('tabCat')?.addEventListener('click', () => {
-  setTimeout(() => document.getElementById('btnModeDept')?.click(), 10);
+  setTimeout(() => {
+    document.getElementById('btnModeDept')?.click();
+    document.activeElement?.blur();
+    document.querySelectorAll('#deptGrid .dept-card').forEach(c => c.classList.remove('act'));
+  }, 10);
 });
-  
+
 </script>
 </body>
 </html>
