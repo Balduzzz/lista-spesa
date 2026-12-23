@@ -1977,7 +1977,7 @@ document.getElementById('prodGrid')?.addEventListener('pointerdown', e => {
   eb.onclick = () => {
     if (!lastTappedPid) return;
     closeModal(mId);
-    openEditProdModal(lastTappedPid);
+openEditProdModal(lastTappedPid);
   };
   h2.appendChild(eb);
 });
@@ -2011,69 +2011,6 @@ if (prodModalBtns && !document.getElementById('btnDelCatalogProd')) {
 document.getElementById('deptGrid')?.addEventListener('click', e => {
   if (e.target.closest('.dept-card')) window.scrollTo(0, 0);
 });
-
-document.addEventListener('click', async e => {
-  const delBtn = e.target.closest('#deptDragList [onclick*="deleteDept"]');
-  if (!delBtn) return;
-  e.preventDefault(); e.stopImmediatePropagation();
-  const did = delBtn.getAttribute('onclick').match(/'([^']+)'/)?.[1];
-  const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
-  if (!did || !fam) return;
-
-  if (sid !== 'qualsiasi') {
-    const snap = await get(ref(fbDb, `liste/${fam}`));
-    const val = snap.val() || {};
-    const curOrder = Array.isArray(val.stores?.[sid]?.order) ? val.stores[sid].order : Object.keys(val.depts || {});
-    const nextOrder = curOrder.filter(id => id !== did);
-    await update(ref(fbDb, `liste/${fam}/stores/${sid}`), { order: nextOrder });
-    return;
-  }
-
-  const snap = await get(ref(fbDb, `liste/${fam}`));
-  const val = snap.val() || {};
-  const depts = val.depts || {}, cat = val.catalog || {};
-  const others = Object.entries(depts).filter(([k]) => k !== did);
-  if (!others.length) return alert('Non puoi eliminare l’unico reparto rimasto.');
-  const linked = Object.entries(cat).filter(([, p]) => p.dept === did);
-  const dName = depts[did]?.name || did;
-
-  if (!linked.length) {
-    if (!confirm(`Eliminare definitivamente il reparto "${dName}" (vuoto) da tutta l'app?`)) return;
-    await set(ref(fbDb, `liste/${fam}/depts/${did}`), null);
-    return;
-  }
-
-  let m = document.getElementById('modalMoveDept');
-  if (!m) { m = document.createElement('div'); m.id = 'modalMoveDept'; m.className = 'modal-bg'; document.body.appendChild(m); }
-  const opts = others.map(([k, d]) => `<option value="${k}">${d.icon || '📦'} ${d.name}</option>`).join('');
-  m.innerHTML = `<div class="modal"><h2>🗑️ Elimina "${dName}"</h2><p style="font-size:.9rem;margin-bottom:10px">Ci sono <strong>${linked.length} prodotti</strong> in questo reparto. Dove vuoi spostarli prima di eliminarlo?</p><select id="selTargetDept" class="in" style="margin-bottom:12px">${opts}</select><div class="modal-btns"><button type="button" class="btn-sec" onclick="this.closest('.modal-bg').style.display='none'">Annulla</button><button type="button" class="btn-pri" id="btnConfirmMoveDept">Sposta ed Elimina</button></div></div>`;
-  m.style.display = 'flex';
-  document.getElementById('btnConfirmMoveDept').onclick = async () => {
-    const target = document.getElementById('selTargetDept').value;
-    const patch = { [`depts/${did}`]: null };
-    linked.forEach(([pid]) => { patch[`catalog/${pid}/dept`] = target; });
-    await update(ref(fbDb, `liste/${fam}`), patch);
-    m.style.display = 'none';
-  };
-}, true);
-const syncStoreHiddenDepts = async () => {
-  const list = document.getElementById('deptDragList');
-  if (!list || !fam) return;
-  const sid = document.querySelector('#mapStoreChips .chip.act')?.getAttribute('onclick')?.match(/'([^']+)'/)?.[1] || 'qualsiasi';
-  let hidBox = document.getElementById('hiddenStoreDeptsBox');
-  if (sid === 'qualsiasi') { if (hidBox) hidBox.remove(); return; }
-
-  list.querySelectorAll('[onclick*="deleteDept"]').forEach(b => { b.textContent = '👁️‍🗨️'; b.title = 'Nascondi da questo supermercato'; });
-  const snap = await get(ref(fbDb, `liste/${fam}`));
-  const val = snap.val() || {};
-  const allDepts = val.depts || {};
-  const visibleIds = new Set([...list.querySelectorAll('.dept-box')].map(b => b.dataset.did));
-  const hidden = Object.entries(allDepts).filter(([k]) => !visibleIds.has(k));
-
-  if (!hidden.length) { if (hidBox) hidBox.remove(); return; }
-  if (!hidBox) { hidBox = document.createElement('div'); hidBox.id = 'hiddenStoreDeptsBox'; hidBox.className = 'map-card'; hidBox.style.marginTop = '10px'; list.parentElement.appendChild(hidBox); }
-  hidBox.innerHTML = `<div class="field-lbl" style="margin-bottom:6px">Corsie nascoste in questo negozio</div><div style="display:flex;flex-wrap:wrap;gap:6px">${hidden.map(([k, d]) => `<button type="button" class="chip" data-restore-dept="${k}">+ ${d.icon || '📦'} ${d.name}</button>`).join('')}</div>`;
-};
 
 const cleanGhostCart = async () => {
   if (!fam) return;
