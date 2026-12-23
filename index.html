@@ -1974,20 +1974,27 @@ document.getElementById('prodGrid')?.addEventListener('pointerdown', e => {
   eb.type = 'button'; eb.className = 'ico-btn m-edit-btn';
   eb.style.cssText = 'margin-left:auto;width:34px;height:34px;font-size:1rem';
   eb.textContent = '✏️'; eb.title = 'Modifica prodotto';
-  eb.onclick = () => {
-    if (!lastTappedPid) return;
+    eb.onclick = async () => {
+    let pid = lastTappedPid;
+    if (!pid && fam) {
+      const pName = document.getElementById(titleId)?.textContent.trim().toLowerCase();
+      const cat = (await get(ref(fbDb, `liste/${fam}/catalog`))).val() || {};
+      pid = Object.entries(cat).find(([, p]) => p.name?.trim().toLowerCase() === pName)?.[0];
+    }
+    if (!pid) return alert('Prodotto non trovato nel catalogo (potrebbe essere stato aggiunto a mano).');
+    lastTappedPid = pid;
     closeModal(mId);
-openEditProdModal(lastTappedPid);
+    openEditProdModal(pid);
   };
   h2.appendChild(eb);
 });
+document.getElementById('cartListMount')?.addEventListener('pointerdown', () => { lastTappedPid = null; }, true);
 const prodModalBtns = document.querySelector('#modalProd .modal-btns');
 if (prodModalBtns && !document.getElementById('btnDelCatalogProd')) {
   const delB = document.createElement('button');
   delB.type = 'button'; delB.id = 'btnDelCatalogProd'; delB.className = 'clear-done-btn';
   delB.style.marginTop = '8px'; delB.textContent = '🗑️ Elimina prodotto';
   prodModalBtns.after(delB);
-
   const syncDelBtn = () => {
     const isEdit = document.getElementById('mProdTitle')?.textContent.includes('Modifica');
     delB.style.display = isEdit ? 'block' : 'none';
@@ -2163,7 +2170,10 @@ const mapBoxObs = document.getElementById('mapEditorBox');
 if (mapBoxObs) new MutationObserver(muts => {
   if (muts.some(m => m.target.id === 'deptDragList' || m.target.id === 'mapEditorBox')) syncStoreHiddenDepts();
 }).observe(mapBoxObs, { childList: true });
-
+  document.getElementById('tabCat')?.addEventListener('click', () => {
+  setTimeout(() => document.getElementById('btnModeDept')?.click(), 10);
+});
+  
 </script>
 </body>
 </html>
